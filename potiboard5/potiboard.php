@@ -4264,18 +4264,21 @@ function check_submission_interval(): void {
 /**
  * http/httpsのURLとして正しければ元の値を返し、そうでなければ空白を返す
  *
- * @param string $url
+ * @param string|null $url
  * @return string
  */
-function validated_url(string $url): string {
-    if (!filter_var($url, FILTER_VALIDATE_URL)) {
-        return false;
-    }
-    $scheme = strtolower(parse_url($url, PHP_URL_SCHEME) ?? '');
-    if (!in_array($scheme, ['http', 'https'], true)) {
-        return false;
-    }
-    return $url;
+function validated_url(?string $url): string {
+	if(!$url){
+		return '';
+	}
+	if (!filter_var($url, FILTER_VALIDATE_URL)) {
+		return '';
+	}
+	$scheme = strtolower(parse_url($url, PHP_URL_SCHEME) ?? '');
+	if (!in_array($scheme, ['http', 'https'], true)) {
+		return '';
+	}
+	return $url;
 }
 
 /**
