@@ -263,6 +263,7 @@
 				<form action="{{$self}}" method="post">
 					<input type="hidden" name="admin" value="update">
 					<input type="hidden" name="mode" value="admin_auth">
+					<input type="hidden" name="token" value="{{$token}}">
 					<input type="hidden" name="pass" value="{{$pass}}">
 					<input type="submit" value="Update" class="button delbtton">
 					Update the html file
