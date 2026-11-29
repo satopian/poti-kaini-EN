@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v7.27.3';
-const POTI_LOT = 'lot.20261126';
+const POTI_VER = 'v7.28.0';
+const POTI_LOT = 'lot.20261129';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -67,7 +67,7 @@ if(USE_CHEERPJ_OLD_VERSION){//2.3
 	define('CHEERPJ_URL','https://cjrtnc.leaningtech.com/2.3/loader.js');
 	define('CHEERPJ_HASH','sha384-1s6C2I0gGJltmNWfLfzHgXW5Dj4JB4kQTpnS37fU6CaQR/FrYG219xbhcAFRcHKE');
 	define('CHEERPJ_PRELOAD','');
-}else{//cj4.3
+}else{//cj5.0
 	//ブラウザの言語が日本語の時は日本語のUIを表示する
 	$allowed = ['en', 'ja', 'zh', 'ko', 'fr', 'it', 'es', 'ca'];
 	$tag = strtok($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', ',;'); //"ja-JP"
@@ -120,7 +120,7 @@ if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20260806){
 	//検索Class
 check_file(__DIR__.'/search.inc.php');
 require_once(__DIR__.'/search.inc.php');
-if(!isset($search_inc_ver) || $search_inc_ver < 20260714){
+if(!isset($search_inc_ver) || $search_inc_ver < 20261129){
 	die($en ? "Please update search.inc.php" : "search.inc.phpを更新してください。");
 }
 //画像保存Class
@@ -3655,7 +3655,7 @@ function create_res (?string $line, array $options = []): array {
 		'ext' => $ext,
 		'time' => $time,
 		'fontcolor' => $fcolor ?: DEF_FONTCOLOR, //文字色
-		'not_deleted' => !(!$name && !$email && !$url && !$com && !$ext),//｢この記事はありません｣で使用
+		'not_deleted' => !($name === '' && $email === '' && $url === '' && $com === '' && $ext === ''),//｢この記事はありません｣で使用
 		'logver' => $logver,
 	];
 	$res['imgsrc']='';

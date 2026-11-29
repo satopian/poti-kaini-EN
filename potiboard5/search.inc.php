@@ -125,7 +125,7 @@ class processsearch {
 			continue;
 		}
 		[$no,,$name,$email,$sub,$com,$url,,,$ext,$w,$h,$time,,,,,,,$logver] = explode(",", rtrim($line).",,,,,,");
-		if(!isset($oya[$no])||(!$name && !$email && !$url && !$com && !$ext)){
+		if(!isset($oya[$no])||($name === '' && $email === '' && $url === '' && $com === '' && $ext === '')){
 			continue;
 		}
 
