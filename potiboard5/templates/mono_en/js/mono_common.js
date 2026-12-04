@@ -471,7 +471,6 @@ class petitNoteImagePreview {
     const preview = this.preview;
     if (preview instanceof HTMLImageElement) {
       preview.src = ""; // メモリ上の画像を表示
-      preview.src = ""; // メモリ上の画像を表示
       preview.style.marginTop = "";
       preview.style.marginBottom = "";
       preview.style.height = ""; //高さのリセット
@@ -544,7 +543,6 @@ class petitNoteImagePreview {
             const result = e.target && e.target.result;
             if (typeof result === "string") {
               const testImg = new Image();
-              testImg.src = result;
               testImg.onload = () => {
                 preview.src = result; // メモリ上の画像を表示
                 preview.style.marginTop = "15px";
@@ -561,6 +559,7 @@ class petitNoteImagePreview {
                 );
                 return;
               };
+              testImg.src = result;
             }
           }
         };
