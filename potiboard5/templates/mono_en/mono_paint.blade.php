@@ -83,7 +83,7 @@
 
 			// 画像差し換え
 
-			fetch("{{$sefl}}", {
+			fetch("{{$self}}", {
 				method: 'POST',
 				mode: 'same-origin',
 				headers: {
@@ -308,7 +308,7 @@
 
 			// 画像差し換え
 
-			fetch("{{$sefl}}", {
+			fetch("{{$self}}", {
 				method: 'POST',
 				mode: 'same-origin',
 				headers: {
