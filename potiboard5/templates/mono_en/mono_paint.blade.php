@@ -884,7 +884,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 				{{$datasize}} KB
 			</p>
 			<p>
-				<a href="javascript:close()">close</a>
+				<a href="#" onclick="window.close();return false;">close</a>
 			</p>
 		</div>
 		<!-- (========== animation view mode end ==========) -->

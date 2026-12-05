@@ -298,7 +298,7 @@
 							<form action="{{$self}}" method="post" id="form{{$del['no']}}">
 								<input type="hidden" name="del[]" value="{{$del['no']}}"><input type="hidden" name="pass"
 									value="{{$pass}}"><input type="hidden" name="mode" value="edit">
-								<a href="javascript:form{{$del['no']}}.submit()">{{$del['no']}}</a></form>
+								<a href="#" onclick="this.closest('form').submit();return false;">{{$del['no']}}</a></form>
 						</td>
 						<td>{{$del['now']}}</td>
 						<td>{{$del['sub']}}</td>
@@ -328,7 +328,7 @@
 						</strong>
 					</form>
 					@else
-					<a href="javascript:form_page{{$del_page['no']}}.submit()">{{$del_page['pageno']}}</a></form>
+					<a href="#" onclick="this.closest('form').submit();return false;">{{$del_page['pageno']}}</a></form>
 					@endif
 					]
 				</div>
@@ -350,7 +350,7 @@
 			<div class="thread">
 				<h2 class="oekaki">ERROR</h2>
 				<p class="err">{!!$mes!!}</p>
-				<p><a href="#" onclick="javascript:window.history.back(-1);return false;">[Back]</a></p>
+				<p><a href="#" onclick="history.back();return false;">[Back]</a></p>
 			</div>
 		</section>
 		{{--
