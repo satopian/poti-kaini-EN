@@ -503,7 +503,7 @@ if(f instanceof HTMLSelectElement&&b instanceof HTMLSelectElement)for(c=0;e>c;c+
 					<form name="Palette">
 						<fieldset id="neo-appletfitWrap">
 							<legend>FIT</legend>
-							<button class="button" type="button" id="neo-appletfit" onclick="appFit.onClick()">App Fit</button>
+							<button class="button" type="button" id="neo-appletfit">App Fit</button>
 						</fieldset>
 						@if($useneo)
 						<fieldset>
@@ -599,8 +599,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 	}
 });
 							</script>
-						</fieldset>
 						@endif
+					</fieldset>
 						<fieldset>
 							<legend>MATRIX</legend>
 							<select class="form" name="m_m">
@@ -617,7 +617,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 					<form name="grad">
 						<fieldset>
 							<legend>GRADATION</legend>
-							<input type="checkbox" name="view" onclick="showHideLayer()">
+							<input type="checkbox" name="view">
 							<input type="button" class="button" value=" Ok " onclick="ChengeGrad()"><br>
 							<select class="form" name="p_st" onchange="GetPalette()">
 								<option>1</option>
@@ -635,9 +635,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 								<option>13</option>
 								<option>14</option>
 							</select>
-							<input class="form gradationColorInputText" type="text" name="pst" size="8" onkeypress="Chenge_()"
-								onchange="Chenge_()">
-							<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" size="8"
+							<input class="form gradationColorInputText" type="text" name="pst" size="8">
+							<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst"
 								onChange="colorPickerChange()" value="#ffffff"><br>
 							<select class="form" name="p_ed" onchange="GetPalette()">
 								<option>1</option>
@@ -1033,6 +1032,7 @@ class appletFit{
 		this.neo_origAppW = {{$w}};
 		this.neo_origAppH = {{$h}};
 		this.resizeTicking = false;
+		this.appFitBtn = document.getElementById("neo-appletfit");
 		this.updateWidthHeight();
 		this.hideButton();
 		this.listener();
@@ -1064,14 +1064,13 @@ class appletFit{
 			@endif
 		}
 		}
-	onClick(){
+	handleClick(){
 		this.view = @if($useneo) document.getElementById("neo-pageView"); @else document.paintbbs; @endif
 		if(!this.view){
 			return;
 		}
 		this.isFit = !this.isFit;
-		const btn = document.getElementById("neo-appletfit");
-		btn.textContent = this.isFit ? this.fitLabel.on : this.fitLabel.off;
+		this.appFitBtn.textContent = this.isFit ? this.fitLabel.on : this.fitLabel.off;
 		this.applyFit();
 		@if($useneo)
 		Neo.resizeCanvas();
@@ -1098,6 +1097,7 @@ class appletFit{
 		@endif
 	}
 	listener(){
+		this.appFitBtn.addEventListener("click", () => this.handleClick());
 		// 画面サイズが変わったとき(フィット中だけ追従)
 		window.addEventListener("resize", () => {
 			this.hideButton();
