@@ -713,7 +713,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 			<div class="thread siihelp">
 				<p>
 					If you make a mistake and change the page or close the window, calm down and reopen the edit page with the
-					same canvas width. Mostly left.
+					same canvas width. Most of it is usually still there.
 				</p>
 				<h2>Basic function (At a minimum, the function you need to remember)</h2>
 				<h3>Basic</h3>
