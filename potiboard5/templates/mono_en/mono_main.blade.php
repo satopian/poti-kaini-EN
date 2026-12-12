@@ -5,9 +5,9 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	@include('parts.style-switcher')
-	<link rel="preload" as="style" href="{{$skindir}}icomoon/style.css" onload="this.rel='stylesheet'">
+	<link rel="stylesheet" href="{{$skindir}}icomoon/style.css">
 	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="preload" as="style" href="lib/lightbox/css/lightbox.min.css" onload="this.rel='stylesheet'">
+	<link rel="stylesheet" href="lib/lightbox/css/lightbox.min.css">
 	<link rel="preload" as="script" href="lib/lightbox/js/lightbox.min.js">
 	<link rel="preload" as="script" href="loadcookie.js?{{$ver}}">
 	<link rel="preload" as="script" href="{{$skindir}}js/mono_common.js?{{$ver}}">
@@ -75,8 +75,10 @@
 			<p class="resm">
 				Reply mode
 				@if($resname)
-				<script>
-					const add_to_com = ()=> {
+									{{-- コピーボタン --}}
+					<button class="copy_button" id="copy_button">Copy the poster name</button>
+					<script>
+						const add_to_com = ()=> {
 						const textField = document.getElementById("p_input_com");
 						const postername = {!! json_encode(htmlspecialchars_decode($resname).$_san,JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!};
 
@@ -90,9 +92,8 @@
 						textField.setSelectionRange(newCursorPosition, newCursorPosition);						// テキストフィールドにフォーカスを設定
 						textField.focus();
 					}
-				</script>
-				{{-- copy button --}}
-				<button class="copy_button" onclick="add_to_com()">Copy the poster name</button>
+					document.getElementById("copy_button").addEventListener("click", () => add_to_com());
+					</script>
 				@endif
 			</p>
 			<hr>
@@ -296,18 +297,9 @@
 					@if($sharebutton)
 					{{-- シェアボタン --}}
 					<span class="share_button">
-						@if($switch_sns)
-						<a href="{{$self}}?mode=set_share_server&encoded_t={{$ress[0]['encoded_t']}}&amp;encoded_u={{$ress[0]['encoded_u']}}"
-							onclick="open_sns_server_window(event,{{$sns_window_width}},{{$sns_window_height}})"><span
+						<a data-shareurl="{{$self}}?mode=set_share_server&encoded_t={{$ress[0]['encoded_t']}}&amp;encoded_u={{$ress[0]['encoded_u']}}"
+							data-width="{{$sns_window_width}}" data-height="{{$sns_window_height}})"><span
 								class="button"><img src="{{$skindir}}img/share-from-square-solid.svg" alt=""> Share on SNS</span></a>
-						@else
-						<a target="_blank"
-							href="https://twitter.com/intent/tweet?text={{$ress[0]['encoded_t']}}&url={{$ress[0]['encoded_u']}}"><span
-								class="button"><img src="{{$skindir}}img/twitter.svg" alt=""> Tweet</span></a>
-						<a target="_blank" class="fb btn" href="http://www.facebook.com/share.php?u={{$ress[0]['encoded_u']}}"><span
-								class="button"><img src="{{$skindir}}img/facebook.svg" alt="">
-								Share</span></a>
-						@endif
 					</span>
 					@endif
 					@if($notres)<span class="button"><a href="{{$self}}?res={{$ress[0]['no']}}"><img src="{{$skindir}}img/rep.svg"

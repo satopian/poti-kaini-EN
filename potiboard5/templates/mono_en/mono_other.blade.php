@@ -6,9 +6,9 @@
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	@include('parts.style-switcher')
 	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="preload" as="style" href="lib/lightbox/css/lightbox.min.css" onload="this.rel='stylesheet'">
+	<link rel="stylesheet" href="lib/lightbox/css/lightbox.min.css">
 	<link rel="preload" as="script" href="lib/lightbox/js/lightbox.min.js">
-	<link rel="preload" as="style" href="{{$skindir}}icomoon/style.css" onload="this.rel='stylesheet'">
+	<link rel="stylesheet" href="{{$skindir}}icomoon/style.css">
 	<link rel="preload" as="script" href="loadcookie.js?{{$ver}}">
 	<link rel="preload" as="script" href="{{$skindir}}js/mono_common.js?{{$ver}}">
 	<style>
@@ -248,7 +248,8 @@
 					<label><input type="radio" name="admin" value="post">Admin Post</label>
 					<input type="hidden" name="mode" value="admin_auth">
 					<input type="hidden" name="token" value="{{$token}}">
-					<input class="form" type="password" name="pass" autocomplete="new-password">
+					<span class="input_disp_none"><input type="text" value="" autocomplete="username"></span>
+					<input class="form" type="password" name="pass" autocomplete="current-password">
 					<input class="button" type="submit" value="Login">
 				</form>
 			</div>
@@ -295,10 +296,10 @@
 					<tr>
 						<td><input form="delete" type="checkbox" name="del[]" value="{{$del['no']}}"></td>
 						<td>
-							<form action="{{$self}}" method="post" id="form{{$del['no']}}">
+							<form action="{{$self}}" method="post" id="form{{$del['no']}}" data-admin-edit-form>
 								<input type="hidden" name="del[]" value="{{$del['no']}}"><input type="hidden" name="pass"
 									value="{{$pass}}"><input type="hidden" name="mode" value="edit">
-								<a href="#" onclick="this.closest('form').submit();return false;">{{$del['no']}}</a></form>
+									<a href="#" data-admin-submit-link>{{$del['no']}}</a></form>
 						</td>
 						<td>{{$del['now']}}</td>
 						<td>{{$del['sub']}}</td>
@@ -306,10 +307,8 @@
 						<td>{{$del['com']}}</td>
 						<td>{{$del['host']}}</td>
 						<td>@if($del['src'])
-							<a href="{{$del['src']}}" target="_blank" rel="noopener" title="{{$del['no']}}"
-								data-lightbox="{{$del['no']}}">{{$del['srcname']}}</a>
-							({{$del['size_kb']}})KB @endif
-						</td>
+							<a href="{{$del['src']}}" target="_blank" rel="noopener" title="{{$del['no']}}" data-lightbox="{{$del['no']}}">{{$del['srcname']}}</a>
+							({{$del['size_kb']}})KB @endif</td>
 						<td>@if($del['src']){{$del['chk']}}@endif</td>
 					</tr>
 					@endforeach
@@ -317,7 +316,7 @@
 				@if($del_pages)
 				@foreach($del_pages as $del_page)
 				<div class="del_page">[
-					<form action="{{$self}}" method="post" id="form_page{{$del_page['no']}}">
+					<form action="{{$self}}" method="post" id="form_page{{$del_page['no']}}" data-admin-page-form>
 						<input type="hidden" name="mode" value="admin_auth">
 						<input type="hidden" name="token" value="{{$token}}">
 						<input type="hidden" name="admin" value="del">
@@ -328,7 +327,7 @@
 						</strong>
 					</form>
 					@else
-					<a href="#" onclick="this.closest('form').submit();return false;">{{$del_page['pageno']}}</a></form>
+				<a href="#" data-admin-submit-link>{{$del_page['pageno']}}</a></form>
 					@endif
 					]
 				</div>
@@ -340,21 +339,35 @@
 				<p>&lt;&lt;Image all size : {{$all}} KB &gt;&gt;</p>
 			</div>
 		</section>
-		{{--
-		<!-- (========== ADMIN MODE -DELETE-(管理モード(削除)) end ==========) --> --}}
+		<script>
+		/**
+		 * 管理モード(削除): リンクのクリックで所属フォームを送信する。
+		 * 対象: 記事番号(編集画面へ)、ページ送り。
+		 * data-admin-submit-link を持つ a 要素が対象。
+		 * aタグのままにしているのは、スキン側のリンク装飾をそのまま効かせるため。
+		 */
+		document.addEventListener('click', (e) => {
+			const a = e.target instanceof Element ? e.target.closest('[data-admin-submit-link]') : null;
+			if (!a) return;
+			const form = a.closest('form');
+			if (!form?.matches('[data-admin-edit-form], [data-admin-page-form]')) return;
+
+			e.preventDefault();
+			a.closest('form')?.requestSubmit();
+		});
+		</script>
 		@endif
+		{{--  (========== ADMIN MODE -DELETE-(管理モード(削除)) end ==========)  --}}
 		@if($err_mode)
-		{{--
-		<!-- (========== ERROR MODE(エラー画面) start ==========) --> --}}
+		{{-- (========== ERROR MODE(エラー画面) start ==========) --}}
 		<section>
 			<div class="thread">
 				<h2 class="oekaki">ERROR</h2>
 				<p class="err">{!!$mes!!}</p>
-				<p><a href="#" onclick="history.back();return false;">[Back]</a></p>
+				<p><a href="#" data-action="historyback">[Back]</a></p>
 			</div>
 		</section>
-		{{--
-		<!-- (========== ERROR MODE(エラー画面) end ==========) --> --}}
+		{{-- (========== ERROR MODE(エラー画面) end ==========) --}}
 		@endif
 	</main>
 	<footer>

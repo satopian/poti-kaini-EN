@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v7.28.1';
-const POTI_LOT = 'lot.20261206';
+const POTI_VER = 'v7.29.0';
+const POTI_LOT = 'lot.20261212';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -222,7 +222,6 @@ defined("ALLOW_ADMINS_TO_USE_ALL_APPS_REGARDLESS_OF_SETTINGS") or define("ALLOW_
 defined("ALLOW_ALL_APPS_TO_CONTINUE_DRAWING") or define("ALLOW_ALL_APPS_TO_CONTINUE_DRAWING", "0");
 //URL入力欄を使用する する:1 しない:0
 defined("USE_URL_INPUT_FIELD") or define("USE_URL_INPUT_FIELD", "1");
-defined("SWITCH_SNS") or define("SWITCH_SNS", "1");
 defined("SNS_WINDOW_WIDTH") or define("SNS_WINDOW_WIDTH","600");
 defined("SNS_WINDOW_HEIGHT") or define("SNS_WINDOW_HEIGHT","600");
 defined("USE_ADMIN_LINK") or define("USE_ADMIN_LINK","1");
@@ -526,7 +525,7 @@ function basicpart(): array {
 	$dat['skindir'] = 'templates/'.SKIN_DIR;
 	$dat['for_new_post'] = (!USE_IMG_UPLOAD && DENY_COMMENTS_ONLY||DIARY) ? false : true;
 	$dat['diary'] = DIARY ? true : false;
-	$dat['switch_sns'] = SWITCH_SNS;
+	$dat['switch_sns'] = true;
 	$dat['sns_window_width'] = (int)SNS_WINDOW_WIDTH;
 	$dat['sns_window_height'] = (int)SNS_WINDOW_HEIGHT;
 	$dat['is_IE'] = true;//古いテンプレートの互換性のため

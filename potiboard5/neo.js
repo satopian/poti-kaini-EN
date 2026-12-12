@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.18 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.20 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.18";
+  Neo.version = "1.8.20";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -1457,7 +1457,7 @@
       }
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -1511,7 +1511,7 @@
           break;
       }
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
     drawTone() {
@@ -1587,7 +1587,7 @@
         this.drawOnce = true;
       }
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
     draw() {
@@ -1654,7 +1654,7 @@
       }
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -1713,7 +1713,7 @@
       }
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -1761,7 +1761,7 @@
     update() {
       this.draw(Neo.painter.maskColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
     /**
@@ -1831,7 +1831,7 @@
       this.mode = Neo.painter.drawType;
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -2015,7 +2015,7 @@
         this.slider.style.width = width.toFixed(2) + "px";
       }
       if (this.label instanceof HTMLElement) {
-        this.label.innerHTML = this.prefix + this.value.toFixed(0);
+        this.label.textContent = this.prefix + this.value.toFixed(0);
       }
     }
   };
@@ -2161,7 +2161,7 @@
       if (this.slider instanceof HTMLElement) {
         this.slider.style.height = height.toFixed(2) + "px";
         if (this.label instanceof HTMLElement) {
-          this.label.innerHTML = this.value + "px";
+          this.label.textContent = this.value + "px";
         }
         this.slider.style.backgroundColor = Neo.painter.foregroundColor;
       }
@@ -2576,7 +2576,7 @@
       this.markElement.style.left = markX + "px";
       var seekX = this.seek / this.length * this.width;
       this.seekElement.style.width = seekX + "px";
-      this.textElement.innerHTML = this.seek + "/" + this.length;
+      this.textElement.textContent = this.seek + "/" + this.length;
     }
     /** @param {TouchEvent|PointerEvent} e */
     _touchHandler(e) {
@@ -3821,20 +3821,20 @@
       this.reverse = false;
       this.lineType = Painter.LINETYPE_NONE;
     }
-    /** @param {Painter} oe * */
+    /** @param {Painter} oe */
     init(oe) {
     }
     kill() {
     }
-    /** @param {Painter} oe * */
+    /** @param {Painter} oe */
     downHandler(oe) {
       this.startX = oe.mouseX;
       this.startY = oe.mouseY;
     }
-    /** @param {Painter} oe * */
+    /** @param {Painter} oe */
     upHandler(oe) {
     }
-    /** @param {Painter} oe * */
+    /** @param {Painter} oe */
     moveHandler(oe) {
     }
     /** @param {Painter} oe */
@@ -3854,7 +3854,7 @@
     }
     cancelBezier() {
     }
-    /** @param {Painter} oe * */
+    /** @param {Painter} oe */
     transformForZoom(oe) {
       var ctx = oe.destCanvasCtx;
       ctx.translate(oe.canvasWidth * 0.5, oe.canvasHeight * 0.5);
@@ -4068,7 +4068,7 @@
     /**
      * FreeHand (手書き)
      *  @param {Painter} oe
-     * */
+     */
     freeHandDownHandler(oe) {
       oe._pushUndo();
       oe.prepareDrawing();
@@ -4167,7 +4167,7 @@
     /**
      * Line (直線)
      *  @param {Painter} oe
-     * */
+     */
     lineDownHandler(oe) {
       this.isUpMove = false;
       this.startX = Math.floor(oe.mouseX);
@@ -4197,7 +4197,7 @@
      *  @param {Painter} oe
      *  @param {number} [mx]
      *  @param {number} [my]
-     * */
+     */
     drawLineCursor(oe, mx = 0, my = 0) {
       if (!mx) mx = Math.floor(oe.mouseX);
       if (!my) my = Math.floor(oe.mouseY);
@@ -4216,7 +4216,7 @@
     /**
      *  Bezier (BZ曲線)
      *  @param {Painter} oe
-     * */
+     */
     bezierDownHandler(oe) {
       oe.isBezierActive = true;
       this.isUpMove = false;
@@ -5394,7 +5394,7 @@
      * 現在のツールに対しては終了処理（kill）を行い、安全に切り替える。
      */
     popTool() {
-      var tool = this.tool;
+      const tool = this.tool;
       if (tool && tool.kill) {
         tool.kill();
       }
@@ -5410,9 +5410,9 @@
      */
     getCurrentTool() {
       if (this.tool) {
-        var tool = this.tool;
+        let tool = this.tool;
         if (tool && tool.type == _Painter.TOOLTYPE_SLIDER) {
-          var stack = this.toolStack;
+          const stack = this.toolStack;
           if (stack.length > 0) {
             tool = stack[stack.length - 1];
           }
@@ -5520,8 +5520,8 @@
       var _a, _b;
       width = parseInt(String(width));
       height = parseInt(String(height));
-      var destWidth = parseInt(String(div.clientWidth));
-      var destHeight = parseInt(String(div.clientHeight));
+      const destWidth = parseInt(String(div.clientWidth));
+      const destHeight = parseInt(String(div.clientHeight));
       this.destWidth = width;
       this.destHeight = height;
       this.canvasWidth = width;
@@ -5758,7 +5758,7 @@
       text.setAttribute("contentEditable", "true");
       text.spellcheck = false;
       text.className = "inputText";
-      text.innerHTML = "";
+      text.textContent = "";
       text.style.display = "none";
       (_a = this.container) == null ? void 0 : _a.appendChild(text);
       this.inputText = text;
@@ -6750,7 +6750,7 @@
      * @param {string|number} color
      */
     setColor(color) {
-      if (typeof color != "string") color = this.getColorString(color);
+      color = typeof color === "string" ? color : this.getColorString(color);
       this.foregroundColor = color;
       updateUI();
     }
@@ -6851,9 +6851,9 @@
           return r0 != r || g0 != g || b0 != b ? true : false;
         case _Painter.MASKTYPE_ADD:
           if (a0 > 0) {
-            var sort = this.sortColor(r0, g0, b0);
-            for (var i = 0; i < 3; i++) {
-              var c = sort[i];
+            const sort = this.sortColor(r0, g0, b0);
+            for (let i = 0; i < 3; i++) {
+              const c = sort[i];
               if (buf8[index + c] < this._currentColor[c]) return true;
             }
             return false;
@@ -6862,9 +6862,9 @@
           }
         case _Painter.MASKTYPE_SUB:
           if (a0 > 0) {
-            var sort = this.sortColor(r0, g0, b0);
-            for (var i = 0; i < 3; i++) {
-              var c = sort[i];
+            const sort = this.sortColor(r0, g0, b0);
+            for (let i = 0; i < 3; i++) {
+              const c = sort[i];
               if (buf8[index + c] > this._currentColor[c]) return true;
             }
             return false;
@@ -6923,29 +6923,29 @@
      * @param {number} y - 相対Y座標
      */
     setPenPoint(buf8, width, x, y) {
-      var d = this._currentWidth;
+      const d = this._currentWidth;
       const r0 = Math.floor(d / 2);
       x -= r0;
       y -= r0;
-      var index = (y * width + x) * 4;
-      var shape = this._roundData[d];
-      var shapeIndex = 0;
-      var r1 = this._currentColor[0];
-      var g1 = this._currentColor[1];
-      var b1 = this._currentColor[2];
-      var a1 = this.getAlpha(_Painter.ALPHATYPE_PEN);
+      let index = (y * width + x) * 4;
+      const shape = this._roundData[d];
+      let shapeIndex = 0;
+      const r1 = this._currentColor[0];
+      const g1 = this._currentColor[1];
+      const b1 = this._currentColor[2];
+      const a1 = this.getAlpha(_Painter.ALPHATYPE_PEN);
       if (a1 == 0) return;
-      for (var i = 0; i < d; i++) {
-        for (var j = 0; j < d; j++) {
+      for (let i = 0; i < d; i++) {
+        for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
             let r02 = buf8[index + 0];
             let g0 = buf8[index + 1];
             let b0 = buf8[index + 2];
             let a0 = buf8[index + 3] / 255;
-            var a = a0 + a1 - a0 * a1;
+            let a = a0 + a1 - a0 * a1;
             let r = r02, g = g0, b = b0;
             if (a > 0) {
-              var a1x = Math.max(a1, 1 / 255);
+              const a1x = Math.max(a1, 1 / 255);
               r = (r1 * a1x + r02 * a0 * (1 - a1x)) / a;
               g = (g1 * a1x + g0 * a0 * (1 - a1x)) / a;
               b = (b1 * a1x + b0 * a0 * (1 - a1x)) / a;
@@ -6953,7 +6953,7 @@
               g = g1 > g0 ? Math.ceil(g) : Math.floor(g);
               b = b1 > b0 ? Math.ceil(b) : Math.floor(b);
             }
-            var tmp = a * 255;
+            const tmp = a * 255;
             a = Math.ceil(tmp);
             buf8[index + 0] = r;
             buf8[index + 1] = g;
@@ -6988,8 +6988,8 @@
       const b1 = this._currentColor[2];
       const a1 = this.getAlpha(_Painter.ALPHATYPE_BRUSH);
       if (a1 == 0) return;
-      for (var i = 0; i < d; i++) {
-        for (var j = 0; j < d; j++) {
+      for (let i = 0; i < d; i++) {
+        for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
             let r02 = buf8[index + 0];
             let g0 = buf8[index + 1];
@@ -6998,7 +6998,7 @@
             let a = a0 + a1 - a0 * a1;
             let r = r02, g = g0, b = b0;
             if (a > 0) {
-              let a1x = Math.max(a1, 1 / 255);
+              const a1x = Math.max(a1, 1 / 255);
               r = (r1 * a1x + r02 * a0) / (a0 + a1x);
               g = (g1 * a1x + g0 * a0) / (a0 + a1x);
               b = (b1 * a1x + b0 * a0) / (a0 + a1x);
@@ -7006,7 +7006,7 @@
               g = g1 > g0 ? Math.ceil(g) : Math.floor(g);
               b = b1 > b0 ? Math.ceil(b) : Math.floor(b);
             }
-            var tmp = a * 255;
+            const tmp = a * 255;
             a = Math.ceil(tmp);
             buf8[index + 0] = r;
             buf8[index + 1] = g;
@@ -7031,22 +7031,22 @@
      * @returns {void}
      */
     setTonePoint(buf8, width, x, y, x0, y0) {
-      var d = this._currentWidth;
-      var r0 = Math.floor(d / 2);
+      const d = this._currentWidth;
+      const r0 = Math.floor(d / 2);
       x -= r0;
       y -= r0;
       x0 -= r0;
       y0 -= r0;
-      var shape = this._roundData[d];
-      var shapeIndex = 0;
-      var index = (y * width + x) * 4;
+      const shape = this._roundData[d];
+      let shapeIndex = 0;
+      let index = (y * width + x) * 4;
       const r = this._currentColor[0];
       const g = this._currentColor[1];
       const b = this._currentColor[2];
       const a = this._currentColor[3];
       const toneData = this.getToneData(a);
-      for (var i = 0; i < d; i++) {
-        for (var j = 0; j < d; j++) {
+      for (let i = 0; i < d; i++) {
+        for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
             if (toneData[(y0 + i) % 4 + (x0 + j) % 4 * 4]) {
               buf8[index + 0] = r;
@@ -7079,10 +7079,10 @@
       let shapeIndex = 0;
       let index = (y * width + x) * 4;
       const a = Math.floor(this._currentColor[3]);
-      for (var i = 0; i < d; i++) {
-        for (var j = 0; j < d; j++) {
+      for (let i = 0; i < d; i++) {
+        for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            var k = buf8[index + 3] / 255 * (1 - a / 255);
+            let k = buf8[index + 3] / 255 * (1 - a / 255);
             buf8[index + 3] -= a / (d * (255 - a) / 255);
           }
           index += 4;
@@ -7103,33 +7103,33 @@
      * @returns {void}
      */
     setBlurPoint(buf8, width, x, y, x0, y0) {
-      var d = this._currentWidth;
-      var r0 = Math.floor(d / 2);
+      const d = this._currentWidth;
+      const r0 = Math.floor(d / 2);
       x -= r0;
       y -= r0;
-      var shape = this._roundData[d];
-      var shapeIndex = 0;
-      var height = buf8.length / (width * 4);
-      var a1 = this._currentColor[3] / 255 / 12;
+      const shape = this._roundData[d];
+      let shapeIndex = 0;
+      const height = buf8.length / (width * 4);
+      const a1 = this._currentColor[3] / 255 / 12;
       if (a1 == 0) return;
-      var blur = a1;
-      var tmp = new Uint8ClampedArray(buf8.length);
-      for (var i = 0; i < buf8.length; i++) {
+      let blur = a1;
+      let tmp = new Uint8ClampedArray(buf8.length);
+      for (let i = 0; i < buf8.length; i++) {
         tmp[i] = buf8[i];
       }
-      var left = x0 - x - r0;
-      var top = y0 - y - r0;
-      var xstart = 0, xend = d;
-      var ystart = 0, yend = d;
+      let left = x0 - x - r0;
+      let top = y0 - y - r0;
+      let xstart = 0, xend = d;
+      let ystart = 0, yend = d;
       if (xstart > left) xstart = -left;
       if (ystart > top) ystart = -top;
       if (xend > this.canvasWidth - left) xend = this.canvasWidth - left;
       if (yend > this.canvasHeight - top) yend = this.canvasHeight - top;
-      for (var j = ystart; j < yend; j++) {
-        var index = (j * width + xstart) * 4;
-        for (var i = xstart; i < xend; i++) {
+      for (let j = ystart; j < yend; j++) {
+        let index = (j * width + xstart) * 4;
+        for (let i = xstart; i < xend; i++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            var rgba = [0, 0, 0, 0, 0];
+            const rgba = [0, 0, 0, 0, 0];
             this.addBlur(tmp, index, 1 - blur * 4, rgba);
             if (i > xstart) this.addBlur(tmp, index - 4, blur, rgba);
             if (i < xend - 1) this.addBlur(tmp, index + 4, blur, rgba);
@@ -7156,17 +7156,17 @@
       let r1;
       let g1;
       let b1;
-      var d = this._currentWidth;
+      const d = this._currentWidth;
       const r0 = Math.floor(d / 2);
       x -= r0;
       y -= r0;
-      var index = (y * width + x) * 4;
-      var shape = this._roundData[d];
-      var shapeIndex = 0;
-      var a1 = this.getAlpha(_Painter.ALPHATYPE_BRUSH);
+      let index = (y * width + x) * 4;
+      const shape = this._roundData[d];
+      let shapeIndex = 0;
+      const a1 = this.getAlpha(_Painter.ALPHATYPE_BRUSH);
       if (a1 == 0) return;
-      for (var i = 0; i < d; i++) {
-        for (var j = 0; j < d; j++) {
+      for (let i = 0; i < d; i++) {
+        for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
             let r02 = buf8[index + 0];
             let g0 = buf8[index + 1];
@@ -7185,7 +7185,7 @@
             const g = Math.ceil(g1);
             const b = Math.ceil(b1);
             let a = a0;
-            var tmp = a * 255;
+            const tmp = a * 255;
             a = Math.ceil(tmp);
             buf8[index + 0] = r;
             buf8[index + 1] = g;
@@ -7211,17 +7211,17 @@
       let r1;
       let g1;
       let b1;
-      var d = this._currentWidth;
+      const d = this._currentWidth;
       const r0 = Math.floor(d / 2);
       x -= r0;
       y -= r0;
-      var index = (y * width + x) * 4;
-      var shape = this._roundData[d];
-      var shapeIndex = 0;
-      var a1 = this.getAlpha(_Painter.ALPHATYPE_BRUSH);
+      let index = (y * width + x) * 4;
+      const shape = this._roundData[d];
+      let shapeIndex = 0;
+      const a1 = this.getAlpha(_Painter.ALPHATYPE_BRUSH);
       if (a1 == 0) return;
-      for (var i = 0; i < d; i++) {
-        for (var j = 0; j < d; j++) {
+      for (let i = 0; i < d; i++) {
+        for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
             let r02 = buf8[index + 0];
             let g0 = buf8[index + 1];
@@ -7240,7 +7240,7 @@
             const g = Math.floor(g1);
             const b = Math.floor(b1);
             let a = a0;
-            var tmp = a * 255;
+            let tmp = a * 255;
             a = Math.ceil(tmp);
             buf8[index + 0] = r;
             buf8[index + 1] = g;
@@ -7263,7 +7263,7 @@
      * @returns {void}
      */
     xorPixel(buf32, bufWidth, x, y, c) {
-      var index = y * bufWidth + x;
+      let index = y * bufWidth + x;
       if (!c) c = 16777215;
       buf32[index] ^= c;
     }
@@ -7284,12 +7284,12 @@
      * @returns {Array<number>} 算出された座標 [x, y] を返す。
      */
     getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3) {
-      var a0 = (1 - t) * (1 - t) * (1 - t);
-      var a1 = (1 - t) * (1 - t) * t * 3;
-      var a2 = (1 - t) * t * t * 3;
-      var a3 = t * t * t;
-      var x = x0 * a0 + x1 * a1 + x2 * a2 + x3 * a3;
-      var y = y0 * a0 + y1 * a1 + y2 * a2 + y3 * a3;
+      const a0 = (1 - t) * (1 - t) * (1 - t);
+      const a1 = (1 - t) * (1 - t) * t * 3;
+      const a2 = (1 - t) * t * t * 3;
+      const a3 = t * t * t;
+      const x = x0 * a0 + x1 * a1 + x2 * a2 + x3 * a3;
+      const y = y0 * a0 + y1 * a1 + y2 * a2 + y3 * a3;
       return [x, y];
     }
     /**
@@ -7312,28 +7312,28 @@
      * @returns {void}
      */
     drawBezier(ctx, x0, y0, x1, y1, x2, y2, x3, y3, type, isReplay, isPreview = false) {
-      var points = [
+      const points = [
         [x0, y0],
         [x1, y1],
         [x2, y2],
         [x3, y3]
       ];
-      var ref = this;
+      const ref = this;
       this.draw(
         ctx,
         points,
         /** @type {DrawCallback} */
         function(left, top, width, height, buf8, imageData) {
-          var n = Math.ceil((width + height) * 2.5);
-          var oType = ref._currentMaskType;
-          var oAlpha = ref._currentColor[3];
+          const n = Math.ceil((width + height) * 2.5);
+          const oType = ref._currentMaskType;
+          const oAlpha = ref._currentColor[3];
           if (isPreview) {
             ref._currentMaskType = _Painter.MASKTYPE_NONE;
             ref._currentColor[3] = 255;
           }
-          for (var i = 0; i < n; i++) {
-            var t = i * 1 / n;
-            var p = ref.getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3);
+          for (let i = 0; i < n; i++) {
+            let t = i * 1 / n;
+            let p = ref.getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3);
             p[0] = Math.round(p[0]);
             p[1] = Math.round(p[1]);
             ref.plot(
@@ -7365,11 +7365,11 @@
       y0 = Math.floor(y0);
       x1 = Math.floor(x1);
       y1 = Math.floor(y1);
-      var points = [
+      const points = [
         [x0, y0],
         [x1, y1]
       ];
-      var ref = this;
+      const ref = this;
       this.aerr = 0;
       this.draw(
         ctx,
@@ -7397,24 +7397,29 @@
      * @returns {void}
      */
     draw(ctx, points, callback) {
-      var xs = [], ys = [];
-      for (var i = 0; i < points.length; i++) {
-        var point = points[i];
+      const xs = [], ys = [];
+      for (let i = 0; i < points.length; i++) {
+        const point = points[i];
         xs.push(Math.round(point[0]));
         ys.push(Math.round(point[1]));
       }
-      var xmin = Math.min.apply(null, xs);
-      var xmax = Math.max.apply(null, xs);
-      var ymin = Math.min.apply(null, ys);
-      var ymax = Math.max.apply(null, ys);
-      var r = Math.ceil(this._currentWidth / 2);
-      var left = xmin - r;
-      var top = ymin - r;
-      var width = xmax - xmin;
-      var height = ymax - ymin;
-      var imageData = ctx.getImageData(left, top, width + r * 2, height + r * 2);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const xmin = Math.min.apply(null, xs);
+      const xmax = Math.max.apply(null, xs);
+      const ymin = Math.min.apply(null, ys);
+      const ymax = Math.max.apply(null, ys);
+      const r = Math.ceil(this._currentWidth / 2);
+      const left = xmin - r;
+      const top = ymin - r;
+      const width = xmax - xmin;
+      const height = ymax - ymin;
+      const imageData = ctx.getImageData(
+        left,
+        top,
+        width + r * 2,
+        height + r * 2
+      );
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       callback(left, top, width, height, buf8, imageData);
       imageData.data.set(buf8);
       ctx.putImageData(imageData, left, top);
@@ -7428,19 +7433,19 @@
      * @returns {void}
      */
     bresenham(points, callback) {
-      var x0 = points[0][0];
-      var y0 = points[0][1];
-      var x1 = points[1][0];
-      var y1 = points[1][1];
-      var dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
-      var dy = Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
-      var err = (dx > dy ? dx : -dy) / 2;
+      let x0 = points[0][0];
+      let y0 = points[0][1];
+      const x1 = points[1][0];
+      const y1 = points[1][1];
+      const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+      const dy = Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+      let err = (dx > dy ? dx : -dy) / 2;
       while (true) {
         if (this.prevLine == null || !(this.prevLine[0][0] == x0 && this.prevLine[0][1] == y0 || this.prevLine[1][0] == x0 && this.prevLine[1][1] == y0)) {
           callback(x0, y0);
         }
         if (x0 === x1 && y0 === y1) break;
-        var e2 = err;
+        let e2 = err;
         if (e2 > -dx) {
           err -= dy;
           x0 += sx;
@@ -7461,8 +7466,8 @@
      * @returns {void}
      */
     plot(point, callback) {
-      var x0 = point[0];
-      var y0 = point[1];
+      const x0 = point[0];
+      const y0 = point[1];
       if (this.prevLine == null || !(this.prevLine[0][0] == x0 && this.prevLine[0][1] == y0)) {
         callback(x0, y0);
       }
@@ -7497,9 +7502,9 @@
      * @returns {void}
      */
     xorRect(buf32, bufWidth, x, y, width, height, c) {
-      var index = y * bufWidth + x;
-      for (var j = 0; j < height; j++) {
-        for (var i = 0; i < width; i++) {
+      let index = y * bufWidth + x;
+      for (let j = 0; j < height; j++) {
+        for (let i = 0; i < width; i++) {
           buf32[index] ^= c;
           index++;
         }
@@ -7525,32 +7530,32 @@
       width = Math.round(width);
       height = Math.round(height);
       if (width == 0 || height == 0) return;
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var index = 0;
+      let imageData = ctx.getImageData(x, y, width, height);
+      let buf32 = new Uint32Array(imageData.data.buffer);
+      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      let index = 0;
       if (!c) c = 16777215;
       if (isFill) {
         this.xorRect(buf32, width, 0, 0, width, height, c);
       } else {
-        for (var i = 0; i < width; i++) {
+        for (let i = 0; i < width; i++) {
           buf32[index] = buf32[index] ^= c;
           index++;
         }
         if (height > 1) {
           index = width;
-          for (var i = 1; i < height; i++) {
+          for (let i = 1; i < height; i++) {
             buf32[index] = buf32[index] ^= c;
             index += width;
           }
           if (width > 1) {
             index = width * 2 - 1;
-            for (var i = 1; i < height - 1; i++) {
+            for (let i = 1; i < height - 1; i++) {
               buf32[index] = buf32[index] ^= c;
               index += width;
             }
             index = width * (height - 1) + 1;
-            for (var i = 1; i < width; i++) {
+            for (let i = 1; i < width; i++) {
               buf32[index] = buf32[index] ^= c;
               index++;
             }
@@ -7577,16 +7582,16 @@
       height = Math.round(height);
       if (width == 0 || height == 0) return;
       if (!c) c = 16777215;
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var a = width - 1, b = height - 1, b1 = b & 1;
-      var dx = 4 * (1 - a) * b * b, dy = 4 * (b1 + 1) * a * a;
-      var err = dx + dy + b1 * a * a, e2;
-      var x0 = x;
-      var y0 = y;
-      var x1 = x0 + a;
-      var y1 = y0 + b;
+      let imageData = ctx.getImageData(x, y, width, height);
+      let buf32 = new Uint32Array(imageData.data.buffer);
+      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      let a = width - 1, b = height - 1, b1 = b & 1;
+      let dx = 4 * (1 - a) * b * b, dy = 4 * (b1 + 1) * a * a;
+      let err = dx + dy + b1 * a * a, e2;
+      let x0 = x;
+      let y0 = y;
+      let x1 = x0 + a;
+      let y1 = y0 + b;
       if (x0 > x1) {
         x0 = x1;
         x1 += a;
@@ -7596,7 +7601,7 @@
       y1 = y0 - b1;
       a *= 8 * a;
       b1 = 8 * b * b;
-      var ymin = y0 - 1;
+      let ymin = y0 - 1;
       do {
         if (isFill) {
           if (ymin < y0) {
@@ -7650,22 +7655,22 @@
       x1 = Math.round(x1);
       y0 = Math.round(y0);
       y1 = Math.round(y1);
-      var width = Math.abs(x1 - x0);
-      var height = Math.abs(y1 - y0);
-      var left = x0 < x1 ? x0 : x1;
-      var top = y0 < y1 ? y0 : y1;
-      var imageData = ctx.getImageData(left, top, width + 1, height + 1);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var dx = width, sx = x0 < x1 ? 1 : -1;
-      var dy = height, sy = y0 < y1 ? 1 : -1;
-      var err = (dx > dy ? dx : -dy) / 2;
+      const width = Math.abs(x1 - x0);
+      const height = Math.abs(y1 - y0);
+      const left = x0 < x1 ? x0 : x1;
+      const top = y0 < y1 ? y0 : y1;
+      const imageData = ctx.getImageData(left, top, width + 1, height + 1);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const dx = width, sx = x0 < x1 ? 1 : -1;
+      const dy = height, sy = y0 < y1 ? 1 : -1;
+      let err = (dx > dy ? dx : -dy) / 2;
       while (true) {
         if (this.prevLine == null || !(this.prevLine[0] == x0 && this.prevLine[1] == y0 || this.prevLine[2] == x0 && this.prevLine[3] == y0)) {
           this.xorPixel(buf32, imageData.width, x0 - left, y0 - top, c);
         }
         if (x0 === x1 && y0 === y1) break;
-        var e2 = err;
+        let e2 = err;
         if (e2 > -dx) {
           err -= dy;
           x0 += sx;
@@ -7687,23 +7692,23 @@
      * @param {number} height - 高さ。
      */
     eraseRect(layer, x, y, width, height) {
-      var ctx = this.canvasCtx[layer];
+      const ctx = this.canvasCtx[layer];
       x = Math.round(x);
       y = Math.round(y);
       width = Math.round(width);
       height = Math.round(height);
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var index = 0;
-      var a = 1 - this._currentColor[3] / 255;
+      const imageData = ctx.getImageData(x, y, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      let index = 0;
+      let a = 1 - this._currentColor[3] / 255;
       if (a != 0) {
         a = Math.ceil(2 / a);
       } else {
         a = 255;
       }
-      for (var j = 0; j < height; j++) {
-        for (var i = 0; i < width; i++) {
+      for (let j = 0; j < height; j++) {
+        for (let i = 0; i < width; i++) {
           if (!this.isMasked(buf8, index)) {
             buf8[index + 3] -= a;
           }
@@ -7723,20 +7728,20 @@
      * @returns {void}
      */
     flipH(layer, x, y, width, height) {
-      var ctx = this.canvasCtx[layer];
+      const ctx = this.canvasCtx[layer];
       x = Math.round(x);
       y = Math.round(y);
       width = Math.round(width);
       height = Math.round(height);
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var half = Math.floor(width / 2);
-      for (var j = 0; j < height; j++) {
-        var index = j * width;
-        var index2 = index + (width - 1);
-        for (var i = 0; i < half; i++) {
-          var value = buf32[index + i];
+      const imageData = ctx.getImageData(x, y, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const half = Math.floor(width / 2);
+      for (let j = 0; j < height; j++) {
+        let index = j * width;
+        let index2 = index + (width - 1);
+        for (let i = 0; i < half; i++) {
+          let value = buf32[index + i];
           buf32[index + i] = buf32[index2 - i];
           buf32[index2 - i] = value;
         }
@@ -7754,20 +7759,20 @@
      * @returns {void}
      */
     flipV(layer, x, y, width, height) {
-      var ctx = this.canvasCtx[layer];
+      const ctx = this.canvasCtx[layer];
       x = Math.round(x);
       y = Math.round(y);
       width = Math.round(width);
       height = Math.round(height);
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var half = Math.floor(height / 2);
-      for (var j = 0; j < half; j++) {
-        var index = j * width;
-        var index2 = (height - 1 - j) * width;
-        for (var i = 0; i < width; i++) {
-          var value = buf32[index + i];
+      const imageData = ctx.getImageData(x, y, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const half = Math.floor(height / 2);
+      for (let j = 0; j < half; j++) {
+        let index = j * width;
+        let index2 = (height - 1 - j) * width;
+        for (let i = 0; i < width; i++) {
+          let value = buf32[index + i];
           buf32[index + i] = buf32[index2 + i];
           buf32[index2 + i] = value;
         }
@@ -7789,31 +7794,31 @@
       y = Math.round(y);
       width = Math.round(width);
       height = Math.round(height);
-      var r = 0;
-      var g = 0;
-      var b = 0;
-      var imageData = [];
-      var buf32 = [];
-      var buf8 = [];
-      for (var i = 0; i < 2; i++) {
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let imageData = [];
+      let buf32 = [];
+      let buf8 = [];
+      for (let i = 0; i < 2; i++) {
         imageData[i] = this.canvasCtx[i].getImageData(x, y, width, height);
         buf32[i] = new Uint32Array(imageData[i].data.buffer);
         buf8[i] = new Uint8ClampedArray(imageData[i].data.buffer);
       }
-      var dst = layer;
-      var src = dst == 1 ? 0 : 1;
-      var size = width * height;
-      var index = 0;
-      for (var i = 0; i < size; i++) {
-        var r0 = buf8[0][index + 0];
-        var g0 = buf8[0][index + 1];
-        var b0 = buf8[0][index + 2];
-        var a0 = buf8[0][index + 3] / 255;
-        var r1 = buf8[1][index + 0];
-        var g1 = buf8[1][index + 1];
-        var b1 = buf8[1][index + 2];
-        var a1 = buf8[1][index + 3] / 255;
-        var a = a0 + a1 - a0 * a1;
+      const dst = layer;
+      const src = dst == 1 ? 0 : 1;
+      const size = width * height;
+      let index = 0;
+      for (let i = 0; i < size; i++) {
+        const r0 = buf8[0][index + 0];
+        const g0 = buf8[0][index + 1];
+        const b0 = buf8[0][index + 2];
+        const a0 = buf8[0][index + 3] / 255;
+        const r1 = buf8[1][index + 0];
+        const g1 = buf8[1][index + 1];
+        const b1 = buf8[1][index + 2];
+        const a1 = buf8[1][index + 3] / 255;
+        const a = a0 + a1 - a0 * a1;
         if (a > 0) {
           r = Math.floor((r1 * a1 + r0 * a0 * (1 - a1)) / a + 0.5);
           g = Math.floor((g1 * a1 + g0 * a0 * (1 - a1)) / a + 0.5);
@@ -7829,7 +7834,7 @@
         buf8[dst][index + 3] = Math.floor(a * 255 + 0.5);
         index += 4;
       }
-      for (var i = 0; i < 2; i++) {
+      for (let i = 0; i < 2; i++) {
         imageData[i].data.set(buf8[i]);
         this.canvasCtx[i].putImageData(imageData[i], x, y);
       }
@@ -7849,23 +7854,23 @@
       y = Math.round(y);
       width = Math.round(width);
       height = Math.round(height);
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var tmp = new Uint8ClampedArray(buf8.length);
-      for (var i = 0; i < buf8.length; i++) tmp[i] = buf8[i];
-      var index = 0;
-      var a1 = this._currentColor[3] / 255 / 12;
-      var blur = a1;
-      for (var j = 0; j < height; j++) {
-        for (var i = 0; i < width; i++) {
-          var rgba = [0, 0, 0, 0, 0];
+      let imageData = ctx.getImageData(x, y, width, height);
+      let buf32 = new Uint32Array(imageData.data.buffer);
+      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const tmp = new Uint8ClampedArray(buf8.length);
+      for (let i = 0; i < buf8.length; i++) tmp[i] = buf8[i];
+      let index = 0;
+      const a1 = this._currentColor[3] / 255 / 12;
+      const blur = a1;
+      for (let j = 0; j < height; j++) {
+        for (let i = 0; i < width; i++) {
+          let rgba = [0, 0, 0, 0, 0];
           this.addBlur(tmp, index, 1 - blur * 4, rgba);
           if (i > 0) this.addBlur(tmp, index - 4, blur, rgba);
           if (i < width - 1) this.addBlur(tmp, index + 4, blur, rgba);
           if (j > 0) this.addBlur(tmp, index - width * 4, blur, rgba);
           if (j < height - 1) this.addBlur(tmp, index + width * 4, blur, rgba);
-          var w = rgba[4];
+          const w = rgba[4];
           buf8[index + 0] = Math.round(rgba[0]);
           buf8[index + 1] = Math.round(rgba[1]);
           buf8[index + 2] = Math.round(rgba[2]);
@@ -7885,21 +7890,21 @@
      * @returns {void}
      */
     addBlur(buffer, index, a, rgba) {
-      var r0 = rgba[0];
-      var g0 = rgba[1];
-      var b0 = rgba[2];
-      var a0 = rgba[3];
-      var r1 = buffer[index + 0];
-      var g1 = buffer[index + 1];
-      var b1 = buffer[index + 2];
-      var a1 = buffer[index + 3] / 255 * a;
+      const r0 = rgba[0];
+      const g0 = rgba[1];
+      const b0 = rgba[2];
+      const a0 = rgba[3];
+      const r1 = buffer[index + 0];
+      const g1 = buffer[index + 1];
+      const b1 = buffer[index + 2];
+      const a1 = buffer[index + 3] / 255 * a;
       rgba[4] += a;
-      var a = a0 + a1;
-      if (a > 0) {
+      const a2 = a0 + a1;
+      if (a2 > 0) {
         rgba[0] = (r1 * a1 + r0 * a0) / (a0 + a1);
         rgba[1] = (g1 * a1 + g0 * a0) / (a0 + a1);
         rgba[2] = (b1 * a1 + b0 * a0) / (a0 + a1);
-        rgba[3] = a;
+        rgba[3] = a2;
       }
     }
     /**
@@ -8408,9 +8413,9 @@
         const layerData0 = Neo.storage.getItem("layer0");
         const layerData1 = Neo.storage.getItem("layer1");
         if (!layerData0 || !layerData1) return;
-        var img0 = new Image();
+        const img0 = new Image();
         img0.onload = function() {
-          var img1 = new Image();
+          const img1 = new Image();
           img1.onload = function() {
             ref.canvasCtx[0].clearRect(0, 0, ref.canvasWidth, ref.canvasHeight);
             ref.canvasCtx[1].clearRect(0, 0, ref.canvasWidth, ref.canvasHeight);
@@ -8454,9 +8459,9 @@
      * @returns {number[]} [最小値のインデックス, 中間値のインデックス, 最大値のインデックス]
      */
     sortColor(r0, g0, b0) {
-      var min = r0 < g0 ? r0 < b0 ? 0 : 2 : g0 < b0 ? 1 : 2;
-      var max = r0 > g0 ? r0 > b0 ? 0 : 2 : g0 > b0 ? 1 : 2;
-      var mid = min + max == 1 ? 2 : min + max == 2 ? 1 : 0;
+      const min = r0 < g0 ? r0 < b0 ? 0 : 2 : g0 < b0 ? 1 : 2;
+      const max = r0 > g0 ? r0 > b0 ? 0 : 2 : g0 > b0 ? 1 : 2;
+      const mid = min + max == 1 ? 2 : min + max == 2 ? 1 : 0;
       return [min, mid, max];
     }
     /**
@@ -8761,7 +8766,7 @@
   };
   Neo.setColor = function(color) {
     Neo.painter.setColor(color);
-    var colorTip = (
+    const colorTip = (
       /** @type {ColorTip|null} **/
       ColorTip.getCurrent()
     );

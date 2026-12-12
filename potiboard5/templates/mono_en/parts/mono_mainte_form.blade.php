@@ -16,7 +16,7 @@
 		<label>[<input type="checkbox" name="onlyimgdel" value="on">ImageOnly]</label>
 		<input class="button" type="submit" value=" OK ">
 		<span class="stylechanger">Style: 
-			<select class="form" id="mystyle" onchange="SetCss(this);">
+			<select class="form" id="mystyle">
 				<option>MONO</option>
 				<option>Dark</option>
 				<option>Deep</option>
