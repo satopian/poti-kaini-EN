@@ -4,7 +4,7 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v7.29.3';
+const POTI_VER = 'v7.29.5';
 const POTI_LOT = 'lot.20261214';
 
 /*
@@ -1266,7 +1266,7 @@ function regist(): void {
 	}//ここまで
 
 	// 移動(v1.32)
-	if(!$name) $name=DEF_NAME;
+	if($name === "") $name=DEF_NAME;
 	if(!$com) $com=DEF_COM;
 	if(!$sub) $sub=DEF_SUB;
 
