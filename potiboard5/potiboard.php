@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v7.29.2';
-const POTI_LOT = 'lot.20261212';
+const POTI_VER = 'v7.29.3';
+const POTI_LOT = 'lot.20261214';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -908,7 +908,7 @@ function res(): void {
 			if(!check_elapsed_days($res['time'],$res['logver'])){//親の値
 			$dat['form'] = false;//フォームを閉じる
 			$dat['paintform'] = false;
-			$dat['resname'] = false;//投稿者名をコピーを閉じる
+			$dat['resname'] = "";//投稿者名をコピーを閉じる
 			}
 
 		}
@@ -924,7 +924,7 @@ function res(): void {
 	unset($line);
 	unset($lineindex);
 
-	$dat['resname'] = !empty($rresname) ? implode(HONORIFIC_SUFFIX.' ',$rresname) : false; // レス投稿者一覧
+	$dat['resname'] = !empty($rresname) ? implode(HONORIFIC_SUFFIX.' ',$rresname) : ""; // レス投稿者一覧
 
 	$dat = array_merge($dat,$res_view_other_works);
 	//フォームの表示時刻をセット

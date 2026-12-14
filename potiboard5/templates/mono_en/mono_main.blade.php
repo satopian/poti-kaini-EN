@@ -74,7 +74,7 @@
 			@if($form)
 			<p class="resm">
 				Reply mode
-				@if($resname)
+				@if($resname !== "")
 									{{-- コピーボタン --}}
 					<button class="copy_button" id="copy_button">Copy the poster name</button>
 					<script>
