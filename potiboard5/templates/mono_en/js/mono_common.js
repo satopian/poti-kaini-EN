@@ -62,6 +62,7 @@ const SetCss = (selectEl) => {
     window.location.reload();
   }
 };
+
 /**
  * @description Cookieに値を保存する
  * @param {string} key
@@ -71,6 +72,7 @@ const SetCss = (selectEl) => {
 const SetCookie = (key, val) => {
   document.cookie = key + "=" + encodeURIComponent(val) + ";max-age=31536000;";
 };
+
 /**
  * @description ページが読み込まれたときに、CookieからcolorIdxを取得して、セレクトメニューの選択状態を更新する
  * @returns {void}
@@ -78,6 +80,18 @@ const SetCookie = (key, val) => {
 const select_mystyle = document.getElementById("mystyle");
 if (select_mystyle instanceof HTMLSelectElement) {
   select_mystyle.selectedIndex = Number(colorIdx);
+}
+
+/**
+ * セレクトメニューでCSSをセットする
+ */
+if (select_mystyle instanceof HTMLSelectElement) {
+  select_mystyle.addEventListener("change", (e) => {
+    const target = e.target;
+    if (target instanceof HTMLSelectElement) {
+      SetCss(target);
+    }
+  });
 }
 
 /**

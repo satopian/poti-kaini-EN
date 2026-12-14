@@ -23,6 +23,9 @@
 		.pchup_button {
 			margin: 0 0 10px 0;
 		}
+		.input_disp_none {
+			display: none;
+		}
 	</style>
 	<title>{{$title}}</title>
 	<style id="for_mobile"></style>

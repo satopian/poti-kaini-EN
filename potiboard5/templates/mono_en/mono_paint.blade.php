@@ -35,8 +35,6 @@
 	</style>
 
 	@include('parts.style-switcher')
-	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="preload" as="script" href="{{$skindir}}js/mono_common.js?{{$ver}}">
 	{{-- アプレットの幅がmax-widthを超える時はmax-widthにアプレット+パレットの幅を設定する --}}
 
 	@isset($w)
@@ -376,6 +374,7 @@ async function GetPalette(){var a=String(await document.paintbbs.getColors());if
 async function GradSelC(){var a=String(await document.paintbbs.getColors());if(a!="null"&&a!=""){a=a.split("\n");var b=document.forms.namedItem("grad");if(b){var c,e=a.length,d="";for(c=0;e>c;c++){var f=255+parseInt("0x"+a[c].substring(1,3))*-1;let h=255+parseInt("0x"+a[c].substring(3,5))*-1,g=255+parseInt("0x"+a[c].substring(5,7))*-1;f>255?f=255:0>f&&(f=0);h>255?h=255:0>h&&(h=0);g>255?g=255:0>g&&(g=0);d+="#"+Hex(f)+Hex(h)+Hex(g)+"\n"}d=d.split("\n");f=b.elements.namedItem("p_st");b=b.elements.namedItem("p_ed");
 if(f instanceof HTMLSelectElement&&b instanceof HTMLSelectElement)for(c=0;e>c;c++)f.options[c].style.background=a[c],f.options[c].style.color=d[c],b.options[c].style.background=a[c],b.options[c].style.color=d[c]}}}function showHideLayer(){}document.addEventListener("DOMContentLoaded",()=>{typeof GradSelC==="function"&&document.paintbbs?.getColors&&GradSelC()});
 		</script>
+		<!--動的パレットスクリプト ここまで-->
 		<noscript>
 			<p>JavaScript isn't working</p>
 		</noscript>
@@ -971,7 +970,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 			// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 				document.getElementById('select_post').addEventListener('change', function() {
 					const idx=document.getElementById('select_post').selectedIndex;
-					console.log(idx);
+					// console.log(idx);
 					const cont_paint_same_thread=document.getElementById('span_cont_paint_same_thread');
 					const cont_pass=document.getElementById('span_cont_pass');
 					if(idx === 1){
@@ -1004,11 +1003,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 		@include('parts.mono_copyright')
 
 	</footer>
-	@if(!$chickenpaint)
-	<script src="lib/{{$jquery}}"></script>
-	<script src="{{$skindir}}js/mono_common.js?{{$ver}}"></script>
-	@endif
-@if(!$chickenpaint)
+@if($paint_mode && !$chickenpaint)
 <script>
 "use strict";
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
@@ -1114,6 +1109,7 @@ if (document.getElementById("neo-appletfit")) {
 	const appFit = new appletFit();
 }
 
+@if($useneo)
 document.addEventListener('DOMContentLoaded',()=>{
 
 	const neo_toolSide = document.getElementById('neo-tool-side');
@@ -1127,7 +1123,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 				}
 			});
 		}
-		@if($useneo)
 		/** 0-5の範囲で手ぶれ補正の初期値を設定する*/
 		Neo.setStabilizeLevel(1);
 		/** 手ぶれ補正のレベルを設定*/
@@ -1137,10 +1132,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 				Neo.setStabilizeLevel(e.target.value);
 			});
 		}
-		@endif
-});
+	});
+	@endif
 
-@if($paint_mode && !$chickenpaint)
 /**
  *  動的パレット(Dynamic Palette)の操作を属性で受ける。値は対応表にあるものだけ実行する
  */
@@ -1166,8 +1160,11 @@ for (const name of ["Palette", "grad"]) {
   dnPaletteListen(form, "change", "data-dn-palette-change", dnPaletteChange);
   dnPaletteListen(form, "mouseover", "data-dn-palette-mouseover", dnPaletteMouseover);
 }
-@endif
 </script>
+@endif
+@if(!$chickenpaint)
+<script src="lib/{{$jquery}}"></script>
+<script src="{{$skindir}}js/mono_common.js?{{$ver}}"></script>
 @endif
 </body>
 </html>
