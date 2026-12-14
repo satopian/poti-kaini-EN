@@ -4,7 +4,7 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v7.29.5';
+const POTI_VER = 'v7.30.5';
 const POTI_LOT = 'lot.20261214';
 
 /*
@@ -1173,7 +1173,7 @@ function regist(): void {
 	$fcolor = $formatted_post['fcolor'];
 	$sage = $formatted_post['sage'];
 
-	if(!$com&&!$is_file_dest) error(MSG008,$dest);
+	if($com === "" &&!$is_file_dest) error(MSG008,$dest);
 
 	//ログ読み込み
 	chmod(LOGFILE,PERMISSION_FOR_LOG);
@@ -1267,8 +1267,8 @@ function regist(): void {
 
 	// 移動(v1.32)
 	if($name === "") $name=DEF_NAME;
-	if(!$com) $com=DEF_COM;
-	if(!$sub) $sub=DEF_SUB;
+	if($com === "") $com=DEF_COM;
+	if($sub === "") $sub=DEF_SUB;
 
 	$ext=$w=$h=$chk="";
 	$thumbnail='';
@@ -2759,9 +2759,9 @@ function rewrite(): void {
 			[$eno,$edate,$ename,,$esub,$ecom,$eurl,$ehost,$epwd,$ext,$w,$h,$time,$chk,$ptime,$efcolor,$pchext,$thumbnail,$tool,$logver,] = explode(",", rtrim($value).',,,,,,,');
 			if((!$edittime || $edittime == $time) && $eno == $no && check_password($pwd, $epwd, $admin)){
 				$date=DO_NOT_CHANGE_POSTS_TIME ? $edate : $date;
-				if(!$name) $name = $ename;
-				if(!$sub)  $sub  = $esub;
-				if(!$com)  $com  = $ecom;
+				if($name === "") $name = $ename;
+				if($sub === "")  $sub  = $esub;
+				if($com === "")  $com  = $ecom;
 				if(!$fcolor) $fcolor = $efcolor;
 				$tool=is_paint_tool_name($tool);
 				$line[$i] = "$no,$date,$name,$email,$sub,$com,$url,$host,$epwd,$ext,$w,$h,$time,$chk,$ptime,$fcolor,$pchext,$thumbnail,$tool,$logver,";
@@ -3213,16 +3213,16 @@ function Reject_if_NGword_exists_in_the_post(): void {
 function create_formatted_text_from_post(?string $com,?string $name,?string $email,?string $url,?string $sub,?string $fcolor,?string $dest=''): array {
 
 	//入力チェック
-	if(!$com||preg_match("/\A\s*\z/u",$com)) $com="";
-	if(!$name||preg_match("/\A\s*\z/u",$name)) $name="";
-	if(!$sub||preg_match("/\A\s*\z/u",$sub))   $sub="";
+	if($com === "" ||preg_match("/\A\s*\z/u",$com)) $com="";
+	if($name === "" ||preg_match("/\A\s*\z/u",$name)) $name="";
+	if($sub === "" ||preg_match("/\A\s*\z/u",$sub))   $sub="";
 	$url = validated_url($url);
 	$name = str_replace("◆", "◇", $name);
 	$sage=(stripos($email,'sage')!==false);//メールをバリデートする前にsage判定
 	$email = filter_var($email, FILTER_VALIDATE_EMAIL);
-	if(USE_NAME&&!$name) error(MSG009,$dest);
-	if(USE_COM&&!$com) error(MSG008,$dest);
-	if(USE_SUB&&!$sub) error(MSG010,$dest);
+	if(USE_NAME&& $name === "") error(MSG009,$dest);
+	if(USE_COM&& $com === "") error(MSG008,$dest);
+	if(USE_SUB&& $sub === "") error(MSG010,$dest);
 
 	// 改行コード
 	$com = str_replace(["\r\n","\r"], "\n", $com);
@@ -3238,14 +3238,14 @@ function create_formatted_text_from_post(?string $com,?string $name,?string $ema
 		$cap=strtr($cap,"&#44;", ",");
 		$name = $regs[1];
 		$trip = "";
-		if($cap){
+		if($cap !== ""){
 			$salt=substr($cap."H.",1,2);
 			$salt=preg_replace("/[^\.-z]/",".",$salt);
 			$salt=strtr($salt,":;<=>?@[\\]^_`","ABCDEFGabcdef");
 			$trip="◆".substr(crypt($cap,$salt),-10);
 			$trip = strtr($trip,"!\"#$%&'()+,/:;<=>?@[\\]^`/{|}~\t","ABCDEFGHIJKLMNOabcdefghijklmno");
 		}
-		if(!$name) $name=DEF_NAME;
+		if($name === "") $name=DEF_NAME;
 		$name.=$trip;
 	}
 
@@ -3711,7 +3711,7 @@ function create_res (?string $line, array $options = []): array {
 	$res['encoded_name'] = rawurlencode($res['name']);
 	$res['share_name'] = encode_for_share($res['name']);
 	$res['share_sub'] = encode_for_share($res['sub']);
-	$res['encoded_t'] = encode_for_share('['.$res['no'].']'.$res['sub'].($res['name'] ? ' by '.$res['name'] : '').' - '.TITLE);
+	$res['encoded_t'] = encode_for_share('['.$res['no'].']'.$res['sub'].($res['name'] !=="" ? ' by '.$res['name'] : '').' - '.TITLE);
 	$res['encoded_u'] = rawurlencode(ROOT_URL.PHP_SELF.'?res='.$res['no']);
 	 
 
