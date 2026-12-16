@@ -37,18 +37,18 @@ const GetCookie = (key) => {
 /**
  * @description CookieからcolorIdxを取得して、対応するCSSを有効化する
  */
-const colorIdx = GetCookie("colorIdx");
-switch (Number(colorIdx)) {
-  case 1:
-    document.getElementById("css1")?.removeAttribute("disabled");
-    break;
-  case 2:
-    document.getElementById("css2")?.removeAttribute("disabled");
-    break;
-  case 3:
-    document.getElementById("css3")?.removeAttribute("disabled");
-    break;
+const colorIdx = GetCookie("colorIdx") || 0;
+const enableCSS = document.getElementById(`css${colorIdx}`);
+if (enableCSS instanceof HTMLLinkElement) {
+  enableCSS.disabled = false;
 }
+document.querySelectorAll('link[id^="css"]').forEach((link) => {
+  if (link !== enableCSS) {
+    if (link instanceof HTMLLinkElement) {
+      link.disabled = true;
+    }
+  }
+});
 
 /**
  * @description 選択されたスタイルをCookieに保存する
@@ -57,9 +57,19 @@ switch (Number(colorIdx)) {
  */
 const SetCss = (selectEl) => {
   if (selectEl instanceof HTMLSelectElement) {
-    const idx = selectEl.selectedIndex;
-    SetCookie("colorIdx", idx.toString());
-    window.location.reload();
+    const colorIdx = selectEl.selectedIndex || 0;
+    SetCookie("colorIdx", colorIdx.toString());
+    const enableCSS = document.getElementById(`css${colorIdx}`);
+    if (enableCSS instanceof HTMLLinkElement) {
+      enableCSS.disabled = false;
+    }
+    document.querySelectorAll('link[id^="css"]').forEach((link) => {
+      if (link !== enableCSS) {
+        if (link instanceof HTMLLinkElement) {
+          link.disabled = true;
+        }
+      }
+    });
   }
 };
 
@@ -236,8 +246,6 @@ addEventListener("DOMContentLoaded", () => {
     document_resid.scrollIntoView();
   }
 
-  document.documentElement.style.visibility = "visible";
-
   /**
    * @description JavaScriptによるCookie発行
    */
@@ -394,7 +402,10 @@ addEventListener("DOMContentLoaded", () => {
     // 初期値の設定を反映
     toggleHideAnimation(usePlaybackApps.includes(select_app.value));
   }
+
+  document.documentElement.style.visibility = "visible";
 });
+
 /**
  * スクロールすると出てくるトップに戻るボタン
  * Petit Note (c)さとぴあ satopian 2021-2026 MIT License
