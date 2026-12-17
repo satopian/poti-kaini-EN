@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.20 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.21 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.20";
+  Neo.version = "1.8.21";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -9071,19 +9071,14 @@
         }
       }
     }
-    window.addEventListener(
-      // "pagehide",
-      "beforeunload",
-      //ブラウザを終了した時にも復元データを保存
-      function(e) {
-        if (!Neo.uploaded && Neo.painter.isDirty()) {
-          Neo.painter.saveSession();
-        } else if (Neo.uploaded) {
-          Neo.painter.clearSession();
-        }
-      },
-      false
-    );
+    const saveOrClear = () => {
+      if (!Neo.uploaded && Neo.painter.isDirty()) {
+        Neo.painter.saveSession();
+      } else if (Neo.uploaded) {
+        Neo.painter.clearSession();
+      }
+    };
+    window.addEventListener("pagehide", () => saveOrClear());
     const originalTitle = document.title;
     document.addEventListener("visibilitychange", () => {
       if (Neo.config.neo_visibility_change_title_rewrite === "true") {
