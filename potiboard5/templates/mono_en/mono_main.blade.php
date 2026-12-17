@@ -297,7 +297,7 @@
 					@if($sharebutton)
 					{{-- シェアボタン --}}
 					<span class="share_button">
-						<a data-shareurl="{{$self}}?mode=set_share_server&encoded_t={{$ress[0]['encoded_t']}}&amp;encoded_u={{$ress[0]['encoded_u']}}"
+						<a href="#" data-shareurl="{{$self}}?mode=set_share_server&encoded_t={{$ress[0]['encoded_t']}}&amp;encoded_u={{$ress[0]['encoded_u']}}"
 							data-width="{{$sns_window_width}}" data-height="{{$sns_window_height}})"><span
 								class="button"><img src="{{$skindir}}img/share-from-square-solid.svg" alt=""> Share on SNS</span></a>
 					</span>
