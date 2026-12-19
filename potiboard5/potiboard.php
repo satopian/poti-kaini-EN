@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v7.31.1';
-const POTI_LOT = 'lot.20261217';
+const POTI_VER = 'v8.00.0';
+const POTI_LOT = 'lot.20261219';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -2311,10 +2311,13 @@ function openpch(): void {
 
 	$dat['parameter_day']=date("Ymd");
 
-	$pch = (string)basename(newstring(filter_input_data('GET', 'pch')));
+	$pch = (string)basename(newstring(filter_input_data('POST', 'pch')));
+	$pch = $pch ?: (string)basename(newstring(filter_input_data('GET', 'pch')));
 	$_pch = pathinfo($pch, PATHINFO_FILENAME); //拡張子除去
-	$no = (string)filter_input_data('GET', 'no',FILTER_VALIDATE_INT);
-	$resno = (string)filter_input_data('GET', 'resno',FILTER_VALIDATE_INT);
+	$no = (string)filter_input_data('POST', 'no',FILTER_VALIDATE_INT);
+	$no = $no ?: (string)filter_input_data('GET', 'no',FILTER_VALIDATE_INT);
+	$resno = (string)filter_input_data('POST', 'resno',FILTER_VALIDATE_INT);
+	$resno = $resno ?: (string)filter_input_data('GET', 'resno',FILTER_VALIDATE_INT);
 
 	$dat['no'] = $no;
 	$dat['oyano'] = $resno;
@@ -2404,8 +2407,10 @@ function incontinue(): void {
 	$ctim='';
 	$cptime='';
 
-	$no = (string)filter_input_data('GET', 'no',FILTER_VALIDATE_INT);
-	$resno = (string)filter_input_data('GET', 'resno',FILTER_VALIDATE_INT);
+	$no = (string)filter_input_data('POST', 'no',FILTER_VALIDATE_INT);
+	$no = $no ?: (string)filter_input_data('GET', 'no',FILTER_VALIDATE_INT);
+	$resno = (string)filter_input_data('POST', 'resno',FILTER_VALIDATE_INT);
+	$resno = $resno ?: (string)filter_input_data('GET', 'resno',FILTER_VALIDATE_INT);
 	$flag = false;
 	$logver='';
 	$fp=openFile(LOGFILE,"r");
