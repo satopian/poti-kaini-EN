@@ -678,7 +678,7 @@ class petitNoteImagePreview {
         }
         // paint_formの時は画像プレビュー表示しない
         if (formId === "paint_form") {
-          //ペイントフォームの選択解除リンクを表示
+          //ペイントフォームの選択解除ボタンを表示
           if (this.removePchAttachmentBtn) {
             this.removePchAttachmentBtn.style.display = "inline-block";
             if (this.pchFileInput instanceof HTMLInputElement) {
@@ -687,7 +687,7 @@ class petitNoteImagePreview {
           }
           return;
         }
-        //選択解除リンクを表示
+        //選択解除ボタンを表示
         if (this.removeAttachmentBtn) {
           this.removeAttachmentBtn.style.display = "inline-block";
         }
@@ -799,7 +799,7 @@ class petitNoteImagePreview {
 document.addEventListener("DOMContentLoaded", () => {
   new petitNoteImagePreview();
 });
-//@ts-ignore
+// @ts-ignore
 jQuery(function () {
   //Lightbox
   // @ts-ignore

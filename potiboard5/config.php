@@ -691,3 +691,16 @@ define("CHECK_PASSWORD_INPUT_ERROR_COUNT", "0");
 // When set to 1, posts from clients with JavaScript disabled will be rejected.
 // Posts will also be rejected if common.js is not a compatible version.
 define("REJECT_WITHOUT_JAVASCRIPT", "1"); 
+
+/* v7 template compatibility setting */
+
+// This setting exists solely for compatibility purposes.
+
+// In v8.x, to protect against bot attacks, the calls for "New post," "Continue painting," and "Replay" were changed from GET parameters to POST requests.
+// However, if the board accepts only POST requests, it can no longer receive the GET parameter values used by v7.x.
+// For this reason, this setting was added so that templates written for the v7.x specification can still be used.
+
+// Use v7.x-style templates?:(Yes: 1, No: 0)
+define("USE_V7_COMPATIBLE_TEMPLATE", "0");
+
+// The default is No: 0.

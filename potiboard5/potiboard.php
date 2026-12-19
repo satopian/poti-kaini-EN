@@ -4,7 +4,7 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.00.0';
+const POTI_VER = 'v8.00.1';
 const POTI_LOT = 'lot.20261219';
 
 /*
@@ -239,6 +239,7 @@ defined("REJECT_WITHOUT_JAVASCRIPT") or define("REJECT_WITHOUT_JAVASCRIPT", "0")
 defined("REJECT_IF_NO_REVERSE_DNS") or define("REJECT_IF_NO_REVERSE_DNS", "0");
 defined("REJECT_IF_NO_REVERSE_DNS_ADMIN_LOGIN") or define("REJECT_IF_NO_REVERSE_DNS_ADMIN_LOGIN", "0");
 defined("USE_BADHOST_SESSION_CACHE") or define("USE_BADHOST_SESSION_CACHE", "0");
+defined("USE_V7_COMPATIBLE_TEMPLATE") or define("USE_V7_COMPATIBLE_TEMPLATE", "1"); 
 
 $badurl= $badurl ?? [];//拒絶するurl
 
@@ -380,6 +381,9 @@ switch($mode){
 		if(CONTINUE_PASS||$type==='rep') check_cont_pass();
 		return paintform();
 	case 'newpost':
+		if(!USE_V7_COMPATIBLE_TEMPLATE){
+			check_same_origin();
+		}
 		check_badhost(MSG049);
 		if(!USE_IMG_UPLOAD && DENY_COMMENTS_ONLY || DIARY){
 			redirect(h(PHP_SELF2));
@@ -2296,6 +2300,9 @@ function paintcom(): void {
 /** 動画表示 */
 function openpch(): void {
 
+	if(!USE_V7_COMPATIBLE_TEMPLATE){
+		check_same_origin();
+	}
 	//不正なクエリパラメータの時は 403 Forbiddenを返す
 	$allowed_keys = array_fill_keys(['mode','pch','no','resno'], true);
 	validateQueryParameters($allowed_keys);
@@ -2394,6 +2401,9 @@ function incontinue(): void {
 	$allowed_keys = array_fill_keys(['mode','no','resno'], true);
 	validateQueryParameters($allowed_keys);
 
+	if(!USE_V7_COMPATIBLE_TEMPLATE){
+		check_same_origin();
+	}
 	check_badhost(MSG049);
 
 	$dat['paint_mode'] = false;
@@ -2411,6 +2421,7 @@ function incontinue(): void {
 	$no = $no ?: (string)filter_input_data('GET', 'no',FILTER_VALIDATE_INT);
 	$resno = (string)filter_input_data('POST', 'resno',FILTER_VALIDATE_INT);
 	$resno = $resno ?: (string)filter_input_data('GET', 'resno',FILTER_VALIDATE_INT);
+
 	$flag = false;
 	$logver='';
 	$fp=openFile(LOGFILE,"r");
