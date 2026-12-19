@@ -44,11 +44,11 @@
 			<nav class="menu">
 				<a href="{{$self2}}">[Top]</a>
 				@if($for_new_post)
-				<a href="{{$self}}?mode=newpost">[Post]</a>
+				<a href="{{$self}}" data-submit-link data-mode="newpost">[Post]</a>
 				@endif
 				<a href="{{$self}}?mode=catalog">[Catalog]</a>
 				<a href="{{$self}}">[Normal mode]</a>
-				<a href="{{$self}}?mode=piccom">[Recover Images]</a>
+				<a href="{{$self}}" data-submit-link data-mode="piccom">[Recover Images]</a>
 				<a href="#footer" title="[&darr;]">[↓]</a>
 			</nav>
 		</div>

@@ -18,6 +18,19 @@ const lang = (
 const en = lang.startsWith("ja") ? false : true;
 
 /**
+ * ブラウザ自動化ツールかどうか判定
+ * @returns {boolean}
+ */
+const isAutomaticBrowser = () => {
+  const languages_length0 = navigator.languages.length === 0;
+  const webdriver = navigator.webdriver;
+  if (webdriver || languages_length0) {
+    return true;
+  }
+  return false;
+};
+
+/**
  * @description Cookieから値を取得する
  * @param {string} key
  * @returns {string}
@@ -284,9 +297,7 @@ addEventListener("DOMContentLoaded", () => {
       e.preventDefault(); // フォームのデフォルトの送信を防ぐ
 
       //自動化ツールによる自動送信を拒否する
-      const languages_length0 = navigator.languages.length === 0;
-      const webdriver = navigator.webdriver;
-      if (webdriver || languages_length0) {
+      if (isAutomaticBrowser()) {
         alert(en ? "The post has been rejected." : "拒絶されました。");
         return;
       }
@@ -329,12 +340,9 @@ addEventListener("DOMContentLoaded", () => {
    */
   document.querySelectorAll(".js_admin_in_link").forEach((js_admin_in_link) => {
     js_admin_in_link.addEventListener("click", (e) => {
-      //ブラウザ自動化ツールを拒絶
       e.preventDefault(); // フォームのデフォルトの送信を防ぐ
-      // 自動化ツールによる自動送信を拒否する
-      const languages_length0 = navigator.languages.length === 0;
-      const webdriver = navigator.webdriver;
-      if (webdriver || languages_length0) {
+      //ブラウザ自動化ツールを拒絶
+      if (isAutomaticBrowser()) {
         alert(en ? "The post has been rejected." : "拒絶されました。");
         return;
       }
@@ -365,6 +373,63 @@ addEventListener("DOMContentLoaded", () => {
       document.body.removeChild(form);
     });
   });
+
+  /**
+   * JavascriptでPOST
+   */
+  document
+    .querySelectorAll("[data-submit-link]")
+    .forEach((data_submit_link) => {
+      data_submit_link.addEventListener("click", (e) => {
+        if (isAutomaticBrowser()) {
+          alert(en ? "The post has been rejected." : "拒絶されました。");
+          return;
+        }
+        if (!(data_submit_link instanceof HTMLAnchorElement)) {
+          return;
+        }
+
+        //ブラウザ自動化ツールを拒絶
+        e.preventDefault(); // フォームのデフォルトの送信を防ぐ
+
+        if (isAutomaticBrowser()) {
+          alert(en ? "The post has been rejected." : "拒絶されました。");
+          return;
+        }
+        const trigger = data_submit_link;
+        const url = new URL(trigger.href);
+        const form = document.createElement("form");
+        form.action = url.pathname; // クエリ抜きの $self 相当
+        form.method = "POST";
+
+        /**
+         * @param  {string} name
+         * @param  {string} value
+         */
+        const append = (name, value) => {
+          const i = document.createElement("input");
+          i.type = "hidden";
+          i.name = name;
+          i.value = value || "";
+          form.appendChild(i);
+          form.target = trigger.dataset.target ? "_blank" : "_self";
+        };
+
+        const mode = trigger.dataset.mode ?? "";
+        const resno = trigger.dataset.resno ?? "";
+        const no = trigger.dataset.no ?? "";
+        const pch = trigger.dataset.pch ?? "";
+
+        append("mode", mode);
+        append("resno", resno);
+        append("no", no);
+        append("pch", pch);
+
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+      });
+    });
 
   /**
    * @description スマホの時はPC用のメニューを非表示

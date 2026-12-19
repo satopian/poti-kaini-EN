@@ -62,11 +62,11 @@
 			<nav class="menu">
 				<a href="{{$self2}}">[Top]</a>
 				@if($for_new_post)
-				<a href="{{$self}}?mode=newpost">[Post]</a>
+				<a href="{{$self}}" data-submit-link data-mode="newpost">[Post]</a>
 				@endif
 				<a href="{{$self}}?mode=catalog">[Catalog]</a>
 				[Normal mode]
-				<a href="{{$self}}?mode=piccom">[Recover Images]</a>
+				<a href="{{$self}}" data-submit-link data-mode="piccom">[Recover Images]</a>
 				<a href="#footer" title="to bottom">[↓]</a>
 			</nav>
 			<hr>
@@ -253,11 +253,9 @@
 						@if($res['tool'])<span class="article_info_desc"> Tool :
 							{{$res['tool']}}</span>@endif
 						<br>
-						@if($res['continue']) <a
-							href="{{$self}}?mode=continue&amp;no={{$res['continue']}}&amp;resno={{$ress[0]['no']}}">*Continue</a>@endif
-						@if($res['spch'])<span class="for_pc">@endif @if($res['pch']) <a
-								href="{{$self}}?mode=openpch&amp;pch={{$res['pch']}}&amp;resno={{$ress[0]['no']}}&no={{$res['no']}}"
-								target="_blank" rel="opener">*Replay</a>@endif
+						@if($res['continue']) <a href="{{$self}}" data-submit-link data-mode="continue" data-resno="{{$ress[0]['no']}}" data-no="{{$res['continue']}}">*Continue</a>@endif
+						@if($res['spch'])<span class="for_pc">@endif @if($res['pch']) <a href="{{$self}}" data-submit-link data-mode="openpch" data-pch="{{$res['pch']}}" data-resno="{{$ress[0]['no']}}" data-no="{{$res['no']}}"
+								data-target="_blank">*Replay</a>@endif
 							@if($res['spch'])</span>@endif
 					</div>
 					<figure @if($res['w']>=750) style="float:none;margin-right:0"@endif>
