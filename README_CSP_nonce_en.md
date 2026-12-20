@@ -18,7 +18,7 @@ To enable CSP nonce, set the following in `config.php`:
 ```php
 // Use a CSP nonce to restrict the execution of inline JavaScript.
 // (1: Enabled, 0: Disabled)
-define("USE_CSPNONCE", "1");
+define("USE_CSP_NONCE", "1");
 ```
 
 When it is enabled, you need to write your templates as described below.

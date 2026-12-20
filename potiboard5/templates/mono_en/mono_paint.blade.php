@@ -68,7 +68,7 @@
 	<script src="./lib/pickr/pickr.min.js?{{$parameter_day}}&{{$ver}}"></script>
 	<link rel="stylesheet" href="neo.css?{{$parameter_day}}&{{$ver}}">
 	<script src="neo.js?{{$parameter_day}}&{{$ver}}"></script>
-	<script>
+	<script nonce="{{$csp_nonce}}">
 		Neo.handleExit=()=>{
 			@if($rep)
 			// 画像差し換えに必要なフォームデータをセット
@@ -163,7 +163,7 @@
 	@if($paint_mode)
 	@if(!$chickenpaint)
 	<script src="{{$skindir}}js/visibility-change-title-rewrite.js?{{$ver}}"></script>
-	<script>
+	<script nonce="{{$csp_nonce}}">
 		//Firefoxのメニューバーが開閉するのため、Altキーのデフォルトの処理をキャンセル
 				document.addEventListener('keyup', function(e) {//しぃペインター NEO共通
 					// e.key を利用して特定のキーのアップイベントを検知する
@@ -192,7 +192,7 @@
 			user-select: none;
 		}
 	</style>
-	<script>
+	<script nonce="{{$csp_nonce}}">
 		document.addEventListener('DOMContentLoaded',function(){
 				document.addEventListener('dblclick', function (e){ e.preventDefault()}, { passive: false });
 				const chicken=document.querySelector('#chickenpaint-parent');
@@ -210,7 +210,7 @@
 	@else
 	@if(($paint_mode and !$useneo) or ($pch_mode and !$type_neo))
 	<!-- Javaが使えるかどうか判定 -->
-	<script>
+	<script nonce="{{$csp_nonce}}">
 		document.addEventListener("DOMContentLoaded", function() {
 			var jEnabled = navigator.javaEnabled();
 			if(!jEnabled){
@@ -273,7 +273,7 @@
 		<div id="chickenpaint-parent"></div>
 		<p></p>
 
-		<script>
+		<script nonce="{{$csp_nonce}}">
 			document.addEventListener("DOMContentLoaded", function() {
 				new ChickenPaint({
 					uiElem: document.getElementById("chickenpaint-parent"),
@@ -342,7 +342,7 @@
 		@else
 		{{-- ========== PAINT MODE(お絵かきモード) start ========== --}}
 		<!--動的パレットスクリプト ここから-->
-		<script>
+		<script nonce="{{$csp_nonce}}">
 			"use strict";
 				//	BBS Note 動的パレット＆マトリクス 2003/06/22
 				//	(C) のらネコ WonderCatStudio http://wondercatstudio.com/
@@ -383,7 +383,7 @@ if(f instanceof HTMLSelectElement&&b instanceof HTMLSelectElement)for(c=0;e>c;c+
 			<div class="app" style="width:{{$w}}px; height:auto">
 				@if($useneo)
 				<div class="neo-applet-paintbbs" data-width="{{$w}}" data-height="{{$h}}"></div>
-				<script>
+				<script nonce="{{$csp_nonce}}">
 					Neo.params ={
 	paintbbs:{
 	neo_max_pch:{{$max_pch}},
@@ -541,7 +541,7 @@ if(f instanceof HTMLSelectElement&&b instanceof HTMLSelectElement)for(c=0;e>c;c+
 							<br>
 							@if($useneo)
 							<div id="pickr-container"></div>
-							<script>
+							<script nonce="{{$csp_nonce}}">
 								// Pickrの初期化
 const pickr = Pickr.create({
     el: "#pickr-container",
@@ -651,7 +651,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 							<input class="gradationColorInputColorPicker" type="color" name="colorPickerPed"
 								data-dn-palette-change="colorPickerChange" value="#ffffff">
 							<div id="psft"></div>
-							<script>
+							<script nonce="{{$csp_nonce}}">
 								if(DynamicColor) PaletteListSetColor();
 							</script>
 						</fieldset>
@@ -670,7 +670,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 							PaintTime :
 							<input type="text" size="24" name="count" readonly>
 						</p>
-						<script>
+						<script nonce="{{$csp_nonce}}">
 							"use strict";
 						document.addEventListener('DOMContentLoaded',()=>{
 							let s,m,h,d;
@@ -834,7 +834,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 			<div class="app" style="width:{{$w}}px; max-width:100%; aspect-ratio:{{$w}} / {{$h}};display:block;">
 				@if($type_neo)
 				<div class="neo-applet-pch" data-width="{{$w}}" data-height="{{$h}}"></div>
-				<script>
+				<script nonce="{{$csp_nonce}}">
 					Neo.params ={
 		pch:{
 		image_width:{{$picw}},
@@ -962,11 +962,11 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 
 				</div>
 			</div>
-			<script>
+			<script nonce="{{$csp_nonce}}">
 				document.addEventListener('DOMContentLoaded',()=>l(),false);
 			</script>
 		</section>
-		<script>
+		<script nonce="{{$csp_nonce}}">
 			// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 				document.getElementById('select_post').addEventListener('change', function() {
 					const idx=document.getElementById('select_post').selectedIndex;
@@ -1004,7 +1004,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 
 	</footer>
 @if($paint_mode && !$chickenpaint)
-<script>
+<script nonce="{{$csp_nonce}}">
 "use strict";
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
 //https://paintbbs.sakura.ne.jp/

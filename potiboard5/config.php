@@ -694,14 +694,14 @@ define("REJECT_WITHOUT_JAVASCRIPT", "1");
 
 // Use a CSP nonce to restrict the execution of inline JavaScript.
 // (1: Enabled, 0: Disabled)
-define("USE_CSPNONCE", "0");
+define("USE_CSP_NONCE", "0");
 
 // Note: Enabling this setting improves security, but it may cause JavaScript in your templates to stop working.
 // If you use JavaScript from external sites, such as a CDN or Google Analytics,
 // you must also add those domains to the allow list below.
 
 // Allow list
-// When USE_CSPNONCE is set to 1, scripts from external sites that are not on this list
+// When USE_CSP_NONCE is set to 1, scripts from external sites that are not on this list
 // will be blocked for security.
 // To use external scripts such as Google Analytics or a CDN,
 // add them in the form of "https://domain-name".

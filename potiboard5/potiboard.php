@@ -4,7 +4,7 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.01.3';
+const POTI_VER = 'v8.01.5';
 const POTI_LOT = 'lot.20261220';
 
 /*
@@ -579,9 +579,9 @@ function basicpart(): array {
 	//言語
 	$dat['en']=lang_en();
 	//初期化 PHP8.1 OTHERFILE
-	$keys=['resform','post_mode','paint','rewrite','admin','admin_in','before_admin_in','admin_del','pass','regist','mes','err_mode','resno','pictmp','notmp','ptime','name','email','url','sub','com','ipcheck','tmp','thread_no','logfilename','mode_catalog','catalog_pageno'];
+	$keys=['resform','post_mode','paint','rewrite','admin','admin_in','before_admin_in','admin_del','pass','regist','mes','err_mode','resno','pictmp','notmp','ptime','name','email','url','sub','com','ipcheck','tmp','thread_no','logfilename','mode_catalog','catalog_pageno','csp_nonce'];
 	foreach($keys as $key){
-		$dat[$key]=false;	
+		$dat[$key]='';	
 	}
 
 	return $dat;

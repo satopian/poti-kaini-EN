@@ -19,7 +19,7 @@
 </style>
 </head>
 <body>
-<script>
+<script nonce="{{$csp_nonce}}">
 Tegaki.open({
   replayMode: true,
   replayURL: '{{$pchfile}}' // Store replay files preferably with the .tgkr extension
