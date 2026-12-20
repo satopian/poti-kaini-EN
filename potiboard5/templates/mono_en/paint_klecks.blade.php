@@ -17,7 +17,7 @@
 			user-select: none;
 		}
 	</style>
-	<script nonce="{{$csp_nonce}}">
+	<script>
 		//ブラウザデフォルトのキー操作をキャンセル
 		document.addEventListener("keydown",(e)=>{
 			const keys = ["+",";","=","-","s","h","r","o"];
@@ -37,7 +37,7 @@
 
 	<!-- embed start -->
 	<script src="klecks/embed.js?{{$parameter_day}}&{{$ver}}"></script>
-	<script nonce="{{$csp_nonce}}">
+	<script>
 		const getHttpStatusMessage = (response_status) => {
 			// HTTP ステータスコードに基づいてメッセージを返す関数
 			switch (response_status) {
