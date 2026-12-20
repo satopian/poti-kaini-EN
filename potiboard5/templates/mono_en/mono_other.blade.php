@@ -219,8 +219,8 @@
 				</form>
 				@endif
 				@if($regist)
-				<script>
-					document.addEventListener('DOMContentLoaded',l,false);
+				<script nonce="{{$csp_nonce}}">
+					document.addEventListener('DOMContentLoaded',()=>l(),false);
 				</script>
 				@endif
 			</div>
@@ -342,7 +342,7 @@
 				<p>&lt;&lt;Image all size : {{$all}} KB &gt;&gt;</p>
 			</div>
 		</section>
-		<script>
+		<script nonce="{{$csp_nonce}}">
 		/**
 		 * 管理モード(削除): リンクのクリックで所属フォームを送信する。
 		 * 対象: 記事番号(編集画面へ)、ページ送り。

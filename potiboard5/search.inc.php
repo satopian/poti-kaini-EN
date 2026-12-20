@@ -1,5 +1,5 @@
 <?php
-$search_inc_ver = 20261129;
+$search_inc_ver = 20261220;
 //POTI-board plugin search(C)2020-2026 さとぴあ(@satopian)
 //MIT License
 //v7.26.5 lot.20261114
@@ -312,6 +312,7 @@ class processsearch {
 	$dat['self2']=PHP_SELF2;
 
 	//HTML出力
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 	htmloutput('search',$dat);
 
 	}

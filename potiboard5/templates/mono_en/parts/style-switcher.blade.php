@@ -13,7 +13,7 @@
 	}
 	</style>
 </noscript>
-<script>
+<script nonce="{{$csp_nonce}}">
 	// IEを検出する関数
 	function isIE() {
 		const ua = window.navigator.userAgent;

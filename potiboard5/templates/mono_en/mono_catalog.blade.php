@@ -81,8 +81,8 @@
 	</footer>
 	<div id="page_top"><a class="icon-angles-up-solid"></a></div>
 	<script src="loadcookie.js?{{$ver}}"></script>
-	<script>
-	document.addEventListener('DOMContentLoaded',l,false);
+	<script nonce="{{$csp_nonce}}">
+	document.addEventListener('DOMContentLoaded',()=>l(),false);
 	</script>
 	<script src="lib/{{$jquery}}"></script>
 	<script src="{{$skindir}}js/mono_common.js?{{$ver}}"></script>

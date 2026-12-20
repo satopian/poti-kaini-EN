@@ -77,7 +77,7 @@
 				@if($resname !== "")
 									{{-- コピーボタン --}}
 					<button class="copy_button" id="copy_button">Copy the poster name</button>
-					<script>
+					<script nonce="{{$csp_nonce}}">
 						const add_to_com = ()=> {
 						const textField = document.getElementById("p_input_com");
 						const postername = {!! json_encode(htmlspecialchars_decode($resname).$_san,JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!};
@@ -363,8 +363,8 @@
 	</footer>
 	<div id="page_top"><a class="icon-angles-up-solid"></a></div>
 	<script src="loadcookie.js?{{$ver}}"></script>
-	<script>
-		document.addEventListener('DOMContentLoaded',l,false);
+	<script nonce="{{$csp_nonce}}">
+		document.addEventListener('DOMContentLoaded',()=>l(),false);
 	</script>
 	<script src="lib/{{$jquery}}"></script>
 	<script src="lib/lightbox/js/lightbox.min.js"></script>

@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.00.1';
-const POTI_LOT = 'lot.20261219';
+const POTI_VER = 'v8.01.3';
+const POTI_LOT = 'lot.20261220';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -111,13 +111,19 @@ require_once(__DIR__.'/thumbnail_gd.inc.php');
 if(!isset($thumbnail_gd_ver)|| $thumbnail_gd_ver < 20260701){
 	die($en ? "Please update thumbnail_gd.inc.php" : "thumbnail_gd.inc.phpを更新してください。");
 }
+//CSPnonce Class
+check_file(__DIR__.'/csp_nonce.inc.php');
+require_once(__DIR__.'/csp_nonce.inc.php');
+if(!isset($csp_nonce_inc_ver) || $csp_nonce_inc_ver < 20261219){
+	die($en ? "Please update csp_nonce.inc.php" : "csp_nonce.inc.phpを更新してください。");
+}
 //SNS共有Class
 check_file(__DIR__.'/sns_share.inc.php');
 require_once(__DIR__.'/sns_share.inc.php');
-if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20260806){
+if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20261219){
 	die($en ? "Please update sns_share.inc.php" : "sns_share.inc.phpを更新してください。");
 }
-	//検索Class
+//検索Class
 check_file(__DIR__.'/search.inc.php');
 require_once(__DIR__.'/search.inc.php');
 if(!isset($search_inc_ver) || $search_inc_ver < 20261129){
@@ -240,6 +246,7 @@ defined("REJECT_IF_NO_REVERSE_DNS") or define("REJECT_IF_NO_REVERSE_DNS", "0");
 defined("REJECT_IF_NO_REVERSE_DNS_ADMIN_LOGIN") or define("REJECT_IF_NO_REVERSE_DNS_ADMIN_LOGIN", "0");
 defined("USE_BADHOST_SESSION_CACHE") or define("USE_BADHOST_SESSION_CACHE", "0");
 defined("USE_V7_COMPATIBLE_TEMPLATE") or define("USE_V7_COMPATIBLE_TEMPLATE", "1"); 
+defined("USE_CSP_NONCE") or define("USE_CSP_NONCE", "0"); 
 
 $badurl= $badurl ?? [];//拒絶するurl
 
@@ -280,6 +287,11 @@ if(!defined('LOG_MAX')|| !LOG_MAX || !is_numeric(LOG_MAX)){
 if(X_FRAME_OPTIONS_DENY){
 	header("Content-Security-Policy: frame-ancestors 'none';");//フレーム内への表示を拒否
 }
+
+/**
+ * コンテンツセキュリティポリシーnonce
+ */
+$csp_nonce = new CSP_Nonce();
 
 //POSTから変数を取得
 
@@ -326,6 +338,8 @@ switch($mode){
 		validateQueryParameters($allowed_keys);
 
 		$dat['before_admin_in'] = true;
+		$dat['csp_nonce'] = $csp_nonce->csp_nonce();
+
 		return htmloutput(OTHERFILE, $dat);
 
 	case 'admin_in':
@@ -336,6 +350,7 @@ switch($mode){
 		set_form_display_time();
 		$token= get_csrf_token();
 		$dat['token'] = $token;
+		$dat['csp_nonce'] = $csp_nonce->csp_nonce();
 
 		return htmloutput(OTHERFILE, $dat);
 
@@ -354,6 +369,7 @@ switch($mode){
 			$dat = array_merge($dat, form($res));
 			$dat = array_merge($dat, form_admin_in('valid'));
 			set_form_display_time();
+			$dat['csp_nonce'] = $csp_nonce->csp_nonce();
 			return htmloutput(OTHERFILE, $dat);
 		}
 
@@ -394,7 +410,7 @@ switch($mode){
 
 		//フォームの表示時刻をセット
 		set_form_display_time();
-
+		$dat['csp_nonce'] = $csp_nonce->csp_nonce();
 		return htmloutput(OTHERFILE,$dat);
 	case 'edit':
 		return editform();
@@ -934,6 +950,8 @@ function res(): void {
 	//フォームの表示時刻をセット
 	set_form_display_time();
 
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
+
 	htmloutput(RESFILE,$dat);
 }
 
@@ -990,7 +1008,10 @@ function error(?string $mes,?string $dest=''): void {
 	}
 
 	$dat['mes'] = nl2br(h($mes));
-		htmloutput(OTHERFILE,$dat);
+
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
+
+	htmloutput(OTHERFILE,$dat);
 	exit();
 }
 
@@ -1718,6 +1739,8 @@ function admindel(string $pass): void {
 		closeFile($fp);
 	}
 
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
+
 	htmloutput(OTHERFILE,$dat);
 }
 /** 初期化 */
@@ -2294,6 +2317,8 @@ function paintcom(): void {
 	//フォームの表示時刻をセット
 	set_form_display_time();
 
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
+
 	htmloutput(OTHERFILE,$dat);
 }
 
@@ -2524,6 +2549,8 @@ function incontinue(): void {
 	//フォームの表示時刻をセット
 	set_form_display_time();
 
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
+
 	htmloutput(PAINTFILE,$dat);
 }
 
@@ -2703,6 +2730,8 @@ function editform(): void {
 		}
 		if(!$fcolor) $dat['fctable'][0]['chk'] = true; //値が無い場合、先頭にチェック
 	}
+
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(OTHERFILE,$dat);
 }
@@ -3049,7 +3078,7 @@ function location_paintcom(): void {
 
 /** カタログ */
 function catalog(): void {
-
+	
 	//不正なクエリパラメータの時は 403 Forbiddenを返す
 	$allowed_keys = array_fill_keys(['mode','page'], true);
 	validateQueryParameters($allowed_keys);
@@ -3147,6 +3176,8 @@ function catalog(): void {
 
 	$dat['catalog_pageno']=h($page);
 	$dat['mode_catalog']=true;
+
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(CATALOGFILE,$dat);
 }
@@ -3283,7 +3314,6 @@ function create_formatted_text_from_post(?string $com,?string $name,?string $ema
 
 /** HTML出力 */
 function htmloutput(?string $template,array $dat, bool $buf_flag=false):?string {
-
 	$views = __DIR__ . '/templates/'.SKIN_DIR;
 	$cache = $views.'cache';
 	$blade = new BladeOne($views,$cache,BladeOne::MODE_AUTO);

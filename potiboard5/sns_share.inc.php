@@ -1,7 +1,7 @@
 <?php
 // Mastodon、misskey等の分散型SNSへ記事を共有するクラス
 //(c)satopian 2023-2026 MIT License
-$sns_share_inc_ver = 20260806;
+$sns_share_inc_ver = 20261219;
 class sns_share
 {
 
@@ -34,6 +34,7 @@ class sns_share
 		$dat['sns_server_radio_cookie'] = (string)filter_input_data('COOKIE', "sns_server_radio_cookie");
 		$dat['sns_server_direct_input_cookie'] = (string)filter_input_data('COOKIE', "sns_server_direct_input_cookie");
 
+		$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 		//HTML出力
 		htmloutput(SET_SHARE_SERVER, $dat);
 	}
