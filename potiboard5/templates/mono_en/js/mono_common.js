@@ -381,10 +381,6 @@ addEventListener("DOMContentLoaded", () => {
     .querySelectorAll("[data-submit-link]")
     .forEach((data_submit_link) => {
       data_submit_link.addEventListener("click", (e) => {
-        if (isAutomaticBrowser()) {
-          alert(en ? "The post has been rejected." : "拒絶されました。");
-          return;
-        }
         if (!(data_submit_link instanceof HTMLAnchorElement)) {
           return;
         }

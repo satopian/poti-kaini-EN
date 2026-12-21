@@ -19,7 +19,7 @@
 			user-select: none;
 		}
 	</style>
-	<script nonce="{{$csp_nonce}}">
+	<script>
 		document.addEventListener('DOMContentLoaded',()=>{
 		document.addEventListener('dblclick', (e)=>{
 			e.preventDefault()
@@ -31,7 +31,7 @@
 </head>
 
 <body>
-	<script nonce="{{$csp_nonce}}">
+	<script>
 		const getHttpStatusMessage = (response_status) => {
 		// HTTP ステータスコードに基づいてメッセージを返す関数
 		switch (response_status) {
