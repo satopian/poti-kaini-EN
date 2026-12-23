@@ -4,7 +4,7 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.02.3';
+const POTI_VER = 'v8.02.5';
 const POTI_LOT = 'lot.20261223';
 
 /*
@@ -3762,7 +3762,7 @@ function create_res (?string $line, array $options = []): array {
 	$res['share_name'] = encode_for_share($res['name']);
 	$res['share_sub'] = encode_for_share($res['sub']);
 	$res['encoded_t'] = encode_for_share('['.$res['no'].']'.$res['sub'].($res['name'] !=="" ? ' by '.$res['name'] : '').' - '.TITLE);
-	$res['encoded_u'] = rawurlencode(ROOT_URL.PHP_SELF.'?res='.$res['no']);
+	$res['encoded_u'] = rawurlencode('?res='.$res['no']);
 	 
 
 	$com = preg_replace("#<br( *)/?>#i","\n",$com); //<br />を改行に戻す
