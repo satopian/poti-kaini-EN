@@ -12,6 +12,10 @@ class sns_share
 	{
 		global $en, $skindir, $servers, $petit_lot;
 
+		//不正なクエリパラメータの時は 403 Forbiddenを返す
+		$allowed_keys = array_fill_keys(['mode', 'encoded_t', 'encoded_u'], true);
+		validateQueryParameters($allowed_keys);
+
 		//ShareするServerの一覧
 		//｢"ラジオボタンに表示するServer名","snsのserverのurl"｣
 		$dat['servers'] = $servers ??
@@ -46,18 +50,17 @@ class sns_share
 	 * @param string $encoded_u
 	 * @return string
 	 */
-	private static function build_share_url(string $encoded_u) :string
+	private static function build_share_url(string $encoded_u): string
 	{
-		global $root_url;
 
 		$parse_url = parse_url($encoded_u, PHP_URL_QUERY);
 		parse_str($parse_url, $q);
-		if (!isset($q['resno']) || !ctype_digit($q['resno']) || $q['resid'] && !ctype_digit($q['resid'])) {
+		if (!isset($q['res']) || !ctype_digit($q['res'])) {
 			header("HTTP/1.1 403 Forbidden");
 			exit();
 		}
-		
-		return $root_url . '?resno=' . $q['resno'] . '&resid=' . $q['resid'];
+
+		return ROOT_URL . PHP_SELF . '?res=' . $q['res'];
 	}
 
 	//SNSへ共有リンクを送信
