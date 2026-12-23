@@ -1,7 +1,9 @@
 <?php
 // Mastodon、misskey等の分散型SNSへ記事を共有するクラス
-//(c)satopian 2023-2026 MIT License
-$sns_share_inc_ver = 20261219;
+//Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
+//https://paintbbs.sakura.ne.jp/
+
+$sns_share_inc_ver = 20261222;
 class sns_share
 {
 
@@ -30,13 +32,32 @@ class sns_share
 		$dat['servers'][] = [($en ? "Direct input" : "直接入力"), "direct"]; //直接入力の箇所はそのまま。
 
 		$dat['encoded_t'] = filter_input_data('GET', "encoded_t");
-		$dat['encoded_u'] = filter_input_data('GET', "encoded_u");
+		$encoded_u = filter_input_data('GET', "encoded_u");
+		$dat['encoded_u'] = self::build_share_url($encoded_u);
 		$dat['sns_server_radio_cookie'] = (string)filter_input_data('COOKIE', "sns_server_radio_cookie");
 		$dat['sns_server_direct_input_cookie'] = (string)filter_input_data('COOKIE', "sns_server_direct_input_cookie");
 
 		$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 		//HTML出力
 		htmloutput(SET_SHARE_SERVER, $dat);
+	}
+
+	/**
+	 * @param string $encoded_u
+	 * @return string
+	 */
+	private static function build_share_url(string $encoded_u) :string
+	{
+		global $root_url;
+
+		$parse_url = parse_url($encoded_u, PHP_URL_QUERY);
+		parse_str($parse_url, $q);
+		if (!isset($q['resno']) || !ctype_digit($q['resno']) || $q['resid'] && !ctype_digit($q['resid'])) {
+			header("HTTP/1.1 403 Forbidden");
+			exit();
+		}
+		
+		return $root_url . '?resno=' . $q['resno'] . '&resid=' . $q['resid'];
 	}
 
 	//SNSへ共有リンクを送信
@@ -53,6 +74,7 @@ class sns_share
 		$encoded_t = (string)filter_input_data('POST', "encoded_t");
 		$encoded_t = rawurlencode($encoded_t);
 		$encoded_u = (string)filter_input_data('POST', "encoded_u");
+		$encoded_u = self::build_share_url($encoded_u);
 		$encoded_u = rawurlencode($encoded_u);
 		setcookie("sns_server_radio_cookie", $sns_server_radio_for_cookie, time() + (86400 * 30), "", "", false, true);
 		setcookie("sns_server_direct_input_cookie", $sns_server_direct_input, time() + (86400 * 30), "", "", false, true);
@@ -81,7 +103,7 @@ class sns_share
 			}
 		}
 		$share_url .= $encoded_t . '%20' . $encoded_u;
-		$share_url = filter_var($share_url, FILTER_VALIDATE_URL) ? $share_url : '';
+		$share_url = validated_url($share_url);
 		$share_url = (parse_url($share_url, PHP_URL_SCHEME) === "https") ? $share_url : '';
 
 		if (!$share_url) {
