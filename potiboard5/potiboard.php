@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.01.6';
-const POTI_LOT = 'lot.20261221';
+const POTI_VER = 'v8.02.3';
+const POTI_LOT = 'lot.20261223';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -67,7 +67,7 @@ if(USE_CHEERPJ_OLD_VERSION){//2.3
 	define('CHEERPJ_URL','https://cjrtnc.leaningtech.com/2.3/loader.js');
 	define('CHEERPJ_HASH','sha384-1s6C2I0gGJltmNWfLfzHgXW5Dj4JB4kQTpnS37fU6CaQR/FrYG219xbhcAFRcHKE');
 	define('CHEERPJ_PRELOAD','');
-}else{//cj5.0
+}else{//cj5.1
 	//ブラウザの言語が日本語の時は日本語のUIを表示する
 	$allowed = ['en', 'ja', 'zh', 'ko', 'fr', 'it', 'es', 'ca'];
 	$tag = strtok($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', ',;'); //"ja-JP"
@@ -85,7 +85,7 @@ if(USE_CHEERPJ_OLD_VERSION){//2.3
 		}
 		$javaProperties .= ']';
 	}
-	define('CHEERPJ_URL','https://cjrtnc.leaningtech.com/20261123_3861/loader.js');
+	define('CHEERPJ_URL','https://cjrtnc.leaningtech.com/5.1/loader.js');
 	define('CHEERPJ_HASH','sha384-zXh+ydEgZpoWR7su3jA/GH/WrYrX7jRmHWYHcyFE+q4qEAUnF6oW1zEbkWjyZib8');
 	define('CHEERPJ_PRELOAD','{"/lt/8/jre/lib/rt.jar":[0,131072,9699328,10878976,11272192,11534336,11665408,12189696,12320768,12451840,15204352,15335424,15466496,15597568,15990784,16384000,16777216,16908288,17039360,17563648,17694720,17956864,18087936,18612224,18743296,18874368,19005440,19136512,19529728,19660800,20185088,20316160,20840448,21757952,21889024,22020096,22151168,27000832],"/lt/etc/users":[0,131072],"/lt/etc/localtime":[],"/lt/8/jre/lib/cheerpj-awt.jar":[0,131072],"/lt/8/lib/ext/meta-index":[0,131072],"/lt/8/lib/ext":[],"/lt/8/lib/ext/index.list":[],"/lt/8/lib/ext/localedata.jar":[],"/lt/8/jre/lib/jsse.jar":[0,131072,786432,917504],"/lt/8/jre/lib/jce.jar":[0,131072],"/lt/8/jre/lib/charsets.jar":[0,131072,1703936,1835008],"/lt/8/jre/lib/resources.jar":[0,131072,917504,1179648],"/lt/8/jre/lib/javaws.jar":[0,131072,1441792,1703936],"/lt/8/lib/ext/sunec.jar":[],"/lt/8/lib/ext/sunjce_provider.jar":[],"/lt/8/lib/ext/zipfs.jar":[],"/lt/8/jre/lib/meta-index":[0,131072],"/lt/8/jre/lib":[],"/lt/8/lib/accessibility.properties":[],"/lt/8/lib/security/java.security":[0,131072],"/lt/8/lib/fonts/LucidaSansRegular.ttf":[],"/lt/8/lib/security/java.policy":[0,131072],"/lt/8/lib/ext/*":[],"/lt/etc/hosts":[],"/lt/etc/resolv.conf":[0,131072],"/lt/8/lib/fonts/badfonts.txt":[],"/lt/8/lib/fonts":[],"/lt/fc/fonts/fonts.conf":[0,131072],"/lt/fc/ttf":[],"/lt/fc/cache/e21edda6a7db77f35ca341e0c3cb2a22-le32d8.cache-7":[0,131072],"/lt/8/lib/tzdb.dat":[0,131072],"/lt/8/lib/fonts/fallback":[],"/lt/fc/ttf/LiberationSans-Regular.ttf":[0,131072,262144,393216]'.$javaProperties.'}'
 	);
@@ -120,7 +120,7 @@ if(!isset($csp_nonce_inc_ver) || $csp_nonce_inc_ver < 20261219){
 //SNS共有Class
 check_file(__DIR__.'/sns_share.inc.php');
 require_once(__DIR__.'/sns_share.inc.php');
-if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20261219){
+if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20261222){
 	die($en ? "Please update sns_share.inc.php" : "sns_share.inc.phpを更新してください。");
 }
 //検索Class
@@ -581,7 +581,7 @@ function basicpart(): array {
 	//初期化 PHP8.1 OTHERFILE
 	$keys=['resform','post_mode','paint','rewrite','admin','admin_in','before_admin_in','admin_del','pass','regist','mes','err_mode','resno','pictmp','notmp','ptime','name','email','url','sub','com','ipcheck','tmp','thread_no','logfilename','mode_catalog','catalog_pageno','csp_nonce'];
 	foreach($keys as $key){
-		$dat[$key]='';	
+		$dat[$key]='';
 	}
 
 	return $dat;
@@ -2250,6 +2250,10 @@ function get_upload_max_filesize(): float {
 /** お絵かきコメント */ 
 function paintcom(): void {
 	global $usercode;
+
+	//不正なクエリパラメータの時は 403 Forbiddenを返す
+	$allowed_keys = array_fill_keys(['mode','stime'], true);
+	validateQueryParameters($allowed_keys);
 	
 	$userip = get_uip();
 	$host = $userip ? gethostbyaddr($userip) : '';
@@ -4342,13 +4346,15 @@ function validateQueryParameters($allowed_keys=[]){
 	$page=filter_input_data('GET','page',FILTER_VALIDATE_INT);
 	$resno=filter_input_data('GET','resno',FILTER_VALIDATE_INT);
 	$no=filter_input_data('GET','no',FILTER_VALIDATE_INT);
+	$stime=filter_input_data('GET', 'stime',FILTER_VALIDATE_INT);
 	//フィルタが失敗した時はfalse
 	if(
 		!empty($invalid_keys)||
 		$res===false||
 		$page===false||
 		$resno===false||
-		$no===false
+		$no===false||
+		$stime===false
 	)
 	{
 			header("HTTP/1.1 403 Forbidden");
