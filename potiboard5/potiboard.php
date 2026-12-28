@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.02.6';
-const POTI_LOT = 'lot.20261223';
+const POTI_VER = 'v8.03.1';
+const POTI_LOT = 'lot.20261228';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -53,8 +53,8 @@ if (version_compare(PHP_VERSION, '7.4.0', '<')) {
 const JQUERY = 'jquery-4.0.0.min.js';
 check_file(__DIR__.'/lib/'.JQUERY);
 // Lightbox
-check_file(__DIR__.'/lib/lightbox/js/lightbox.min.js');
-check_file(__DIR__.'/lib/lightbox/css/lightbox.min.css');
+check_file(__DIR__.'/lib/lightbox/lightbox3.min.js');
+check_file(__DIR__.'/lib/lightbox/lightbox3.css');
 
 /** 設定の読み込み */
 require_once(__DIR__.'/config.php');

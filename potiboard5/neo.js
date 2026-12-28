@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.21 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.23 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.21";
+  Neo.version = "1.8.23";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -634,6 +634,8 @@
   Neo.setColors = function(colors) {
   };
   Neo.setColor = function(color) {
+  };
+  Neo.flipHAllLayers = function() {
   };
   Neo.pExit = function() {
   };
@@ -2628,15 +2630,19 @@
       this._index = 0;
     }
     back() {
+      var _a;
       if (!Neo.isAnimation) return;
       if (this._head > 0) {
-        this._head--;
+        const paired = ((_a = this._items[this._head - 1]) == null ? void 0 : _a[6]) === "paired";
+        this._head -= paired ? 2 : 1;
       }
     }
     forward() {
+      var _a;
       if (!Neo.isAnimation) return;
       if (this._head < this._items.length) {
-        this._head++;
+        const paired = ((_a = this._items[this._head + 1]) == null ? void 0 : _a[6]) === "paired";
+        this._head += paired ? 2 : 1;
       }
     }
     push() {
@@ -3093,12 +3099,12 @@
         oe.flipH(layer, x, y, width, height);
       } else {
         const item = arguments[0];
-        const layer2 = item[1];
-        const x2 = item[2];
-        const y2 = item[3];
-        const width2 = item[4];
-        const height2 = item[5];
-        oe.flipH(layer2, x2, y2, width2, height2);
+        oe.flipH(item[1], item[2], item[3], item[4], item[5]);
+        const next = this._items[this._head + 1];
+        if ((next == null ? void 0 : next[6]) === "paired") {
+          oe.flipH(next[1], next[2], next[3], next[4], next[5]);
+          this._head++;
+        }
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
       var callback = arguments[1];
@@ -5889,6 +5895,7 @@
         if (key === "b") this.setToolByType(_Painter.TOOLTYPE_PEN);
         if (key === "w") this.setToolByType(_Painter.TOOLTYPE_BRUSH);
         if (key === "e") this.setToolByType(_Painter.TOOLTYPE_ERASER);
+        if (key === "h" && !e.repeat && !this.isMouseDown) Neo.flipHAllLayers();
         if (document.activeElement != this.inputText && key && ["delete", "backspace"].includes(key)) {
           this._pushUndo();
           this._actionMgr.eraseAll();
@@ -5992,7 +5999,7 @@
       }
       if (this.isMouseDownRight) {
         this.isMouseDownRight = false;
-        if (e.target instanceof HTMLElement && !this.isWidget(e.target)) {
+        if (e.target instanceof Element && !this.isWidget(e.target)) {
           this.pickColor(this.mouseX, this.mouseY);
           return;
         }
@@ -6022,7 +6029,7 @@
             this.sliderTool.target = Neo.sliders[Neo.SLIDERTYPE_SIZE].element;
             this.sliderTool.isAlt = true;
           }
-        } else if (e.target instanceof HTMLElement && this.isWidget(e.target)) {
+        } else if (e.target instanceof Element && this.isWidget(e.target)) {
           this.isMouseDown = false;
           this.pushTool(this.dummyTool);
         }
@@ -8335,7 +8342,7 @@
       const root = element.closest("#NEO");
       if (!root) return false;
       if (element.closest(
-        "#neo-tools, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText"
+        "#neo-tools, #neo-upper, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText"
       )) {
         return true;
       }
@@ -8774,6 +8781,19 @@
       colorTip.setColor(color);
     }
   };
+  Neo.flipHAllLayers = function() {
+    const oe = Neo.painter;
+    const w = oe.canvasWidth;
+    const h = oe.canvasHeight;
+    oe._pushUndo();
+    for (const layer of [0, 1]) {
+      if (layer === 1) oe._actionMgr.step();
+      const mark = layer === 1 ? ["paired"] : [];
+      oe._actionMgr.push("flipH", layer, 0, 0, w, h, ...mark);
+      oe.flipH(layer, 0, 0, w, h);
+    }
+    oe.updateDestCanvas(0, 0, w, h);
+  };
   window["__neodebug"] = () => {
     var _a;
     console.log({
@@ -8883,6 +8903,16 @@
         }
         execute() {
           this.data.redo();
+        }
+      };
+      this.flipHAllLayers = class extends this.CommandBase {
+        /** @param {Painter} data */
+        constructor(data) {
+          super();
+          this.data = data;
+        }
+        execute() {
+          Neo.flipHAllLayers();
         }
       };
       this.WindowCommand = class extends this.CommandBase {
@@ -9655,6 +9685,18 @@
         RedoCommand.execute();
       };
     }
+    const neo_flipHAllLayers = new Button().init("neo-flipHAllLayers");
+    if (neo_flipHAllLayers) {
+      neo_flipHAllLayers.onmouseup = function() {
+        const flipHAllLayers = new commands.flipHAllLayers(Neo.painter);
+        flipHAllLayers.execute();
+      };
+    }
+    if (Neo.config.neo_show_flipHAllLayers_button == "true") {
+      if (neo_flipHAllLayers == null ? void 0 : neo_flipHAllLayers.element) {
+        neo_flipHAllLayers.element.style.display = "inline-block";
+      }
+    }
     const neo_window = new Button().init("neo-window");
     if (neo_window) {
       neo_window.onmouseup = function() {
@@ -10202,7 +10244,7 @@ ${errorMessage}${translate("\u6295\u7A3F\u306B\u5931\u6557\u3002\u6642\u9593\u30
     var neo = document.createElement("div");
     neo.className = "NEO";
     neo.id = "NEO";
-    const html = '<div id="neo-pageView" style="margin:auto; width:450px; height:470px;"><div id="neo-container" style="visibility:hidden;" class="o"><div id="neo-center" class="o"><div id="neo-painterContainer" class="o"><div id="neo-painterWrapper" class="o"><div id="neo-upper" class="o"><div id="neo-redo">[\u3084\u308A\u76F4\u3057]</div> <div id="neo-undo">[\u5143\u306B\u623B\u3059]</div> <div id="neo-fill">[\u5857\u308A\u6F70\u3057]</div> <div id="neo-right" style="display:none;">[\u53F3]</div> </div><div id="neo-painter"><div id="neo-canvas"><div id="neo-scrollH"></div><div id="neo-scrollV"></div><div id="neo-zoomPlusWrapper"><div id="neo-zoomPlus">+</div></div><div id="neo-zoomMinusWrapper"><div id="neo-zoomMinus">-</div></div><div id="neoWarning"></div></div></div><div id="neo-lower" class="o"></div></div><div id="neo-toolsWrapper"><div id="neo-tools"><div id="neo-toolSet"><div id="neo-pen"></div><div id="neo-pen2"></div><div id="neo-effect"></div><div id="neo-effect2"></div><div id="neo-eraser"></div><div id="neo-draw"></div><div id="neo-mask"></div><div class="colorTips"><div id="neo-color2"></div><div id="neo-color1"></div><br><div id="neo-color4"></div><div id="neo-color3"></div><br><div id="neo-color6"></div><div id="neo-color5"></div><br><div id="neo-color8"></div><div id="neo-color7"></div><br><div id="neo-color10"></div><div id="neo-color9"></div><br><div id="neo-color12"></div><div id="neo-color11"></div><br><div id="neo-color14"></div><div id="neo-color13"></div></div><div id="neo-sliderRed"></div><div id="neo-sliderGreen"></div><div id="neo-sliderBlue"></div><div id="neo-sliderAlpha"></div><div id="neo-sliderSize"></div><div class="reserveControl" style="margin-top:4px;"><div id="neo-reserve1"></div><div id="neo-reserve2"></div><div id="neo-reserve3"></div></div><div id="neo-layerControl" style="margin-top:6px;"></div></div></div></div></div></div><div id="neo-headerButtons"><div id="neo-window">[\u7A93]</div></div><div id="neo-footerButtons"><div id="neo-submit">[\u6295\u7A3F]</div> <div id="neo-copyright">[(C)\u3057\u3043\u3061\u3083\u3093 PaintBBS NEO]</div> </div></div></div><div id="neo-windowView" style="display: none;"></div>';
+    const html = '<div id="neo-pageView" style="margin:auto; width:450px; height:470px;"><div id="neo-container" style="visibility:hidden;" class="o"><div id="neo-center" class="o"><div id="neo-painterContainer" class="o"><div id="neo-painterWrapper" class="o"><div id="neo-upper" class="o"><div id="neo-redo">[\u3084\u308A\u76F4\u3057]</div> <div id="neo-undo">[\u5143\u306B\u623B\u3059]</div> <div id="neo-fill">[\u5857\u308A\u6F70\u3057]</div> <div id="neo-flipHAllLayers" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 416 416" width="18" height="18" style="vertical-align:middle;margin-top:-2px" fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"><path d="M71 135 200 255 71 375Z"/><path d="M256 85V427"/><path d="M440 135 312 255 440 375Z" fill="currentColor"/></svg></div> <div id="neo-right" style="display:none;">[\u53F3]</div> </div><div id="neo-painter"><div id="neo-canvas"><div id="neo-scrollH"></div><div id="neo-scrollV"></div><div id="neo-zoomPlusWrapper"><div id="neo-zoomPlus">+</div></div><div id="neo-zoomMinusWrapper"><div id="neo-zoomMinus">-</div></div><div id="neoWarning"></div></div></div><div id="neo-lower" class="o"></div></div><div id="neo-toolsWrapper"><div id="neo-tools"><div id="neo-toolSet"><div id="neo-pen"></div><div id="neo-pen2"></div><div id="neo-effect"></div><div id="neo-effect2"></div><div id="neo-eraser"></div><div id="neo-draw"></div><div id="neo-mask"></div><div class="colorTips"><div id="neo-color2"></div><div id="neo-color1"></div><br><div id="neo-color4"></div><div id="neo-color3"></div><br><div id="neo-color6"></div><div id="neo-color5"></div><br><div id="neo-color8"></div><div id="neo-color7"></div><br><div id="neo-color10"></div><div id="neo-color9"></div><br><div id="neo-color12"></div><div id="neo-color11"></div><br><div id="neo-color14"></div><div id="neo-color13"></div></div><div id="neo-sliderRed"></div><div id="neo-sliderGreen"></div><div id="neo-sliderBlue"></div><div id="neo-sliderAlpha"></div><div id="neo-sliderSize"></div><div class="reserveControl" style="margin-top:4px;"><div id="neo-reserve1"></div><div id="neo-reserve2"></div><div id="neo-reserve3"></div></div><div id="neo-layerControl" style="margin-top:6px;"></div></div></div></div></div></div><div id="neo-headerButtons"><div id="neo-window">[\u7A93]</div></div><div id="neo-footerButtons"><div id="neo-submit">[\u6295\u7A3F]</div> <div id="neo-copyright">[(C)\u3057\u3043\u3061\u3083\u3093 PaintBBS NEO]</div> </div></div></div><div id="neo-windowView" style="display: none;"></div>';
     neo.innerHTML = html.replace(/\[(.*?)\]/g, function(match, str) {
       return translate(str);
     });
