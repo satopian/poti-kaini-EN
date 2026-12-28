@@ -392,6 +392,7 @@ if(f instanceof HTMLSelectElement&&b instanceof HTMLSelectElement)for(c=0;e>c;c+
 	neo_confirm_layer_info_notsaved:true,
 	neo_confirm_unload:true,
 	neo_show_right_button:true,
+	neo_show_flipHAllLayers_button:true,
 	neo_animation_skip:true,
 	neo_disable_grid_touch_move:true,
 	neo_enable_zoom_out:true,

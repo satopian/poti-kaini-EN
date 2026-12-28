@@ -795,19 +795,3 @@ class petitNoteImagePreview {
 document.addEventListener("DOMContentLoaded", () => {
   new petitNoteImagePreview();
 });
-// @ts-ignore
-jQuery(function () {
-  //Lightbox
-  // @ts-ignore
-  if (typeof lightbox !== "undefined") {
-    // @ts-ignore
-    lightbox.option({
-      alwaysShowNavOnTouchDevices: true,
-      disableScrolling: true,
-      fadeDuration: 0,
-      resizeDuration: 500,
-      imageFadeDuration: 500,
-      wrapAround: true,
-    });
-  }
-});

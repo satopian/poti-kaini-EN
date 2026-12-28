@@ -5,12 +5,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	@include('parts.style-switcher')
-	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="stylesheet" href="lib/lightbox/css/lightbox.min.css">
-	<link rel="preload" as="script" href="lib/lightbox/js/lightbox.min.js">
-	<link rel="stylesheet" href="{{$skindir}}icomoon/style.css">
-	<link rel="preload" as="script" href="loadcookie.js?{{$ver}}">
-	<link rel="preload" as="script" href="{{$skindir}}js/mono_common.js?{{$ver}}">
+	@include('parts.head_preload_css_js')
 	<style>
 		.del_page form {
 			display: inline-block;
@@ -56,9 +51,6 @@
 		{{--
 		<!-- 変則的に管理者お絵かきモードをここにも挿入 --> --}}
 		@if($post_mode)
-		@if($regist)
-		<script src="loadcookie.js?{{$ver}}"></script>
-		@endif
 		@if($admin)@if($rewrite)@else
 		@if($paint)
 		<div class="epost">
@@ -378,9 +370,7 @@
 		@include('parts.mono_copyright')
 	</footer>
 	<div id="page_top"><a class="icon-angles-up-solid"></a></div>
-	<script src="lib/{{$jquery}}"></script>
-	<script src="lib/lightbox/js/lightbox.min.js"></script>
-	<script src="{{$skindir}}js/mono_common.js?{{$ver}}"></script>
+	@include('parts.footer_js')
 </body>
 
 </html>
