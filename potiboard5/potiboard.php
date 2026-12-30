@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.05.0';
-const POTI_LOT = 'lot.20261229';
+const POTI_VER = 'v8.06.0';
+const POTI_LOT = 'lot.20261230';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
