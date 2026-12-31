@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.23 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.25 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.23";
+  Neo.version = "1.8.25";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -820,9 +820,9 @@
     }
   };
   var translate = (function() {
-    var language = window.navigator.languages && window.navigator.languages[0] || window.navigator.language;
-    var lang = "en";
-    for (var key in dictionary) {
+    const language = window.navigator.languages && window.navigator.languages[0] || window.navigator.language;
+    let lang = "en";
+    for (const key in dictionary) {
       if (language.indexOf(key) == 0) {
         lang = key;
         break;
@@ -1110,7 +1110,7 @@
           true
         );
         this.element.className = "colorTipOff";
-        var index = parseInt(this.elementID.slice(9)) - 1;
+        const index = parseInt(this.elementID.slice(9)) - 1;
         this.element.style.left = index % 2 ? "0px" : "26px";
         this.element.style.top = Math.floor(index / 2) * 21 + "px";
         this.element.innerHTML = "<img style='max-width:44px;' src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAASCAYAAAAg9DzcAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QAAAAAAAD5Q7t/AAAACXBIWXMAAAsSAAALEgHS3X78AAAANklEQVRIx+3OAQkAMADDsO3+Pe8qCj+0Akq6bQFqS2wTCpwE+R4IiyVYsGDBggULfirBgn8HX7BzCRwDx1QeAAAAAElFTkSuQmCC' />";
@@ -1126,8 +1126,8 @@
     _mouseDownHandler(e) {
       if (Neo.painter.isUIPaused()) return;
       this.isMouseDown = true;
-      for (var i = 0; i < Neo.colorTips.length; i++) {
-        var colorTip = Neo.colorTips[i];
+      for (let i = 0; i < Neo.colorTips.length; i++) {
+        const colorTip = Neo.colorTips[i];
         if (this == colorTip) {
           switch (getModifier(e)) {
             case "shift":
@@ -1296,7 +1296,7 @@
             toolTip.setSelected(this === toolTip);
           }
         } else {
-          var length = this.toolStrings.length;
+          const length = this.toolStrings.length;
           if (getModifier(e) == "right") {
             this.mode--;
             if (this.mode < 0) this.mode = length - 1;
@@ -1373,7 +1373,7 @@
         }
         if (this.prevMode != this.mode) {
           this.prevMode = this.mode;
-          var img = new Image();
+          const img = new Image();
           const ref = this;
           img.onload = function() {
             if (!ref.canvas) {
@@ -1454,7 +1454,7 @@
       return this;
     }
     update() {
-      for (var i = 0; i < this.tools.length; i++) {
+      for (let i = 0; i < this.tools.length; i++) {
         if (Neo.painter.tool.type == this.tools[i]) this.mode = i;
       }
       this.draw(Neo.painter.foregroundColor);
@@ -1495,7 +1495,7 @@
       return this;
     }
     update() {
-      for (var i = 0; i < this.tools.length; i++) {
+      for (let i = 0; i < this.tools.length; i++) {
         if (Neo.painter.tool.type == this.tools[i]) this.mode = i;
       }
       switch (this.tools[this.mode]) {
@@ -1528,14 +1528,14 @@
         console.error("Failed to get 2D context for Pen2Tip canvas.");
         return;
       }
-      var imageData = ctx.getImageData(0, 0, 46, 18);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var c = Neo.painter.getColor() | 4278190080;
-      var a = Math.floor(Neo.painter.alpha * 255);
-      var toneData = Neo.painter.getToneData(a);
-      for (var j = 0; j < 18; j++) {
-        for (var i = 0; i < 46; i++) {
+      const imageData = ctx.getImageData(0, 0, 46, 18);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const c = Neo.painter.getColor() | 4278190080;
+      const a = Math.floor(Neo.painter.alpha * 255);
+      const toneData = Neo.painter.getToneData(a);
+      for (let j = 0; j < 18; j++) {
+        for (let i = 0; i < 46; i++) {
           if (j >= 1 && j < 12 && i >= 2 && i < 26 && toneData[i % 4 + j % 4 * 4]) {
             buf32[j * 46 + i] = c;
           } else {
@@ -1581,7 +1581,7 @@
       return this;
     }
     update() {
-      for (var i = 0; i < this.tools.length; i++) {
+      for (let i = 0; i < this.tools.length; i++) {
         if (Neo.painter.tool.type == this.tools[i]) this.mode = i;
       }
       if (this.drawOnce == false) {
@@ -1597,7 +1597,7 @@
         console.error("EraserTip: Canvas element not found");
         return null;
       }
-      var ctx = this.canvas.getContext("2d", {
+      const ctx = this.canvas.getContext("2d", {
         willReadFrequently: true
       });
       if (!ctx) {
@@ -1605,7 +1605,7 @@
         return null;
       }
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      var img = new Image();
+      const img = new Image();
       img.onload = function() {
         ctx == null ? void 0 : ctx.drawImage(img, 0, 0);
       };
@@ -1651,7 +1651,7 @@
       return this;
     }
     update() {
-      for (var i = 0; i < this.tools.length; i++) {
+      for (let i = 0; i < this.tools.length; i++) {
         if (Neo.painter.tool.type == this.tools[i]) this.mode = i;
       }
       this.draw(Neo.painter.foregroundColor);
@@ -1710,7 +1710,7 @@
       return this;
     }
     update() {
-      for (var i = 0; i < this.tools.length; i++) {
+      for (let i = 0; i < this.tools.length; i++) {
         if (Neo.painter.tool.type == this.tools[i]) this.mode = i;
       }
       this.draw(Neo.painter.foregroundColor);
@@ -1752,7 +1752,7 @@
       if (getModifier(e) == "right") {
         Neo.painter.maskColor = Neo.painter.foregroundColor;
       } else {
-        var length = this.toolStrings.length;
+        const length = this.toolStrings.length;
         this.mode++;
         if (this.mode >= length) this.mode = 0;
         Neo.painter.maskType = this.mode;
@@ -1774,7 +1774,7 @@
     draw(color) {
       var _a;
       const c = typeof color === "string" ? color : Neo.painter.getColorString(color);
-      var ctx = (_a = this.canvas) == null ? void 0 : _a.getContext("2d", {
+      const ctx = (_a = this.canvas) == null ? void 0 : _a.getContext("2d", {
         willReadFrequently: true
       });
       if (!ctx) {
@@ -1817,7 +1817,7 @@
     /** @param {MouseEvent|TouchEvent} e */
     _mouseDownHandler(e) {
       this.isMouseDown = true;
-      var length = this.toolStrings.length;
+      const length = this.toolStrings.length;
       if (getModifier(e) == "right") {
         this.mode--;
         if (this.mode < 0) this.mode = length - 1;
@@ -1932,10 +1932,10 @@
      * @param {number} y
      */
     shift(x, y) {
-      var value;
+      let value;
       if (x >= 0 && x < 60 && y >= 0 && y <= 15) {
-        var v = Math.floor((x - 5) * 5);
-        var min = this.type == Neo.SLIDERTYPE_ALPHA ? 1 : 0;
+        const v = Math.floor((x - 5) * 5);
+        const min = this.type == Neo.SLIDERTYPE_ALPHA ? 1 : 0;
         value = Math.max(Math.min(v, 255), min);
         if (this.value > value || this.value == 255) {
           this.value--;
@@ -1963,28 +1963,28 @@
      * @param {number} y
      */
     slide(x, y) {
-      var value;
+      let value;
       if (x >= 0 && x < 60 && y >= 0 && y <= 15) {
-        var v = Math.floor((x - 5) * 5);
+        const v = Math.floor((x - 5) * 5);
         value = Math.round(v / 5) * 5;
         this.value0 = value;
         this.x0 = x;
       } else {
-        var d = (x - this.x0) / 3;
+        const d = (x - this.x0) / 3;
         value = this.value0 + d;
       }
-      var min = this.type == Neo.SLIDERTYPE_ALPHA ? 1 : 0;
+      const min = this.type == Neo.SLIDERTYPE_ALPHA ? 1 : 0;
       this.value = Math.max(Math.min(value, 255), min);
       if (this.type == Neo.SLIDERTYPE_ALPHA) {
         Neo.painter.alpha = this.value / 255;
         this.update();
         updateUIColor(false, false);
       } else {
-        var r = Neo.sliders[Neo.SLIDERTYPE_RED].value;
-        var g = Neo.sliders[Neo.SLIDERTYPE_GREEN].value;
-        var b = Neo.sliders[Neo.SLIDERTYPE_BLUE].value;
-        var color = r << 16 | g << 8 | b;
-        var colorTip = (
+        const r = Neo.sliders[Neo.SLIDERTYPE_RED].value;
+        const g = Neo.sliders[Neo.SLIDERTYPE_GREEN].value;
+        const b = Neo.sliders[Neo.SLIDERTYPE_BLUE].value;
+        const color = r << 16 | g << 8 | b;
+        const colorTip = (
           /** @type {ColorTip|null} **/
           ColorTip.getCurrent()
         );
@@ -1995,8 +1995,8 @@
       }
     }
     update() {
-      var color = Neo.painter.getColor();
-      var alpha = Neo.painter.alpha * 255;
+      const color = Neo.painter.getColor();
+      const alpha = Neo.painter.alpha * 255;
       switch (this.type) {
         case Neo.SLIDERTYPE_RED:
           this.value = color & 255;
@@ -2011,7 +2011,7 @@
           this.value = alpha;
           break;
       }
-      var width = this.value * 49 / 255;
+      let width = this.value * 49 / 255;
       width = Math.max(Math.min(48, width), 1);
       if (this.slider instanceof HTMLElement) {
         this.slider.style.width = width.toFixed(2) + "px";
@@ -2096,10 +2096,10 @@
      */
     shift(x, y) {
       var _a;
-      var value0 = Neo.painter.lineWidth;
-      var value;
+      let value0 = Neo.painter.lineWidth;
+      let value;
       if (!((_a = Neo.painter.sliderTool) == null ? void 0 : _a.isAlt)) {
-        var v = Math.floor((y - 4) * 30 / 33);
+        const v = Math.floor((y - 4) * 30 / 33);
         value = Math.max(Math.min(v, 30), 1);
         if (value0 > value || value0 == 30) {
           value0--;
@@ -2118,19 +2118,19 @@
      */
     slide(x, y) {
       var _a;
-      var value;
+      let value;
       if (!((_a = Neo.painter.sliderTool) == null ? void 0 : _a.isAlt)) {
         if (x >= 0 && x < 48 && y >= 0 && y < 41) {
-          var v = Math.floor((y - 4) * 30 / 33);
+          const v = Math.floor((y - 4) * 30 / 33);
           value = v;
           this.value0 = value;
           this.y0 = y;
         } else {
-          var d = (y - this.y0) / 7;
+          const d = (y - this.y0) / 7;
           value = this.value0 + d;
         }
       } else {
-        var d = y - this.y0;
+        const d = y - this.y0;
         value = this.value0 + d;
       }
       value = Math.max(Math.min(value, 30), 1);
@@ -2143,7 +2143,7 @@
     setSize(value) {
       value = Math.round(value);
       Neo.painter.lineWidth = Math.max(Math.min(30, value), 1);
-      var tool = Neo.painter.getCurrentTool();
+      const tool = Neo.painter.getCurrentTool();
       if (tool) {
         if (tool.type == Painter.TOOLTYPE_BRUSH) {
           if (Neo.painter.brushTool) {
@@ -2158,7 +2158,7 @@
     }
     update() {
       this.value = Neo.painter.lineWidth;
-      var height = this.value * 33 / 30;
+      let height = this.value * 33 / 30;
       height = Math.max(Math.min(34, height), 1);
       if (this.slider instanceof HTMLElement) {
         this.slider.style.height = height.toFixed(2) + "px";
@@ -2210,7 +2210,7 @@
           { passive: false, capture: true }
         );
         this.element.className = "layerControl";
-        var layerStrings = [translate("Layer0"), translate("Layer1")];
+        const layerStrings = [translate("Layer0"), translate("Layer1")];
         this.element.innerHTML = "<div class='bg'></div><div class='label0'>" + layerStrings[0] + "</div><div class='label1'>" + layerStrings[1] + "</div><div class='line1'></div><div class='line0'></div>";
         this.bg = this.element.querySelector(".bg");
         this.label0 = this.element.querySelector(".label0");
@@ -2233,10 +2233,10 @@
     /** @param {MouseEvent|TouchEvent} e */
     _mouseDownHandler(e) {
       if (getModifier(e) == "right") {
-        var visible = Neo.painter.visible[Neo.painter.current];
+        const visible = Neo.painter.visible[Neo.painter.current];
         Neo.painter.visible[Neo.painter.current] = visible ? false : true;
       } else {
-        var current = Neo.painter.current;
+        const current = Neo.painter.current;
         Neo.painter.current = current ? 0 : 1;
       }
       Neo.painter.updateDestCanvas(
@@ -2304,7 +2304,7 @@
           { passive: false, capture: true }
         );
         this.element.className = "reserve";
-        var index = parseInt(this.elementID.slice(11)) - 1;
+        const index = parseInt(this.elementID.slice(11)) - 1;
         this.element.style.top = "1px";
         this.element.style.left = index * 15 + 2 + "px";
         this.reserve = clone(Neo.config.reserves[index]);
@@ -2405,9 +2405,9 @@
      */
     update(oe) {
       if (this.elementID == "neo-scrollH") {
-        var a = oe.destCanvas.width / (oe.canvasWidth * oe.zoom);
-        var barWidth = Math.ceil(oe.destCanvas.width * a);
-        var barX = oe.scrollBarX * (oe.destCanvas.width - barWidth);
+        const a = oe.destCanvas.width / (oe.canvasWidth * oe.zoom);
+        const barWidth = Math.ceil(oe.destCanvas.width * a);
+        const barX = oe.scrollBarX * (oe.destCanvas.width - barWidth);
         if (!this.barButton) {
           console.error("Bar button element not found for " + this.elementID);
           return null;
@@ -2415,9 +2415,9 @@
         this.barButton.style.width = Math.ceil(barWidth) - 4 + "px";
         this.barButton.style.left = Math.floor(barX) + "px";
       } else {
-        var a = oe.destCanvas.height / (oe.canvasHeight * oe.zoom);
-        var barHeight = Math.ceil(oe.destCanvas.height * a);
-        var barY = oe.scrollBarY * (oe.destCanvas.height - barHeight);
+        const a = oe.destCanvas.height / (oe.canvasHeight * oe.zoom);
+        const barHeight = Math.ceil(oe.destCanvas.height * a);
+        const barY = oe.scrollBarY * (oe.destCanvas.height - barHeight);
         if (!this.barButton) {
           console.error("Bar button element not found for " + this.elementID);
           return null;
@@ -2475,8 +2475,8 @@
     }
     update() {
       if (this.elementID == "neo-viewerSpeed") {
-        var mode = Neo.painter._actionMgr.speedMode();
-        var speedString = translate(_ViewerButton.speedStrings[mode]);
+        const mode = Neo.painter._actionMgr.speedMode();
+        const speedString = translate(_ViewerButton.speedStrings[mode]);
         if (this.element) {
           this.element.children[0].innerHTML = "<div>" + speedString + "</div>";
         }
@@ -2574,9 +2574,9 @@
       }
       this.mark = Neo.painter._actionMgr._mark;
       this.seek = Neo.painter._actionMgr._head;
-      var markX = this.mark / this.length * this.width;
+      const markX = this.mark / this.length * this.width;
       this.markElement.style.left = markX + "px";
-      var seekX = this.seek / this.length * this.width;
+      const seekX = this.seek / this.length * this.width;
       this.seekElement.style.width = seekX + "px";
       this.textElement.textContent = this.seek + "/" + this.length;
     }
@@ -2763,7 +2763,7 @@
         painter.canvasHeight
       );
       painter.updateDestCanvas(0, 0, painter.canvasWidth, painter.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -2795,7 +2795,7 @@
         color
       );
       painter.updateDestCanvas(0, 0, painter.canvasWidth, painter.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -2807,13 +2807,13 @@
       if (typeof arguments[0] != "object") {
         this.push("eraseAll", layer);
       } else {
-        var item = arguments[0];
+        const item = arguments[0];
         layer = item[1];
       }
       const oe = Neo.painter;
       oe.canvasCtx[layer].clearRect(0, 0, oe.canvasWidth, oe.canvasHeight);
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -2824,7 +2824,7 @@
      */
     freeHand(x0, y0, lineType) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x0 = Number(x0);
         y0 = Number(y0);
@@ -2836,11 +2836,11 @@
       } else if (!Neo.viewer || this._prevSpeed <= 0) {
         this.freeHandFast(arguments[0], arguments[1]);
       } else {
-        var item = arguments[0];
+        const item = arguments[0];
         const layer2 = item[1];
         const lineType2 = item[11];
         this.getCurrent(item);
-        var i = this._index;
+        let i = this._index;
         if (i == 0) {
           i = 12;
         } else {
@@ -2857,7 +2857,7 @@
         if (!result) {
           oe.prevLine = null;
         }
-        var callback = arguments[1];
+        const callback = arguments[1];
         if (callback && typeof callback == "function") {
           callback(result);
         }
@@ -2866,13 +2866,13 @@
     /**
      * 手書き線の描画アクション 高速
      * @param {number|Array<*>} x0 - 開始X座標、または一括描画するアクションデータ配列(item)
-     * @param {number|null} [y0] - 開始Y座標
-     * @param {number|null} [lineType] - 線の種類
+     * @param {number|Function} [y0] - 開始Y座標。x0が配列の場合は完了コールバック
+     * @param {number} [lineType] - 線の種類
      */
     freeHandFast(x0, y0, lineType) {
       const oe = Neo.painter;
-      var layer = oe.current;
       if (typeof arguments[0] != "object") {
+        const layer = oe.current;
         x0 = Number(x0);
         y0 = Number(y0);
         lineType = Number(lineType);
@@ -2882,14 +2882,14 @@
         oe.drawLine(oe.canvasCtx[layer], x0, y0, x0, y0, lineType);
       } else {
         let x02, y02, x1, y1, lineType2;
-        var item = arguments[0];
-        var length = item.length;
-        layer = item[1];
+        const item = arguments[0];
+        const length = item.length;
+        const layer = item[1];
         this.getCurrent(item);
         lineType2 = item[11];
         x02 = item[12];
         y02 = item[13];
-        for (var i = 14; i + 1 < length; i += 2) {
+        for (let i = 14; i + 1 < length; i += 2) {
           x1 = x02;
           y1 = y02;
           x02 = item[i + 0];
@@ -2899,7 +2899,7 @@
         oe.prevLine = null;
         oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
       }
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -2913,16 +2913,16 @@
     freeHandMove(x0, y0, x1, y1, lineType) {
       if (arguments.length > 1) {
         const oe = Neo.painter;
-        var layer = oe.current;
-        var head = this._items[this._head - 1];
+        const layer = oe.current;
+        const head = this._items[this._head - 1];
         if (head && head.length == 0) {
           this.push("freeHand", layer);
           this.pushCurrent();
           this.push(lineType, x1, y1, x0, y0);
         } else if (Neo.isAnimation) {
           head.push(x0, y0);
-          var x = head[head.length - 4];
-          var y = head[head.length - 3];
+          const x = head[head.length - 4];
+          const y = head[head.length - 3];
           if (x1 != head[head.length - 4] || y1 != head[head.length - 3] || lineType != head[11]) {
             console.log("eror in freeHandMove?", x, y, lineType, head);
           }
@@ -2942,7 +2942,7 @@
      */
     line(x0, y0, x1, y1, lineType) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x0 = Number(x0);
         y0 = Number(y0);
@@ -2967,7 +2967,7 @@
         oe.drawLine(oe.canvasCtx[layer2], x02, y02, x12, y12, lineType2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -2984,8 +2984,8 @@
      */
     bezier(x0, y0, x1, y1, x2, y2, x3, y3, lineType) {
       const oe = Neo.painter;
-      var layer = oe.current;
-      var isReplay = true;
+      const layer = oe.current;
+      let isReplay = true;
       if (typeof arguments[0] != "object") {
         x0 = Number(x0);
         y0 = Number(y0);
@@ -3041,7 +3041,7 @@
         );
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3054,7 +3054,7 @@
      */
     fill(x, y, width, height, type) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3077,7 +3077,7 @@
         oe.doFill(layer2, x2, y2, width2, height2, type2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3089,7 +3089,7 @@
      */
     flipH(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3107,7 +3107,7 @@
         }
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3119,7 +3119,7 @@
      */
     flipV(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3137,7 +3137,7 @@
         oe.flipV(layer2, x2, y2, width2, height2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3149,7 +3149,7 @@
      */
     merge(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3167,7 +3167,7 @@
         oe.merge(layer2, x2, y2, width2, height2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3179,7 +3179,7 @@
      */
     blurRect(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3197,7 +3197,7 @@
         oe.blurRect(layer2, x2, y2, width2, height2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3209,7 +3209,7 @@
      */
     eraseRect2(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3230,7 +3230,7 @@
         oe.eraseRect(layer2, x2, y2, width2, height2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3243,7 +3243,7 @@
      */
     eraseRect(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3261,7 +3261,7 @@
         oe.eraseRect(layer2, x2, y2, width2, height2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3274,7 +3274,7 @@
      */
     copy(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3291,7 +3291,7 @@
         const height2 = item[5];
         oe.copy(layer2, x2, y2, width2, height2);
       }
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3305,7 +3305,7 @@
      */
     paste(x, y, width, height, dx, dy) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3327,7 +3327,7 @@
         oe.paste(layer2, x2, y2, width2, height2, dx2, dy2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3340,7 +3340,7 @@
      */
     turn(x, y, width, height) {
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         x = Number(x);
         y = Number(y);
@@ -3360,7 +3360,7 @@
         oe.turn(layer2, x2, y2, width2, height2, noGlitch);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     /**
@@ -3378,7 +3378,7 @@
       size = String(size);
       family = String(family);
       const oe = Neo.painter;
-      var layer = oe.current;
+      const layer = oe.current;
       if (typeof arguments[0] != "object") {
         const numX = Number(x);
         const numY = Number(y);
@@ -3409,21 +3409,21 @@
         oe.doText(layer2, x2, y2, color2, alpha2, string2, size2, family2);
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
     restore() {
       const oe = Neo.painter;
-      var width = oe.canvasWidth;
-      var height = oe.canvasHeight;
+      const width = oe.canvasWidth;
+      const height = oe.canvasHeight;
       if (typeof arguments[0] != "object") {
         this.push("restore");
         const _img0 = oe.canvas[0].toDataURL("image/png");
         const _img1 = oe.canvas[1].toDataURL("image/png");
         this.push(_img0, _img1);
       } else {
-        var item = arguments[0];
-        var callback = arguments[1];
+        const item = arguments[0];
+        const callback = arguments[1];
         const img0 = new Image();
         const img1 = new Image();
         img0.onload = function() {
@@ -3442,25 +3442,25 @@
     }
     dummy() {
       const oe = Neo.painter;
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") callback(true);
     }
   };
   Neo.createViewer = function(applet) {
-    var neo = document.createElement("div");
+    const neo = document.createElement("div");
     neo.className = "NEO";
     neo.id = "NEO";
-    var html = '<div id="neo-pageView" style="margin:auto;"><div id="neo-container" style="visibility:visible;" class="o"><div id="neo-painter" style="background-color:white;"><div id="neo-canvas" style="background-color:white;"></div></div><div id="neo-viewerButtonsWrapper" style="display:block;"><div id="neo-viewerButtons" style="display:block;"><div id="neo-viewerPlay"></div><div id="neo-viewerStop"></div><div id="neo-viewerRewind"></div><div id="neo-viewerSpeed" style="padding-left:2px; margin-top: 1px;"></div><div id="neo-viewerPlus"></div><div id="neo-viewerMinus"></div><div id="neo-viewerBar" style="display:inline-block;"></div></div></div></div>';
+    const html = '<div id="neo-pageView" style="margin:auto;"><div id="neo-container" style="visibility:visible;" class="o"><div id="neo-painter" style="background-color:white;"><div id="neo-canvas" style="background-color:white;"></div></div><div id="neo-viewerButtonsWrapper" style="display:block;"><div id="neo-viewerButtons" style="display:block;"><div id="neo-viewerPlay"></div><div id="neo-viewerStop"></div><div id="neo-viewerRewind"></div><div id="neo-viewerSpeed" style="padding-left:2px; margin-top: 1px;"></div><div id="neo-viewerPlus"></div><div id="neo-viewerMinus"></div><div id="neo-viewerBar" style="display:inline-block;"></div></div></div></div>';
     neo.innerHTML = html.replace(/\[(.*?)\]/g, function(match, str) {
       return translate(str);
     });
-    var parent = applet.parentNode;
+    const parent = applet.parentNode;
     parent == null ? void 0 : parent.appendChild(neo);
     parent == null ? void 0 : parent.insertBefore(neo, applet);
     setTimeout(function() {
       const tmp = document.querySelectorAll(".NEO");
       if (tmp.length > 1) {
-        for (var i = 1; i < tmp.length; i++) {
+        for (let i = 1; i < tmp.length; i++) {
           tmp[i].style.display = "none";
         }
       }
@@ -3469,8 +3469,8 @@
   Neo.initViewer = function(pch) {
     const pageview = document.getElementById("neo-pageView");
     if (!pageview) return;
-    var pageWidth = Neo.config.applet_width;
-    var pageHeight = Neo.config.applet_height;
+    const pageWidth = Neo.config.applet_width;
+    const pageHeight = Neo.config.applet_height;
     pageview.style.width = pageWidth + "px";
     pageview.style.height = pageHeight + "px";
     Neo.canvas = document.getElementById("neo-canvas");
@@ -3485,9 +3485,9 @@
     }
     Neo.container.style.backgroundColor = Neo.config.color_back;
     Neo.container.style.border = "0";
-    var dx = (pageWidth - Neo.config.width) / 2;
-    var dy = (pageHeight - Neo.config.height - 26) / 2;
-    var painter = document.getElementById("neo-painter");
+    const dx = (pageWidth - Neo.config.width) / 2;
+    const dy = (pageHeight - Neo.config.height - 26) / 2;
+    const painter = document.getElementById("neo-painter");
     const BAR_HEIGHT = 26;
     const MARGIN = 20;
     const configWidth = Neo.config.width;
@@ -3511,7 +3511,7 @@
       Neo.container.style.boxSizing = "border-box";
       Neo.container.style.paddingTop = viewerWrapperOnTop ? "26px" : "";
     }
-    var viewerButtonsWrapper = document.getElementById(
+    const viewerButtonsWrapper = document.getElementById(
       "neo-viewerButtonsWrapper"
     );
     if (viewerButtonsWrapper) {
@@ -3558,9 +3558,9 @@
       function(e) {
         e.preventDefault();
         if (Neo.painter._actionMgr.isMouseDown) {
-          var zoom = Neo.painter.zoom;
-          var x = Neo.painter.zoomX - e.movementX / zoom;
-          var y = Neo.painter.zoomY - e.movementY / zoom;
+          const zoom = Neo.painter.zoom;
+          const x = Neo.painter.zoomX - e.movementX / zoom;
+          const y = Neo.painter.zoomY - e.movementY / zoom;
           Neo.painter.setZoomPosition(x, y);
         }
       },
@@ -3586,7 +3586,7 @@
   };
   Neo.startViewer = function() {
     if (Neo.applet) {
-      var name = Neo.applet.getAttribute("name") || "pch";
+      const name = Neo.applet.getAttribute("name") || "pch";
       if (!/** @type {any} */
       document[name])
         document[name] = Neo;
@@ -3595,8 +3595,8 @@
       }
     }
     Neo.styleSheet = getStyleSheet();
-    var lightBack = multColor(Neo.config.color_back, 1.3);
-    var darkBack = multColor(Neo.config.color_back, 0.7);
+    const lightBack = multColor(Neo.config.color_back, 1.3);
+    const darkBack = multColor(Neo.config.color_back, 0.7);
     addRule(".NEO #neo-viewerButtons", "color", Neo.config.color_text);
     addRule(".NEO #neo-viewerButtons", "background-color", Neo.config.color_back);
     addRule(
@@ -3772,12 +3772,12 @@
     }
   };
   var fixPCH = function(items) {
-    for (var i = 0; i < items.length; i++) {
-      var item = items[i];
-      var index = item.indexOf("eraseAll");
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const index = item.indexOf("eraseAll");
       if (index > 0) {
-        var tmp = item.slice(index);
-        var tmp2 = item.slice(0, index);
+        const tmp = item.slice(index);
+        const tmp2 = item.slice(0, index);
         console.log("fix eraseAll", tmp2, tmp);
         items[i] = tmp2;
         items.splice(i, 0, tmp);
@@ -3862,7 +3862,7 @@
     }
     /** @param {Painter} oe */
     transformForZoom(oe) {
-      var ctx = oe.destCanvasCtx;
+      const ctx = oe.destCanvasCtx;
       ctx.translate(oe.canvasWidth * 0.5, oe.canvasHeight * 0.5);
       ctx.scale(oe.zoom, oe.zoom);
       ctx.translate(-oe.zoomX, -oe.zoomY);
@@ -4064,7 +4064,7 @@
       }
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 1;
@@ -4079,10 +4079,10 @@
       oe._pushUndo();
       oe.prepareDrawing();
       this.isUpMove = false;
-      var ctx = oe.canvasCtx[oe.current];
+      const ctx = oe.canvasCtx[oe.current];
       if (oe.alpha >= 1 || this.lineType != Painter.LINETYPE_BRUSH) {
-        var x0 = Math.floor(oe.mouseX);
-        var y0 = Math.floor(oe.mouseY);
+        const x0 = Math.floor(oe.mouseX);
+        const y0 = Math.floor(oe.mouseY);
         oe._actionMgr.freeHand(x0, y0, this.lineType);
       }
       if (oe.cursorRect) {
@@ -4091,7 +4091,7 @@
         oe.cursorRect = null;
       }
       if (oe.alpha >= 1) {
-        var r = Math.ceil(oe.lineWidth / 2);
+        const r = Math.ceil(oe.lineWidth / 2);
         const rect = oe.getBound(oe.mouseX, oe.mouseY, oe.mouseX, oe.mouseY, r);
         oe.updateDestCanvas(rect[0], rect[1], rect[2], rect[3], true);
       }
@@ -4103,7 +4103,7 @@
     freeHandUpHandler(oe) {
       oe.tempCanvasCtx.clearRect(0, 0, oe.canvasWidth, oe.canvasHeight);
       if (oe.cursorRect) {
-        var rect = oe.cursorRect;
+        const rect = oe.cursorRect;
         oe.updateDestCanvas(rect[0], rect[1], rect[2], rect[3], true);
         oe.cursorRect = null;
       }
@@ -4111,18 +4111,18 @@
     }
     /** @param {Painter} oe */
     freeHandMoveHandler(oe) {
-      var ctx = oe.canvasCtx[oe.current];
-      var x0 = Math.floor(oe.mouseX);
-      var y0 = Math.floor(oe.mouseY);
-      var x1 = Math.floor(oe.prevMouseX);
-      var y1 = Math.floor(oe.prevMouseY);
+      const ctx = oe.canvasCtx[oe.current];
+      const x0 = Math.floor(oe.mouseX);
+      const y0 = Math.floor(oe.mouseY);
+      const x1 = Math.floor(oe.prevMouseX);
+      const y1 = Math.floor(oe.prevMouseY);
       oe._actionMgr.freeHandMove(x0, y0, x1, y1, this.lineType);
       if (oe.cursorRect) {
         const rect2 = oe.cursorRect;
         oe.updateDestCanvas(rect2[0], rect2[1], rect2[2], rect2[3], true);
         oe.cursorRect = null;
       }
-      var r = Math.ceil(oe.lineWidth / 2);
+      const r = Math.ceil(oe.lineWidth / 2);
       const rect = oe.getBound(
         oe.mouseX,
         oe.mouseY,
@@ -4139,7 +4139,7 @@
     freeHandUpMoveHandler(oe) {
       this.isUpMove = true;
       if (oe.cursorRect) {
-        var rect = oe.cursorRect;
+        const rect = oe.cursorRect;
         oe.updateDestCanvas(rect[0], rect[1], rect[2], rect[3], true);
         oe.cursorRect = null;
       }
@@ -4153,19 +4153,19 @@
       if (oe.zoom < 0.5) {
         return;
       }
-      var mx = Math.floor(oe.mouseX);
-      var my = Math.floor(oe.mouseY);
-      var d = oe.lineWidth;
+      const mx = Math.floor(oe.mouseX);
+      const my = Math.floor(oe.mouseY);
+      let d = oe.lineWidth;
       d = d == 1 ? 2 : d;
-      var x = (mx - oe.zoomX + oe.destCanvas.width * 0.5 / oe.zoom) * oe.zoom;
-      var y = (my - oe.zoomY + oe.destCanvas.height * 0.5 / oe.zoom) * oe.zoom;
-      var r = d * 0.5 * oe.zoom;
+      const x = (mx - oe.zoomX + oe.destCanvas.width * 0.5 / oe.zoom) * oe.zoom;
+      const y = (my - oe.zoomY + oe.destCanvas.height * 0.5 / oe.zoom) * oe.zoom;
+      const r = d * 0.5 * oe.zoom;
       if (!(x > -r && y > -r && x < oe.destCanvas.width + r && y < oe.destCanvas.height + r))
         return;
-      var ctx = oe.destCanvasCtx;
+      const ctx = oe.destCanvasCtx;
       ctx.save();
       this.transformForZoom(oe);
-      var c = this.type == Painter.TOOLTYPE_ERASER ? 255 : 16777087;
+      const c = this.type == Painter.TOOLTYPE_ERASER ? 255 : 16777087;
       oe.drawXOREllipse(ctx, x - r, y - r, r * 2, r * 2, false, c);
       ctx.restore();
       oe.cursorRect = oe.getBound(mx, my, mx, my, Math.ceil(d / 2));
@@ -4186,8 +4186,8 @@
         this.isUpMove = true;
         oe._pushUndo();
         oe.prepareDrawing();
-        var x0 = Math.floor(oe.mouseX);
-        var y0 = Math.floor(oe.mouseY);
+        const x0 = Math.floor(oe.mouseX);
+        const y0 = Math.floor(oe.mouseY);
         oe._actionMgr.line(x0, y0, this.startX, this.startY, this.lineType);
       }
     }
@@ -4207,15 +4207,15 @@
     drawLineCursor(oe, mx = 0, my = 0) {
       if (!mx) mx = Math.floor(oe.mouseX);
       if (!my) my = Math.floor(oe.mouseY);
-      var nx = this.startX;
-      var ny = this.startY;
-      var ctx = oe.destCanvasCtx;
+      const nx = this.startX;
+      const ny = this.startY;
+      const ctx = oe.destCanvasCtx;
       ctx.save();
       this.transformForZoom(oe);
-      var x0 = (mx + 0.499 - oe.zoomX + oe.destCanvas.width * 0.5 / oe.zoom) * oe.zoom;
-      var y0 = (my + 0.499 - oe.zoomY + oe.destCanvas.height * 0.5 / oe.zoom) * oe.zoom;
-      var x1 = (nx + 0.499 - oe.zoomX + oe.destCanvas.width * 0.5 / oe.zoom) * oe.zoom;
-      var y1 = (ny + 0.499 - oe.zoomY + oe.destCanvas.height * 0.5 / oe.zoom) * oe.zoom;
+      const x0 = (mx + 0.499 - oe.zoomX + oe.destCanvas.width * 0.5 / oe.zoom) * oe.zoom;
+      const y0 = (my + 0.499 - oe.zoomY + oe.destCanvas.height * 0.5 / oe.zoom) * oe.zoom;
+      const x1 = (nx + 0.499 - oe.zoomX + oe.destCanvas.width * 0.5 / oe.zoom) * oe.zoom;
+      const y1 = (ny + 0.499 - oe.zoomY + oe.destCanvas.height * 0.5 / oe.zoom) * oe.zoom;
       oe.drawXORLine(ctx, x0, y0, x1, y1);
       ctx.restore();
     }
@@ -4233,7 +4233,7 @@
       oe.tempCanvasCtx.clearRect(0, 0, oe.canvasWidth, oe.canvasHeight);
     }
     cancelBezier() {
-      var oe = Neo.painter;
+      const oe = Neo.painter;
       this.step = 0;
       oe.isBezierActive = false;
       oe.tempCanvasCtx.clearRect(0, 0, oe.canvasWidth, oe.canvasHeight);
@@ -4323,12 +4323,12 @@
     }
     /** @param {Painter} oe */
     drawBezierCursor1(oe) {
-      var ctx = oe.destCanvasCtx;
-      var x = oe.mouseX;
-      var y = oe.mouseY;
-      var p = oe.getDestCanvasPosition(x, y, false, true);
-      var p0 = oe.getDestCanvasPosition(this.x0, this.y0, false, true);
-      var p3 = oe.getDestCanvasPosition(this.x3, this.y3, false, true);
+      const ctx = oe.destCanvasCtx;
+      const x = oe.mouseX;
+      const y = oe.mouseY;
+      const p = oe.getDestCanvasPosition(x, y, false, true);
+      const p0 = oe.getDestCanvasPosition(this.x0, this.y0, false, true);
+      const p3 = oe.getDestCanvasPosition(this.x3, this.y3, false, true);
       oe.drawXORLine(ctx, p0.x, p0.y, p.x, p.y);
       oe.drawXOREllipse(ctx, p.x - 4, p.y - 4, 8, 8);
       oe.drawXOREllipse(ctx, p0.x - 4, p0.y - 4, 8, 8);
@@ -4367,13 +4367,13 @@
     }
     /** @param {Painter} oe */
     drawBezierCursor2(oe) {
-      var ctx = oe.destCanvasCtx;
-      var x = oe.mouseX;
-      var y = oe.mouseY;
-      var p = oe.getDestCanvasPosition(oe.mouseX, oe.mouseY, false, true);
-      var p0 = oe.getDestCanvasPosition(this.x0, this.y0, false, true);
-      var p1 = oe.getDestCanvasPosition(this.x1, this.y1, false, true);
-      var p3 = oe.getDestCanvasPosition(this.x3, this.y3, false, true);
+      const ctx = oe.destCanvasCtx;
+      const x = oe.mouseX;
+      const y = oe.mouseY;
+      const p = oe.getDestCanvasPosition(oe.mouseX, oe.mouseY, false, true);
+      const p0 = oe.getDestCanvasPosition(this.x0, this.y0, false, true);
+      const p1 = oe.getDestCanvasPosition(this.x1, this.y1, false, true);
+      const p3 = oe.getDestCanvasPosition(this.x3, this.y3, false, true);
       oe.drawXORLine(ctx, p3.x, p3.y, p.x, p.y);
       oe.drawXOREllipse(ctx, p.x - 4, p.y - 4, 8, 8);
       oe.drawXORLine(ctx, p0.x, p0.y, p1.x, p1.y);
@@ -4420,7 +4420,7 @@
       this.lineType = Painter.LINETYPE_PEN;
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 1;
@@ -4435,7 +4435,7 @@
       this.lineType = Painter.LINETYPE_BRUSH;
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = this.getAlpha();
@@ -4443,7 +4443,7 @@
       }
     }
     getAlpha() {
-      var alpha = 241 - Math.floor(Neo.painter.lineWidth / 2) * 6;
+      const alpha = 241 - Math.floor(Neo.painter.lineWidth / 2) * 6;
       return alpha / 255;
     }
   };
@@ -4454,7 +4454,7 @@
       this.lineType = Painter.LINETYPE_TONE;
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 23 / 255;
@@ -4476,7 +4476,7 @@
       this.lineType = Painter.LINETYPE_BLUR;
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 128 / 255;
@@ -4491,7 +4491,7 @@
       this.lineType = Painter.LINETYPE_DODGE;
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 128 / 255;
@@ -4506,7 +4506,7 @@
       this.lineType = Painter.LINETYPE_BURN;
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 128 / 255;
@@ -4546,14 +4546,14 @@
       if (this.ticking) return;
       this.ticking = true;
       requestAnimationFrame(() => {
-        var dx = this.startX - this.latestX;
-        var dy = this.startY - this.latestY;
-        var ax = oe.destCanvas.width / (oe.canvasWidth * oe.zoom);
-        var ay = oe.destCanvas.height / (oe.canvasHeight * oe.zoom);
-        var barWidth = oe.destCanvas.width * ax;
-        var barHeight = oe.destCanvas.height * ay;
-        var scrollWidthInScreen = oe.destCanvas.width - barWidth - 2;
-        var scrollHeightInScreen = oe.destCanvas.height - barHeight - 2;
+        let dx = this.startX - this.latestX;
+        let dy = this.startY - this.latestY;
+        const ax = oe.destCanvas.width / (oe.canvasWidth * oe.zoom);
+        const ay = oe.destCanvas.height / (oe.canvasHeight * oe.zoom);
+        const barWidth = oe.destCanvas.width * ax;
+        const barHeight = oe.destCanvas.height * ay;
+        const scrollWidthInScreen = oe.destCanvas.width - barWidth - 2;
+        const scrollHeightInScreen = oe.destCanvas.height - barHeight - 2;
         dx *= oe.scrollWidth / scrollWidthInScreen;
         dy *= oe.scrollHeight / scrollHeightInScreen;
         if (this.reverse) {
@@ -4654,10 +4654,10 @@
     }
     /** @param {Painter} oe */
     downHandler(oe) {
-      var x = Math.floor(oe.mouseX);
-      var y = Math.floor(oe.mouseY);
-      var layer = oe.current;
-      var color = oe.getColor();
+      const x = Math.floor(oe.mouseX);
+      const y = Math.floor(oe.mouseY);
+      const layer = oe.current;
+      const color = oe.getColor();
       oe._pushUndo();
       oe._actionMgr.floodFill(layer, x, y, color);
     }
@@ -4743,11 +4743,11 @@
       this.startY = Math.floor(this.startY);
       this.endX = Math.floor(this.endX);
       this.endY = Math.floor(this.endY);
-      var x = this.startX < this.endX ? this.startX : this.endX;
-      var y = this.startY < this.endY ? this.startY : this.endY;
-      var width = Math.abs(this.startX - this.endX) + 1;
-      var height = Math.abs(this.startY - this.endY) + 1;
-      var ctx = oe.canvasCtx[oe.current];
+      let x = this.startX < this.endX ? this.startX : this.endX;
+      let y = this.startY < this.endY ? this.startY : this.endY;
+      let width = Math.abs(this.startX - this.endX) + 1;
+      let height = Math.abs(this.startY - this.endY) + 1;
+      const ctx = oe.canvasCtx[oe.current];
       if (x < 0) x = 0;
       if (y < 0) y = 0;
       if (x + width > oe.canvasWidth) width = oe.canvasWidth - x;
@@ -4790,15 +4790,15 @@
     }
     /** @param {Painter} oe */
     drawCursor(oe) {
-      var ctx = oe.destCanvasCtx;
+      const ctx = oe.destCanvasCtx;
       ctx.save();
       this.transformForZoom(oe);
-      var start = oe.getDestCanvasPosition(this.startX, this.startY, true);
-      var end = oe.getDestCanvasPosition(this.endX, this.endY, true);
-      var x = start.x < end.x ? start.x : end.x;
-      var y = start.y < end.y ? start.y : end.y;
-      var width = Math.abs(start.x - end.x) + oe.zoom;
-      var height = Math.abs(start.y - end.y) + oe.zoom;
+      const start = oe.getDestCanvasPosition(this.startX, this.startY, true);
+      const end = oe.getDestCanvasPosition(this.endX, this.endY, true);
+      const x = start.x < end.x ? start.x : end.x;
+      const y = start.y < end.y ? start.y : end.y;
+      const width = Math.abs(start.x - end.x) + oe.zoom;
+      const height = Math.abs(start.y - end.y) + oe.zoom;
       if (this.isEllipse) {
         oe.drawXOREllipse(ctx, x, y, width, height, this.isFill);
       } else {
@@ -4807,7 +4807,7 @@
       ctx.restore();
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = this.defaultAlpha || 1;
@@ -4884,7 +4884,7 @@
       oe._actionMgr.blurRect(x, y, width, height);
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 0.5;
@@ -4908,10 +4908,10 @@
       if (this.endX >= oe.canvasWidth) this.endX = oe.canvasWidth - 1;
       if (this.startY >= oe.canvasHeight) this.startY = oe.canvasHeight - 1;
       if (this.endY >= oe.canvasHeight) this.endY = oe.canvasHeight - 1;
-      var x = this.startX < this.endX ? this.startX : this.endX;
-      var y = this.startY < this.endY ? this.startY : this.endY;
-      var width = Math.abs(this.startX - this.endX) + 1;
-      var height = Math.abs(this.startY - this.endY) + 1;
+      const x = this.startX < this.endX ? this.startX : this.endX;
+      const y = this.startY < this.endY ? this.startY : this.endY;
+      const width = Math.abs(this.startX - this.endX) + 1;
+      const height = Math.abs(this.startY - this.endY) + 1;
       if (width > 0 && height > 0) {
         oe._pushUndo();
         oe._actionMgr.turn(x, y, width, height);
@@ -4987,15 +4987,15 @@
     /** @param {Painter} oe */
     upHandler(oe) {
       oe._pushUndo();
-      var dx = oe.tempX;
-      var dy = oe.tempY;
+      const dx = oe.tempX;
+      const dy = oe.tempY;
       oe._actionMgr.paste(this.x, this.y, this.width, this.height, dx, dy);
       oe.setToolByType(Painter.TOOLTYPE_COPY);
     }
     /** @param {Painter} oe */
     moveHandler(oe) {
-      var dx = Math.floor(oe.mouseX - this.startX);
-      var dy = Math.floor(oe.mouseY - this.startY);
+      const dx = Math.floor(oe.mouseX - this.startX);
+      const dy = Math.floor(oe.mouseY - this.startY);
       this.latestDX = dx;
       this.latestDY = dy;
       if (this.ticking) return;
@@ -5012,30 +5012,30 @@
      * @param {KeyboardEvent} e
      */
     keyDownHandler(e) {
-      var oe = Neo.painter;
+      const oe = Neo.painter;
       if (e.key == "Escape") {
         oe.cancelCopy();
       }
     }
     kill() {
-      var oe = Neo.painter;
+      const oe = Neo.painter;
       oe.tempCanvasCtx.clearRect(0, 0, oe.canvasWidth, oe.canvasHeight);
     }
     /** @param {Painter} oe */
     drawCursor(oe) {
-      var ctx = oe.destCanvasCtx;
+      const ctx = oe.destCanvasCtx;
       ctx.save();
       this.transformForZoom(oe);
-      var start = oe.getDestCanvasPosition(this.x, this.y, true);
-      var end = oe.getDestCanvasPosition(
+      const start = oe.getDestCanvasPosition(this.x, this.y, true);
+      const end = oe.getDestCanvasPosition(
         this.x + this.width,
         this.y + this.height,
         true
       );
-      var x = start.x + oe.tempX * oe.zoom;
-      var y = start.y + oe.tempY * oe.zoom;
-      var width = Math.abs(start.x - end.x);
-      var height = Math.abs(start.y - end.y);
+      const x = start.x + oe.tempX * oe.zoom;
+      const y = start.y + oe.tempY * oe.zoom;
+      const width = Math.abs(start.x - end.x);
+      const height = Math.abs(start.y - end.y);
       oe.drawXORRect(ctx, x, y, width, height);
       ctx.restore();
     }
@@ -5126,14 +5126,14 @@
       this.startY = oe.mouseY;
       if (Neo.painter.inputText) {
         Neo.painter.updateInputText();
-        var rect = (_a = oe.container) == null ? void 0 : _a.getBoundingClientRect();
+        const rect = (_a = oe.container) == null ? void 0 : _a.getBoundingClientRect();
         if (!rect) {
           console.error("Rect not found for TextTool");
           return;
         }
-        var text = Neo.painter.inputText;
-        var x = oe.rawMouseX - rect.left - 5;
-        var y = oe.rawMouseY - rect.top - 5;
+        const text = Neo.painter.inputText;
+        const x = oe.rawMouseX - rect.left - 5;
+        const y = oe.rawMouseY - rect.top - 5;
         text.style.left = x + "px";
         text.style.top = y + "px";
         text.style.display = "block";
@@ -5192,7 +5192,7 @@
       Neo.painter.hideInputText();
     }
     loadStates() {
-      var reserve = this.getReserve();
+      const reserve = this.getReserve();
       if (reserve) {
         Neo.painter.lineWidth = reserve.size;
         Neo.painter.alpha = 1;
@@ -5536,7 +5536,7 @@
       this.zoomY = height * 0.5;
       this.securityTimer = Date.now();
       this.securityCount = 0;
-      for (var i = 0; i < 2; i++) {
+      for (let i = 0; i < 2; i++) {
         this.canvas[i] = document.createElement("canvas");
         this.canvas[i].width = width;
         this.canvas[i].height = height;
@@ -5564,7 +5564,7 @@
       }
       this.tempCanvasCtx = tempCanvasCtx;
       this.tempCanvas.style.position = "absolute";
-      var array = (_a = this.container) == null ? void 0 : _a.querySelectorAll("canvas");
+      const array = (_a = this.container) == null ? void 0 : _a.querySelectorAll("canvas");
       if (array && array.length > 0) {
         this.destCanvas = array[0];
       } else {
@@ -5683,15 +5683,15 @@
       this.updateDestCanvas(0, 0, this.canvasWidth, this.canvasHeight);
     }
     _initRoundData() {
-      for (var r = 1; r <= 30; r++) {
+      for (let r = 1; r <= 30; r++) {
         this._roundData[r] = new Uint8Array(r * r);
-        var mask = this._roundData[r];
-        var d = Math.floor(r / 2);
-        var index = 0;
-        for (var x = 0; x < r; x++) {
-          for (var y = 0; y < r; y++) {
-            var xx = x + 0.5 - r / 2;
-            var yy = y + 0.5 - r / 2;
+        const mask = this._roundData[r];
+        const d = Math.floor(r / 2);
+        let index = 0;
+        for (let x = 0; x < r; x++) {
+          for (let y = 0; y < r; y++) {
+            const xx = x + 0.5 - r / 2;
+            const yy = y + 0.5 - r / 2;
             mask[index++] = xx * xx + yy * yy <= r * r / 4 ? 1 : 0;
           }
         }
@@ -5710,10 +5710,10 @@
       this._roundData[5][23] = 0;
     }
     _initToneData() {
-      var pattern = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-      for (var i = 0; i < 16; i++) {
+      const pattern = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      for (let i = 0; i < 16; i++) {
         this._toneData[i] = new Array(16);
-        for (var j = 0; j < 16; j++) {
+        for (let j = 0; j < 16; j++) {
           this._toneData[i][j] = i >= pattern[j] ? 1 : 0;
         }
       }
@@ -5727,7 +5727,7 @@
      * @returns {Array<number>} 対応するハーフトーンパターン
      */
     getToneData(alpha) {
-      var alphaTable = [
+      const alphaTable = [
         23,
         47,
         69,
@@ -5744,7 +5744,8 @@
         230,
         253
       ];
-      for (var i = 0; i < alphaTable.length; i++) {
+      let i;
+      for (i = 0; i < alphaTable.length; i++) {
         if (alpha < alphaTable[i]) {
           return this._toneData[i];
         }
@@ -5756,7 +5757,7 @@
      */
     _initInputText() {
       var _a;
-      var text = document.getElementById("neo-inputText");
+      let text = document.getElementById("neo-inputText");
       if (!text) {
         text = document.createElement("div");
       }
@@ -5864,7 +5865,7 @@
       this.isShiftDown = e.shiftKey;
       this.isCtrlDown = e.ctrlKey;
       this.isAltDown = e.altKey;
-      var key = e.key ? e.key.toLowerCase() : null;
+      const key = e.key ? e.key.toLowerCase() : null;
       if (key === " ") this.isSpaceDown = true;
       if (this.tool.keyDownHandler) {
         this.tool.keyDownHandler(e);
@@ -5975,7 +5976,7 @@
       this.prevMouseX = this.mouseX;
       this.prevMouseY = this.mouseY;
       this.securityCount++;
-      let autosaveCount = this.securityCount;
+      const autosaveCount = this.securityCount;
       if (autosaveCount % 10 === 0 && this.isDirty()) {
         this.saveSession();
       }
@@ -6076,7 +6077,7 @@
       if (e instanceof MouseEvent && e.clientX !== void 0) {
         return { x: e.clientX, y: e.clientY, e: e.type };
       } else if (e instanceof TouchEvent) {
-        var touch = e.changedTouches[0];
+        const touch = e.changedTouches[0];
         return { x: touch.clientX, y: touch.clientY, e: e.type };
       } else {
         console.warn("Unknown event:", e.type);
@@ -6128,10 +6129,10 @@
      * @param {MouseEvent|TouchEvent} e
      */
     _updateMousePosition(e) {
-      var rect = this.destCanvas.getBoundingClientRect();
-      var pos = this.getPosition(e);
-      var x = pos.x;
-      var y = pos.y;
+      const rect = this.destCanvas.getBoundingClientRect();
+      const pos = this.getPosition(e);
+      const x = pos.x;
+      const y = pos.y;
       if (this.zoom <= 0) this.zoom = 1;
       this.mouseX = (x - rect.left) / this.zoom + this.zoomX - this.destCanvas.width * 0.5 / this.zoom;
       this.mouseY = (y - rect.top) / this.zoom + this.zoomY - this.destCanvas.height * 0.5 / this.zoom;
@@ -6153,7 +6154,7 @@
       -------------------------------------------------------------------------
     */
     undo() {
-      var undoItem = this._undoMgr.popUndo();
+      const undoItem = this._undoMgr.popUndo();
       if (undoItem && undoItem.data.length > 0) {
         this._pushRedo();
         this._actionMgr.back();
@@ -6168,7 +6169,7 @@
       }
     }
     redo() {
-      var undoItem = this._undoMgr.popRedo();
+      const undoItem = this._undoMgr.popRedo();
       if (undoItem && undoItem.data.length > 0) {
         this._actionMgr.forward();
         this._pushUndo(0, 0, this.canvasWidth, this.canvasHeight, true);
@@ -6259,8 +6260,8 @@
       this.zoom = value;
       const container = document.getElementById("neo-container");
       if (!container) return;
-      var width = this.canvasWidth * this.zoom;
-      var height = this.canvasHeight * this.zoom;
+      let width = this.canvasWidth * this.zoom;
+      let height = this.canvasHeight * this.zoom;
       if (width > container.clientWidth - 100)
         width = container.clientWidth - 100;
       if (height > container.clientHeight - 130)
@@ -6282,10 +6283,10 @@
      * @param {number} y - 視点の中心Y座標
      */
     setZoomPosition(x, y) {
-      var minx = this.destCanvas.width / this.zoom * 0.5;
-      var maxx = this.canvasWidth - minx;
-      var miny = this.destCanvas.height / this.zoom * 0.5;
-      var maxy = this.canvasHeight - miny;
+      const minx = this.destCanvas.width / this.zoom * 0.5;
+      const maxx = this.canvasWidth - minx;
+      const miny = this.destCanvas.height / this.zoom * 0.5;
+      const maxy = this.canvasHeight - miny;
       x = Math.max(Math.min(maxx, x), minx);
       y = Math.max(Math.min(maxy, y), miny);
       this.zoomX = x;
@@ -6311,14 +6312,14 @@
      */
     submit(baseURL) {
       if (Neo.isAnimation) {
-        var items = this._actionMgr._items;
+        const items = this._actionMgr._items;
         if (items.length > 0 && items[items.length - 1][0] != "restore" || items.length < 1) {
           this._pushUndo();
           this._actionMgr.restore();
         }
       }
-      var thumbnail = null;
-      var thumbnail2 = null;
+      let thumbnail = null;
+      let thumbnail2 = null;
       if (Neo.config.thumbnail_type == "animation" || this.useThumbnail()) {
         thumbnail = this.getThumbnail(Neo.config.thumbnail_type || "png");
       }
@@ -6333,8 +6334,8 @@
       submit(baseURL, png, thumbnail2, thumbnail);
     }
     useThumbnail() {
-      var thumbnailWidth = this.getThumbnailWidth();
-      var thumbnailHeight = this.getThumbnailHeight();
+      const thumbnailWidth = this.getThumbnailWidth();
+      const thumbnailHeight = this.getThumbnailHeight();
       if (thumbnailWidth && thumbnailHeight) {
         if (thumbnailWidth < this.canvasWidth || thumbnailHeight < this.canvasHeight) {
           return true;
@@ -6352,14 +6353,14 @@
      * @returns {Blob} 変換後のBlobオブジェクト（type: image/png）
      */
     dataURLtoBlob(dataURL) {
-      var byteString;
+      let byteString;
       if (dataURL.split(",")[0].indexOf("base64") >= 0) {
         byteString = atob(dataURL.split(",")[1]);
       } else {
         byteString = decodeURI(dataURL.split(",")[1]);
       }
-      var ia = new Uint8Array(byteString.length);
-      for (var i = 0; i < byteString.length; i++) {
+      const ia = new Uint8Array(byteString.length);
+      for (let i = 0; i < byteString.length; i++) {
         ia[i] = byteString.charCodeAt(i);
       }
       return new Blob([ia], { type: "image/png" });
@@ -6382,7 +6383,7 @@
       const pngCanvas = document.createElement("canvas");
       pngCanvas.width = width;
       pngCanvas.height = height;
-      var pngCanvasCtx = pngCanvas.getContext("2d", {
+      const pngCanvasCtx = pngCanvas.getContext("2d", {
         willReadFrequently: true
       });
       if (!pngCanvasCtx) {
@@ -6427,12 +6428,12 @@
      * @returns {Blob|null} PNG形式のBlobオブジェクト。失敗時はnullを返す。
      */
     getPNG() {
-      var image = this.getImage();
+      const image = this.getImage();
       if (!image) {
         console.error("Failed to export image.");
         return null;
       }
-      var dataURL = image.toDataURL("image/png");
+      const dataURL = image.toDataURL("image/png");
       return this.dataURLtoBlob(dataURL);
     }
     /**
@@ -6465,7 +6466,7 @@
           console.error("Failed to export image.");
           return null;
         }
-        var dataURL = image.toDataURL("image/" + type);
+        const dataURL = image.toDataURL("image/" + type);
         return this.dataURLtoBlob(dataURL);
       } else {
         if (this._actionMgr._items.length < 1) {
@@ -6475,9 +6476,9 @@
         const compressed = import_lz_string2.default.compressToUint8Array(jsonString);
         const data = new Uint8Array(new ArrayBuffer(compressed.byteLength));
         data.set(compressed);
-        var magic = "NEO ";
-        var w = this.canvasWidth;
-        var h = this.canvasHeight;
+        const magic = "NEO ";
+        const w = this.canvasWidth;
+        const h = this.canvasHeight;
         return new Blob([
           magic,
           new Uint8Array([w % 256, Math.floor(w / 256)]),
@@ -6492,7 +6493,7 @@
      * @returns {Number}}
      */
     getThumbnailWidth() {
-      var width = Neo.config.thumbnail_width;
+      const width = Neo.config.thumbnail_width;
       if (width) {
         if (width.match(/%$/)) {
           return Math.floor(this.canvasWidth * (parseInt(width) / 100));
@@ -6507,7 +6508,7 @@
      * @returns {Number}
      */
     getThumbnailHeight() {
-      var height = Neo.config.thumbnail_height;
+      const height = Neo.config.thumbnail_height;
       if (height) {
         if (height.match(/%$/)) {
           return Math.floor(this.canvasHeight * (parseInt(height) / 100));
@@ -6547,15 +6548,15 @@
     updateDestCanvas(x, y, width, height, useTemp = false) {
       x = Math.floor(x);
       y = Math.floor(y);
-      var canvasWidth = this.canvasWidth;
-      var canvasHeight = this.canvasHeight;
-      var updateAll = x === 0 && y === 0 && width === canvasWidth && height === canvasHeight;
+      const canvasWidth = this.canvasWidth;
+      const canvasHeight = this.canvasHeight;
+      const updateAll = x === 0 && y === 0 && width === canvasWidth && height === canvasHeight;
       if (x + width > canvasWidth) width = canvasWidth - x;
       if (y + height > canvasHeight) height = canvasHeight - y;
       if (x < 0) x = 0;
       if (y < 0) y = 0;
       if (width <= 0 || height <= 0) return;
-      var ctx = this.destCanvasCtx;
+      const ctx = this.destCanvasCtx;
       ctx.save();
       ctx.fillStyle = "#ffffff";
       ctx.globalAlpha = 1;
@@ -6837,7 +6838,7 @@
       let r0 = buf8[index + 0];
       let g0 = buf8[index + 1];
       let b0 = buf8[index + 2];
-      let a0 = buf8[index + 3];
+      const a0 = buf8[index + 3];
       if (a0 == 0) {
         r0 = 255;
         g0 = 255;
@@ -6945,10 +6946,10 @@
       for (let i = 0; i < d; i++) {
         for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            let r02 = buf8[index + 0];
-            let g0 = buf8[index + 1];
-            let b0 = buf8[index + 2];
-            let a0 = buf8[index + 3] / 255;
+            const r02 = buf8[index + 0];
+            const g0 = buf8[index + 1];
+            const b0 = buf8[index + 2];
+            const a0 = buf8[index + 3] / 255;
             let a = a0 + a1 - a0 * a1;
             let r = r02, g = g0, b = b0;
             if (a > 0) {
@@ -6984,7 +6985,7 @@
      */
     setBrushPoint(buf8, width, x, y) {
       const d = this._currentWidth;
-      let r0 = Math.floor(d / 2);
+      const r0 = Math.floor(d / 2);
       x -= r0;
       y -= r0;
       let index = (y * width + x) * 4;
@@ -6998,10 +6999,10 @@
       for (let i = 0; i < d; i++) {
         for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            let r02 = buf8[index + 0];
-            let g0 = buf8[index + 1];
-            let b0 = buf8[index + 2];
-            let a0 = buf8[index + 3] / 255;
+            const r02 = buf8[index + 0];
+            const g0 = buf8[index + 1];
+            const b0 = buf8[index + 2];
+            const a0 = buf8[index + 3] / 255;
             let a = a0 + a1 - a0 * a1;
             let r = r02, g = g0, b = b0;
             if (a > 0) {
@@ -7089,7 +7090,7 @@
       for (let i = 0; i < d; i++) {
         for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            let k = buf8[index + 3] / 255 * (1 - a / 255);
+            const k = buf8[index + 3] / 255 * (1 - a / 255);
             buf8[index + 3] -= a / (d * (255 - a) / 255);
           }
           index += 4;
@@ -7119,13 +7120,13 @@
       const height = buf8.length / (width * 4);
       const a1 = this._currentColor[3] / 255 / 12;
       if (a1 == 0) return;
-      let blur = a1;
-      let tmp = new Uint8ClampedArray(buf8.length);
+      const blur = a1;
+      const tmp = new Uint8ClampedArray(buf8.length);
       for (let i = 0; i < buf8.length; i++) {
         tmp[i] = buf8[i];
       }
-      let left = x0 - x - r0;
-      let top = y0 - y - r0;
+      const left = x0 - x - r0;
+      const top = y0 - y - r0;
       let xstart = 0, xend = d;
       let ystart = 0, yend = d;
       if (xstart > left) xstart = -left;
@@ -7175,10 +7176,10 @@
       for (let i = 0; i < d; i++) {
         for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            let r02 = buf8[index + 0];
-            let g0 = buf8[index + 1];
-            let b0 = buf8[index + 2];
-            let a0 = buf8[index + 3] / 255;
+            const r02 = buf8[index + 0];
+            const g0 = buf8[index + 1];
+            const b0 = buf8[index + 2];
+            const a0 = buf8[index + 3] / 255;
             if (a1 != 255) {
               r1 = r02 * 255 / (255 - a1);
               g1 = g0 * 255 / (255 - a1);
@@ -7230,10 +7231,10 @@
       for (let i = 0; i < d; i++) {
         for (let j = 0; j < d; j++) {
           if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-            let r02 = buf8[index + 0];
-            let g0 = buf8[index + 1];
-            let b0 = buf8[index + 2];
-            let a0 = buf8[index + 3] / 255;
+            const r02 = buf8[index + 0];
+            const g0 = buf8[index + 1];
+            const b0 = buf8[index + 2];
+            const a0 = buf8[index + 3] / 255;
             if (a1 != 255) {
               r1 = 255 - (255 - r02) * 255 / (255 - a1);
               g1 = 255 - (255 - g0) * 255 / (255 - a1);
@@ -7247,7 +7248,7 @@
             const g = Math.floor(g1);
             const b = Math.floor(b1);
             let a = a0;
-            let tmp = a * 255;
+            const tmp = a * 255;
             a = Math.ceil(tmp);
             buf8[index + 0] = r;
             buf8[index + 1] = g;
@@ -7270,7 +7271,7 @@
      * @returns {void}
      */
     xorPixel(buf32, bufWidth, x, y, c) {
-      let index = y * bufWidth + x;
+      const index = y * bufWidth + x;
       if (!c) c = 16777215;
       buf32[index] ^= c;
     }
@@ -7339,8 +7340,8 @@
             ref._currentColor[3] = 255;
           }
           for (let i = 0; i < n; i++) {
-            let t = i * 1 / n;
-            let p = ref.getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3);
+            const t = i * 1 / n;
+            const p = ref.getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3);
             p[0] = Math.round(p[0]);
             p[1] = Math.round(p[1]);
             ref.plot(
@@ -7452,7 +7453,7 @@
           callback(x0, y0);
         }
         if (x0 === x1 && y0 === y1) break;
-        let e2 = err;
+        const e2 = err;
         if (e2 > -dx) {
           err -= dy;
           x0 += sx;
@@ -7537,9 +7538,9 @@
       width = Math.round(width);
       height = Math.round(height);
       if (width == 0 || height == 0) return;
-      let imageData = ctx.getImageData(x, y, width, height);
-      let buf32 = new Uint32Array(imageData.data.buffer);
-      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const imageData = ctx.getImageData(x, y, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       let index = 0;
       if (!c) c = 16777215;
       if (isFill) {
@@ -7589,9 +7590,9 @@
       height = Math.round(height);
       if (width == 0 || height == 0) return;
       if (!c) c = 16777215;
-      let imageData = ctx.getImageData(x, y, width, height);
-      let buf32 = new Uint32Array(imageData.data.buffer);
-      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const imageData = ctx.getImageData(x, y, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       let a = width - 1, b = height - 1, b1 = b & 1;
       let dx = 4 * (1 - a) * b * b, dy = 4 * (b1 + 1) * a * a;
       let err = dx + dy + b1 * a * a, e2;
@@ -7677,7 +7678,7 @@
           this.xorPixel(buf32, imageData.width, x0 - left, y0 - top, c);
         }
         if (x0 === x1 && y0 === y1) break;
-        let e2 = err;
+        const e2 = err;
         if (e2 > -dx) {
           err -= dy;
           x0 += sx;
@@ -7745,10 +7746,10 @@
       const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       const half = Math.floor(width / 2);
       for (let j = 0; j < height; j++) {
-        let index = j * width;
-        let index2 = index + (width - 1);
+        const index = j * width;
+        const index2 = index + (width - 1);
         for (let i = 0; i < half; i++) {
-          let value = buf32[index + i];
+          const value = buf32[index + i];
           buf32[index + i] = buf32[index2 - i];
           buf32[index2 - i] = value;
         }
@@ -7776,10 +7777,10 @@
       const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       const half = Math.floor(height / 2);
       for (let j = 0; j < half; j++) {
-        let index = j * width;
-        let index2 = (height - 1 - j) * width;
+        const index = j * width;
+        const index2 = (height - 1 - j) * width;
         for (let i = 0; i < width; i++) {
-          let value = buf32[index + i];
+          const value = buf32[index + i];
           buf32[index + i] = buf32[index2 + i];
           buf32[index2 + i] = value;
         }
@@ -7804,9 +7805,9 @@
       let r = 0;
       let g = 0;
       let b = 0;
-      let imageData = [];
-      let buf32 = [];
-      let buf8 = [];
+      const imageData = [];
+      const buf32 = [];
+      const buf8 = [];
       for (let i = 0; i < 2; i++) {
         imageData[i] = this.canvasCtx[i].getImageData(x, y, width, height);
         buf32[i] = new Uint32Array(imageData[i].data.buffer);
@@ -7856,14 +7857,14 @@
      * @returns {void}
      */
     blurRect(layer, x, y, width, height) {
-      var ctx = this.canvasCtx[layer];
+      const ctx = this.canvasCtx[layer];
       x = Math.round(x);
       y = Math.round(y);
       width = Math.round(width);
       height = Math.round(height);
-      let imageData = ctx.getImageData(x, y, width, height);
-      let buf32 = new Uint32Array(imageData.data.buffer);
-      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const imageData = ctx.getImageData(x, y, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       const tmp = new Uint8ClampedArray(buf8.length);
       for (let i = 0; i < buf8.length; i++) tmp[i] = buf8[i];
       let index = 0;
@@ -7871,7 +7872,7 @@
       const blur = a1;
       for (let j = 0; j < height; j++) {
         for (let i = 0; i < width; i++) {
-          let rgba = [0, 0, 0, 0, 0];
+          const rgba = [0, 0, 0, 0, 0];
           this.addBlur(tmp, index, 1 - blur * 4, rgba);
           if (i > 0) this.addBlur(tmp, index - 4, blur, rgba);
           if (i < width - 1) this.addBlur(tmp, index + 4, blur, rgba);
@@ -7932,7 +7933,7 @@
       x = Math.floor(x);
       y = Math.floor(y);
       if (x >= 0 && x < this.canvasWidth && y >= 0 && y < this.canvasHeight) {
-        for (var i = 0; i < 2; i++) {
+        for (let i = 0; i < 2; i++) {
           if (this.visible[i]) {
             const ctx = this.canvasCtx[i];
             const imageData = ctx.getImageData(x, y, 1, 1);
@@ -7973,8 +7974,8 @@
      * @returns {void}
      */
     fillHorizontalLine(buf32, x0, x1, y, color) {
-      var index = y * this.canvasWidth + x0;
-      for (var x = x0; x <= x1; x++) {
+      let index = y * this.canvasWidth + x0;
+      for (let x = x0; x <= x1; x++) {
         buf32[index++] = color;
       }
     }
@@ -7988,7 +7989,7 @@
      * @param {Array<{x: number, y: number}>} stack - 塗りつぶし候補座標を保持するスタック。
      */
     scanLine(x0, x1, y, baseColor, buf32, stack) {
-      for (var x = x0; x <= x1; x++) {
+      for (let x = x0; x <= x1; x++) {
         stack.push({ x, y });
       }
     }
@@ -8002,7 +8003,7 @@
     doFloodFill(layer, x, y, fillColor) {
       x = Math.round(x);
       y = Math.round(y);
-      var ctx = this.canvasCtx[layer];
+      const ctx = this.canvasCtx[layer];
       if (x < 0 || x >= this.canvasWidth || y < 0 || y >= this.canvasHeight) {
         return;
       }
@@ -8016,13 +8017,13 @@
       const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       const width = imageData.width;
       const stack = [{ x, y }];
-      var baseColor = buf32[y * width + x];
+      const baseColor = buf32[y * width + x];
       if ((baseColor & 4278190080) == 0 || baseColor != fillColor) {
         while (stack.length > 0) {
           if (stack.length > 1e6) {
             break;
           }
-          var point = stack.pop();
+          const point = stack.pop();
           if (!point) {
             break;
           }
@@ -8066,13 +8067,13 @@
       const imageData = this.canvasCtx[layer].getImageData(x, y, width, height);
       const buf32 = new Uint32Array(imageData.data.buffer);
       this.temp = new Uint32Array(buf32.length);
-      for (var i = 0; i < buf32.length; i++) {
+      for (let i = 0; i < buf32.length; i++) {
         this.temp[i] = buf32[i];
       }
       const tempImageData = this.tempCanvasCtx.getImageData(x, y, width, height);
       const tempBuf32 = new Uint32Array(tempImageData.data.buffer);
-      let tempBuf8 = new Uint8ClampedArray(tempImageData.data.buffer);
-      for (var i = 0; i < tempBuf32.length; i++) {
+      const tempBuf8 = new Uint8ClampedArray(tempImageData.data.buffer);
+      for (let i = 0; i < tempBuf32.length; i++) {
         if (this.temp[i] >> 24) {
           tempBuf32[i] = this.temp[i] | 4278190080;
         } else {
@@ -8095,12 +8096,12 @@
      * @returns {void}
      */
     paste(layer, x, y, width, height, dx, dy) {
-      var ctx = this.canvasCtx[layer];
-      var imageData = ctx.getImageData(x + dx, y + dy, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const ctx = this.canvasCtx[layer];
+      const imageData = ctx.getImageData(x + dx, y + dy, width, height);
+      const buf32 = new Uint32Array(imageData.data.buffer);
+      const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       if (this.temp) {
-        for (var i = 0; i < buf32.length; i++) {
+        for (let i = 0; i < buf32.length; i++) {
           buf32[i] = this.temp[i];
         }
         imageData.data.set(buf8);
@@ -8127,11 +8128,11 @@
      * により無効化できる。
      */
     turn(layer, x, y, width, height, disableGlitch) {
-      var ctx = this.canvasCtx[layer];
-      var imageData = ctx.getImageData(x, y, width, height);
-      var buf32 = new Uint32Array(imageData.data.buffer);
-      var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var temp = new Uint32Array(buf32.length);
+      const ctx = this.canvasCtx[layer];
+      let imageData = ctx.getImageData(x, y, width, height);
+      let buf32 = new Uint32Array(imageData.data.buffer);
+      let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+      const temp = new Uint32Array(buf32.length);
       let fillPixel;
       const noGlitch = disableGlitch != null ? disableGlitch : Neo.config.neo_disable_turn_original_glitch === "true";
       if (noGlitch) {
@@ -8143,9 +8144,9 @@
           return buf32[index2 % width];
         };
       }
-      var index = 0;
-      for (var j = 0; j < height; j++) {
-        for (var i = 0; i < width; i++) {
+      let index = 0;
+      for (let j = 0; j < height; j++) {
+        for (let i = 0; i < width; i++) {
           temp[index] = buf32[index];
           if (index >= width) {
             buf32[index] = fillPixel(index);
@@ -8159,8 +8160,8 @@
       buf32 = new Uint32Array(imageData.data.buffer);
       buf8 = new Uint8ClampedArray(imageData.data.buffer);
       index = 0;
-      for (var j = height - 1; j >= 0; j--) {
-        for (var i = 0; i < width; i++) {
+      for (let j = height - 1; j >= 0; j--) {
+        for (let i = 0; i < width; i++) {
           buf32[i * height + j] = temp[index++];
         }
       }
@@ -8202,30 +8203,30 @@
       const maskFunc = this.getMaskFunc(type);
       const imageData = ctx.getImageData(x, y, width, height);
       const buf8 = new Uint8ClampedArray(imageData.data.buffer);
-      var index = 0;
-      var r1 = this._currentColor[0];
-      var g1 = this._currentColor[1];
-      var b1 = this._currentColor[2];
-      var a1 = this.getAlpha(_Painter.ALPHATYPE_FILL);
-      for (var j = 0; j < height; j++) {
-        for (var i = 0; i < width; i++) {
+      let index = 0;
+      const r1 = this._currentColor[0];
+      const g1 = this._currentColor[1];
+      const b1 = this._currentColor[2];
+      const a1 = this.getAlpha(_Painter.ALPHATYPE_FILL);
+      for (let j = 0; j < height; j++) {
+        for (let i = 0; i < width; i++) {
           if (maskFunc && maskFunc.call(this, i, j, width, height)) {
             if (this._currentMaskType >= _Painter.MASKTYPE_ADD || !this.isMasked(buf8, index)) {
               const r0 = buf8[index + 0];
               const g0 = buf8[index + 1];
               const b0 = buf8[index + 2];
               const a0 = buf8[index + 3] / 255;
-              var a = a0 + a1 - a0 * a1;
+              let a = a0 + a1 - a0 * a1;
               if (a > 0) {
-                var a1x = a1;
-                var ax = 1 + a0 * (1 - a1x);
+                const a1x = a1;
+                const ax = 1 + a0 * (1 - a1x);
                 let r = (r1 + r0 * a0 * (1 - a1x)) / ax;
                 let g = (g1 + g0 * a0 * (1 - a1x)) / ax;
                 let b = (b1 + b0 * a0 * (1 - a1x)) / ax;
                 r = r1 > r0 ? Math.ceil(r) : Math.floor(r);
                 g = g1 > g0 ? Math.ceil(g) : Math.floor(g);
                 b = b1 > b0 ? Math.ceil(b) : Math.floor(b);
-                var tmp = a * 255;
+                const tmp = a * 255;
                 a = Math.ceil(tmp);
                 buf8[index + 0] = r;
                 buf8[index + 1] = g;
@@ -8259,7 +8260,7 @@
      * @returns {boolean} 外周の線幅内であれば true
      */
     rectMask(x, y, width, height) {
-      var d = this._currentWidth;
+      const d = this._currentWidth;
       return x < d || x > width - 1 - d || y < d || y > height - 1 - d ? true : false;
     }
     /**
@@ -8272,8 +8273,8 @@
      * @returns {boolean} 楕円内部の時に true
      */
     ellipseFillMask(x, y, width, height) {
-      var cx = (width - 1) / 2;
-      var cy = (height - 1) / 2;
+      const cx = (width - 1) / 2;
+      const cy = (height - 1) / 2;
       x = (x - cx) / (cx + 1);
       y = (y - cy) / (cy + 1);
       return x * x + y * y < 1 ? true : false;
@@ -8288,12 +8289,12 @@
      * @returns {boolean} 輪郭内であれば true
      */
     ellipseMask(x, y, width, height) {
-      var d = this._currentWidth;
-      var cx = (width - 1) / 2;
-      var cy = (height - 1) / 2;
+      const d = this._currentWidth;
+      const cx = (width - 1) / 2;
+      const cy = (height - 1) / 2;
       if (cx <= d || cy <= d) return this.ellipseFillMask(x, y, width, height);
-      var x2 = (x - cx) / (cx - d + 1);
-      var y2 = (y - cy) / (cy - d + 1);
+      const x2 = (x - cx) / (cx - d + 1);
+      const y2 = (y - cy) / (cy - d + 1);
       x = (x - cx) / (cx + 1);
       y = (y - cy) / (cy + 1);
       if (x * x + y * y < 1) {
@@ -8321,8 +8322,8 @@
         mx += 0.499;
         my += 0.499;
       }
-      var x = (mx - this.zoomX + this.destCanvas.width * 0.5 / this.zoom) * this.zoom;
-      var y = (my - this.zoomY + this.destCanvas.height * 0.5 / this.zoom) * this.zoom;
+      let x = (mx - this.zoomX + this.destCanvas.width * 0.5 / this.zoom) * this.zoom;
+      let y = (my - this.zoomY + this.destCanvas.height * 0.5 / this.zoom) * this.zoom;
       if (isClip) {
         x = Math.max(Math.min(x, this.destCanvas.width), 0);
         y = Math.max(Math.min(y, this.destCanvas.height), 0);
@@ -8379,7 +8380,7 @@
      */
     loadImage(filename) {
       console.log("loadImage " + filename);
-      var img = new Image();
+      const img = new Image();
       const ref = this;
       img.onload = function() {
         ref.canvasCtx[0].drawImage(img, 0, 0);
@@ -8486,8 +8487,8 @@
      */
     doText(layer, x, y, color, alpha, string, fontSize, fontFamily) {
       if (string.length <= 0) return;
-      var offset = parseInt(fontSize, 10);
-      var ctx = this.tempCanvasCtx;
+      const offset = parseInt(fontSize, 10);
+      let ctx = this.tempCanvasCtx;
       ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
       ctx.save();
       ctx.translate(x, y);
@@ -8509,7 +8510,7 @@
       const buf8 = new Uint8ClampedArray(imageData.data.buffer);
       const length = this.canvasWidth * this.canvasHeight;
       let index = 0;
-      for (var i = 0; i < length; i++) {
+      for (let i = 0; i < length; i++) {
         if (buf8[index + 3] >= 96) {
           buf8[index + 0] = r;
           buf8[index + 1] = g;
@@ -8628,18 +8629,18 @@
      * @returns {void}
      */
     onspeed() {
-      var mgr = this._actionMgr;
-      var mode = mgr.speedMode();
+      const mgr = this._actionMgr;
+      const mode = mgr.speedMode();
       Neo.speed = mgr._speedTable[(mode + 1) % 4];
     }
     /**
      * @param {number[]} item
      */
     setCurrent(item) {
-      var color = this._currentColor;
-      var mask = this._currentMask;
-      var width = this._currentWidth;
-      var type = this._currentMaskType;
+      const color = this._currentColor;
+      const mask = this._currentMask;
+      const width = this._currentWidth;
+      const type = this._currentMaskType;
       item.push(color[0], color[1], color[2], color[3]);
       item.push(mask[0], mask[1], mask[2]);
       item.push(width);
@@ -8942,7 +8943,7 @@
           this.data = data;
         }
         execute() {
-          var baseURL = location.href.replace(/[^/]*$/, "");
+          const baseURL = location.href.replace(/[^/]*$/, "");
           this.data.submit(baseURL);
         }
       };
@@ -8953,7 +8954,7 @@
           this.data = data;
         }
         execute() {
-          var url = "http://github.com/funige/neo/";
+          const url = "http://github.com/funige/neo/";
           if (confirm(
             translate(
               "PaintBBS NEO\u306F\u3001\u304A\u7D75\u304B\u304D\u3057\u3043\u63B2\u793A\u677F PaintBBS (\xA92000-2004 \u3057\u3043\u3061\u3083\u3093) \u3092html5\u5316\u3059\u308B\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3067\u3059\u3002\n\nPaintBBS NEO\u306E\u30DB\u30FC\u30E0\u30DA\u30FC\u30B8\u3092\u8868\u793A\u3057\u307E\u3059\u304B\uFF1F"
@@ -9005,7 +9006,7 @@
     return config;
   };
   Neo.init = function() {
-    let applets = document.querySelectorAll(
+    const applets = document.querySelectorAll(
       "applet,applet-dummy,.neo-applet-paintbbs,.neo-applet-pch"
     );
     for (const applet of applets) {
@@ -9028,7 +9029,7 @@
           } else {
             Neo.viewer = true;
             initConfig(applet);
-            var filename = getFilename();
+            const filename = getFilename();
             getPCH(filename, function(pch) {
               if (pch) {
                 Neo.createViewer(applet);
@@ -9072,8 +9073,8 @@
     };
     Neo.isAnimation = Neo.config.thumbnail_type == "animation";
     Neo.storage = localStorage;
-    var filename = getFilename();
-    var message = !filename || filename.slice(-4).toLowerCase() != ".pch" ? "\u63CF\u304D\u304B\u3051\u306E\u753B\u50CF\u304C\u3042\u308A\u307E\u3059\u3002\u5FA9\u5143\u3057\u307E\u3059\u304B\uFF1F" : "\u63CF\u304D\u304B\u3051\u306E\u753B\u50CF\u304C\u3042\u308A\u307E\u3059\u3002\u52D5\u753B\u306E\u8AAD\u307F\u8FBC\u307F\u3092\u4E2D\u6B62\u3057\u3066\u5FA9\u5143\u3057\u307E\u3059\u304B\uFF1F";
+    const filename = getFilename();
+    const message = !filename || filename.slice(-4).toLowerCase() != ".pch" ? "\u63CF\u304D\u304B\u3051\u306E\u753B\u50CF\u304C\u3042\u308A\u307E\u3059\u3002\u5FA9\u5143\u3057\u307E\u3059\u304B\uFF1F" : "\u63CF\u304D\u304B\u3051\u306E\u753B\u50CF\u304C\u3042\u308A\u307E\u3059\u3002\u52D5\u753B\u306E\u8AAD\u307F\u8FBC\u307F\u3092\u4E2D\u6B62\u3057\u3066\u5FA9\u5143\u3057\u307E\u3059\u304B\uFF1F";
     let storageTimestamp = Neo.storage.getItem("timestamp");
     const nowTimestamp = Date.now();
     if (Number.isInteger(Number(storageTimestamp)) && nowTimestamp - Number(storageTimestamp) > 3 * 86400 * 1e3) {
@@ -9126,8 +9127,8 @@
   };
   var initConfig = function(applet) {
     if (applet) {
-      var appletWidth = applet.dataset.width || applet.getAttribute("width");
-      var appletHeight = applet.dataset.height || applet.getAttribute("height");
+      const appletWidth = applet.dataset.width || applet.getAttribute("width");
+      const appletHeight = applet.dataset.height || applet.getAttribute("height");
       if (appletWidth) Neo.config.applet_width = parseInt(appletWidth);
       if (appletHeight) Neo.config.applet_height = parseInt(appletHeight);
       let targetName;
@@ -9154,7 +9155,7 @@
           if (key === "image_height") Neo.config.height = parseInt(value);
         }
       }
-      var emulationMode = Neo.config.neo_emulation_mode || "2.22_8x";
+      const emulationMode = Neo.config.neo_emulation_mode || "2.22_8x";
       Neo.config.neo_alt_translation = emulationMode.slice(-1).match(/x/i);
       if (Neo.viewer && !Neo.config.color_bar) {
         Neo.config.color_bar = "#eeeeff";
@@ -9219,17 +9220,17 @@
     return value;
   };
   var getStyleSheet = function() {
-    var style = document.createElement("style");
+    const style = document.createElement("style");
     document.head.appendChild(style);
     return style.sheet;
   };
   var initSkin = function() {
     Neo.styleSheet = getStyleSheet();
-    var lightBorder = multColor(Neo.config.color_icon, 1.3);
-    var darkBorder = multColor(Neo.config.color_icon, 0.7);
-    var lightBar = multColor(Neo.config.color_bar, 1.3);
-    var darkBar = multColor(Neo.config.color_bar, 0.7);
-    var bgImage = Neo.painter ? createBackgroundImage() : "";
+    const lightBorder = multColor(Neo.config.color_icon, 1.3);
+    const darkBorder = multColor(Neo.config.color_icon, 0.7);
+    const lightBar = multColor(Neo.config.color_bar, 1.3);
+    const darkBar = multColor(Neo.config.color_bar, 0.7);
+    const bgImage = Neo.painter ? createBackgroundImage() : "";
     addRule(".NEO #neo-container", "background-image", "url(" + bgImage + ")");
     addRule(".NEO .colorSlider .label", "color", Neo.config.tool_color_text);
     addRule(".NEO .sizeSlider .label", "color", Neo.config.tool_color_text);
@@ -9247,13 +9248,6 @@
     addRule(".NEO .buttonOn", "color", Neo.config.color_text);
     addRule(".NEO .buttonOff", "color", Neo.config.color_text);
     addRule(".NEO .buttonOff", "background-color", Neo.config.color_icon);
-    addRule(".NEO .buttonOff", "border-top", "1px solid ", Neo.config.color_icon);
-    addRule(
-      ".NEO .buttonOff",
-      "border-left",
-      "1px solid ",
-      Neo.config.color_icon
-    );
     addRule(
       ".NEO .buttonOff",
       "box-shadow",
@@ -9396,9 +9390,9 @@
       "1px solid " + Neo.config.tool_color_frame
     );
     if (navigator.language.indexOf("ja") != 0) {
-      var labels = ["Fixed", "On", "Off"];
-      for (var i = 0; i < labels.length; i++) {
-        var selector = ".NEO .toolTip" + labels[i] + " .label";
+      const labels = ["Fixed", "On", "Off"];
+      for (let i = 0; i < labels.length; i++) {
+        const selector = ".NEO .toolTip" + labels[i] + " .label";
         addRule(selector, "letter-spacing", "0px !important");
       }
     }
@@ -9424,27 +9418,27 @@
   };
   var readStyles = function() {
     Neo.rules = {};
-    for (var i = 0; i < document.styleSheets.length; i++) {
+    for (let i = 0; i < document.styleSheets.length; i++) {
       readStyle(document.styleSheets[i]);
     }
   };
   var readStyle = function(sheet) {
     try {
-      var rules = sheet.cssRules;
-      for (var i = 0; i < rules.length; i++) {
-        var rule = rules[i];
+      const rules = sheet.cssRules;
+      for (let i = 0; i < rules.length; i++) {
+        const rule = rules[i];
         if (rule instanceof CSSImportRule && rule.styleSheet) {
           readStyle(rule.styleSheet);
           continue;
         }
         if (rule instanceof CSSStyleRule) {
-          var selector = rule.selectorText;
+          let selector = rule.selectorText;
           if (selector) {
             selector = selector.replace(/^(.NEO\s+)?\./, "");
-            var css = rule.cssText || rule.style.cssText;
-            var result = css.match(/color:\s*(.*)\s*;/);
+            const css = rule.cssText || rule.style.cssText;
+            const result = css.match(/color:\s*(.*)\s*;/);
             if (result) {
-              var hex = colorNameToHex(result[1]);
+              const hex = colorNameToHex(result[1]);
               if (hex) {
                 Neo.rules[selector] = hex;
               }
@@ -9461,23 +9455,23 @@
     }
   };
   var createBackgroundImage = function() {
-    var c1 = Neo.painter.getColor(Neo.config.color_bk) | 4278190080;
-    var c2 = Neo.painter.getColor(Neo.config.color_bk2) | 4278190080;
-    var bgCanvas = document.createElement("canvas");
+    const c1 = Neo.painter.getColor(Neo.config.color_bk) | 4278190080;
+    const c2 = Neo.painter.getColor(Neo.config.color_bk2) | 4278190080;
+    const bgCanvas = document.createElement("canvas");
     bgCanvas.width = 16;
     bgCanvas.height = 16;
-    var ctx = bgCanvas.getContext("2d", {
+    const ctx = bgCanvas.getContext("2d", {
       willReadFrequently: true
     });
     if (!ctx) {
       return "";
     }
-    var imageData = ctx.getImageData(0, 0, 16, 16);
-    var buf32 = new Uint32Array(imageData.data.buffer);
-    var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-    var index = 0;
-    for (var y = 0; y < 16; y++) {
-      for (var x = 0; x < 16; x++) {
+    const imageData = ctx.getImageData(0, 0, 16, 16);
+    const buf32 = new Uint32Array(imageData.data.buffer);
+    const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    let index = 0;
+    for (let y = 0; y < 16; y++) {
+      for (let x = 0; x < 16; x++) {
         buf32[index++] = x == 14 || y == 14 ? c2 : c1;
       }
     }
@@ -9763,7 +9757,7 @@
       Neo.drawTip,
       Neo.eraserTip
     ] : [];
-    for (var i = 1; i <= 14; i++) {
+    for (let i = 1; i <= 14; i++) {
       new ColorTip().init("neo-color" + i, { index: i });
     }
     Neo.sliders[Neo.SLIDERTYPE_RED] = new ColorSlider().init("neo-sliderRed", {
@@ -9784,7 +9778,7 @@
     Neo.sliders[Neo.SLIDERTYPE_SIZE] = Neo.sizeslider.init("neo-sliderSize", {
       type: Neo.SLIDERTYPE_SIZE
     });
-    for (var i = 1; i <= 3; i++) {
+    for (let i = 1; i <= 3; i++) {
       new ReserveControl().init("neo-reserve" + i, { index: i });
     }
     new LayerControl().init("neo-layerControl");
@@ -9798,7 +9792,7 @@
     initButtons();
     Neo.isApp = isApp;
     if (Neo.applet) {
-      var name = Neo.applet.getAttribute("name") || "paintbbs";
+      const name = Neo.applet.getAttribute("name") || "paintbbs";
       Neo.applet.outerHTML = "";
       document[name] = Neo;
       Neo.resizeCanvas();
@@ -9808,7 +9802,7 @@
       }
       Neo.container.style.visibility = "visible";
       if (Neo.isApp) {
-        var ipc = __require("electron").ipcRenderer;
+        const ipc = __require("electron").ipcRenderer;
         ipc.sendToHost("neo-status", "ok");
       } else {
         if (document["paintBBSCallback"]) {
@@ -9825,12 +9819,12 @@
   var showWarning = function() {
     const futaba = location.hostname.match(/^(?:.+\.)?2chan\.net$/i);
     const samplebbs = location.hostname.match(/^(?:.+\.)?neo\.websozai\.jp$/i);
-    var edgeMatch = navigator.userAgent.match(/Edge\/(\d+)/i);
-    var edgeVersion = 0;
+    const edgeMatch = navigator.userAgent.match(/Edge\/(\d+)/i);
+    let edgeVersion = 0;
     if (edgeMatch && edgeMatch.length > 1) {
       edgeVersion = parseInt(edgeMatch[1], 10);
     }
-    var str = "";
+    let str = "";
     if (futaba || samplebbs) {
       if (edgeVersion && edgeVersion < 15) {
         str = translate("\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u3067\u306F<br>\u6295\u7A3F\u306B\u5931\u6557\u3059\u308B\u3053\u3068\u304C\u3042\u308A\u307E\u3059<br>");
@@ -9839,7 +9833,7 @@
     if (Neo.config.neo_warning) {
       str += Neo.config.neo_warning;
     }
-    var warning = document.getElementById("neoWarning");
+    const warning = document.getElementById("neoWarning");
     if (!warning) {
       return;
     }
@@ -9920,14 +9914,14 @@
       console.error("resizeCanvas: Container element not found");
       return;
     }
-    var appletWidth = Neo.container.clientWidth;
-    var appletHeight = Neo.container.clientHeight;
-    var canvasWidth = Neo.painter.canvasWidth;
-    var canvasHeight = Neo.painter.canvasHeight;
-    var width0 = canvasWidth * Neo.painter.zoom;
-    var height0 = canvasHeight * Neo.painter.zoom;
-    var width = width0 < appletWidth - 100 ? width0 : appletWidth - 100;
-    var height = height0 < appletHeight - 120 ? height0 : appletHeight - 120;
+    const appletWidth = Neo.container.clientWidth;
+    const appletHeight = Neo.container.clientHeight;
+    const canvasWidth = Neo.painter.canvasWidth;
+    const canvasHeight = Neo.painter.canvasHeight;
+    const width0 = canvasWidth * Neo.painter.zoom;
+    const height0 = canvasHeight * Neo.painter.zoom;
+    let width = width0 < appletWidth - 100 ? width0 : appletWidth - 100;
+    let height = height0 < appletHeight - 120 ? height0 : appletHeight - 120;
     if (Neo.viewer) {
       width = canvasWidth;
       height = canvasHeight;
@@ -9973,10 +9967,10 @@
     }
     if (Neo.toolsWrapper) {
       const toolsWrapper = Neo.toolsWrapper;
-      var top = (Neo.container.clientHeight - toolsWrapper.clientHeight) / 2;
+      const top = (Neo.container.clientHeight - toolsWrapper.clientHeight) / 2;
       Neo.toolsWrapper.style.top = (top > 0 ? top : 0) + "px";
       if (top < 0) {
-        var s = Neo.container.clientHeight / toolsWrapper.clientHeight;
+        const s = Neo.container.clientHeight / toolsWrapper.clientHeight;
         Neo.toolsWrapper.style.transform = "translate(0, " + top + "px) scale(1," + s + ")";
       } else {
         Neo.toolsWrapper.style.transform = "";
@@ -9995,7 +9989,7 @@
     return dst;
   };
   var getSizeString = function(len) {
-    var result = String(len);
+    let result = String(len);
     while (result.length < 8) {
       result = "0" + result;
     }
@@ -10018,9 +10012,9 @@
   var submit = function(baseURL, blob, thumbnail, thumbnail2) {
     var _a;
     let url = getAbsoluteURL(baseURL, Neo.config.url_save);
-    var headerString = Neo.str_header || "";
+    let headerString = Neo.str_header || "";
     if (document["paintBBSCallback"]) {
-      var result = document["paintBBSCallback"]("check");
+      let result = document["paintBBSCallback"]("check");
       if (result == 0 || result == "false") {
         return;
       }
@@ -10030,12 +10024,12 @@
       }
     }
     if (!headerString) headerString = Neo.config.send_header || "";
-    var imageType = Neo.config.send_header_image_type;
+    const imageType = Neo.config.send_header_image_type;
     if (imageType && imageType == "true") {
       headerString = "image_type=png&" + headerString;
     }
-    var count = Neo.painter.securityCount;
-    var timer = Date.now() - Neo.painter.securityTimer;
+    const count = Neo.painter.securityCount;
+    const timer = Date.now() - Neo.painter.securityTimer;
     if (Neo.config.send_header_count == "true") {
       headerString = "count=" + count + "&" + headerString;
     }
@@ -10043,7 +10037,7 @@
       headerString = "timer=" + timer + "&" + headerString;
     }
     if (Neo.config.neo_emulate_security_error == "true") {
-      var securityError = false;
+      let securityError = false;
       if (Neo.config.security_click) {
         if (count - parseInt(Neo.config.security_click || 0) < 0) {
           securityError = true;
@@ -10091,10 +10085,10 @@
         }
       }
     }
-    var header = new Blob([headerString]);
-    var headerLength = getSizeString(header.size);
-    var imgLength = getSizeString(blob.size);
-    var array = [
+    const header = new Blob([headerString]);
+    const headerLength = getSizeString(header.size);
+    const imgLength = getSizeString(blob.size);
+    const array = [
       "P",
       // PaintBBS
       headerLength,
@@ -10104,18 +10098,18 @@
       blob
     ];
     if (thumbnail) {
-      var thumbnailLength = getSizeString(thumbnail.size);
+      const thumbnailLength = getSizeString(thumbnail.size);
       array.push(thumbnailLength, thumbnail);
     }
     if (thumbnail2) {
-      var thumbnail2Length = getSizeString(thumbnail2.size);
+      const thumbnail2Length = getSizeString(thumbnail2.size);
       array.push(thumbnail2Length, thumbnail2);
     }
     const futaba = location.hostname.match(/^(?:.+\.)?2chan\.net$/i);
-    var subtype = futaba ? "octet-binary" : "octet-stream";
-    var body = new Blob(array, { type: "application/" + subtype });
+    const subtype = futaba ? "octet-binary" : "octet-stream";
+    const body = new Blob(array, { type: "application/" + subtype });
     const postData = (path, data2) => {
-      var errorMessage = path + "\n";
+      const errorMessage = path + "\n";
       const requestOptions = {
         method: "post",
         body: data2
@@ -10146,8 +10140,8 @@
                 );
               }
             }
-            var exitURL = getAbsoluteURL(baseURL, Neo.config.url_exit);
-            var responseURL = text.replace(/&amp;/g, "&");
+            let exitURL = getAbsoluteURL(baseURL, Neo.config.url_exit);
+            const responseURL = text.replace(/&amp;/g, "&");
             if (responseURL.match(/painttmp=/)) {
               exitURL = responseURL;
             }
@@ -10221,16 +10215,16 @@ ${errorMessage}${translate("\u6295\u7A3F\u306B\u5931\u6557\u3002\u6642\u9593\u30
     }
   };
   Neo.getColors = function() {
-    var array = [];
-    for (var i = 0; i < 14; i++) {
+    const array = [];
+    for (let i = 0; i < 14; i++) {
       array.push(Neo.colorTips[i].color);
     }
     return array.join("\n");
   };
   Neo.setColors = function(colors) {
-    var array = colors.split("\n");
-    for (var i = 0; i < 14; i++) {
-      var color = array[i];
+    const array = colors.split("\n");
+    for (let i = 0; i < 14; i++) {
+      const color = array[i];
       Neo.config.colors[i] = color;
       Neo.colorTips[i].setColor(color);
     }
@@ -10241,7 +10235,7 @@ ${errorMessage}${translate("\u6295\u7A3F\u306B\u5931\u6557\u3002\u6642\u9593\u30
   };
   Neo.str_header = "";
   var createContainer = function(applet) {
-    var neo = document.createElement("div");
+    const neo = document.createElement("div");
     neo.className = "NEO";
     neo.id = "NEO";
     const html = '<div id="neo-pageView" style="margin:auto; width:450px; height:470px;"><div id="neo-container" style="visibility:hidden;" class="o"><div id="neo-center" class="o"><div id="neo-painterContainer" class="o"><div id="neo-painterWrapper" class="o"><div id="neo-upper" class="o"><div id="neo-redo">[\u3084\u308A\u76F4\u3057]</div> <div id="neo-undo">[\u5143\u306B\u623B\u3059]</div> <div id="neo-fill">[\u5857\u308A\u6F70\u3057]</div> <div id="neo-flipHAllLayers" style="display:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 416 416" width="18" height="18" style="vertical-align:middle;margin-top:-2px" fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"><path d="M71 135 200 255 71 375Z"/><path d="M256 85V427"/><path d="M440 135 312 255 440 375Z" fill="currentColor"/></svg></div> <div id="neo-right" style="display:none;">[\u53F3]</div> </div><div id="neo-painter"><div id="neo-canvas"><div id="neo-scrollH"></div><div id="neo-scrollV"></div><div id="neo-zoomPlusWrapper"><div id="neo-zoomPlus">+</div></div><div id="neo-zoomMinusWrapper"><div id="neo-zoomMinus">-</div></div><div id="neoWarning"></div></div></div><div id="neo-lower" class="o"></div></div><div id="neo-toolsWrapper"><div id="neo-tools"><div id="neo-toolSet"><div id="neo-pen"></div><div id="neo-pen2"></div><div id="neo-effect"></div><div id="neo-effect2"></div><div id="neo-eraser"></div><div id="neo-draw"></div><div id="neo-mask"></div><div class="colorTips"><div id="neo-color2"></div><div id="neo-color1"></div><br><div id="neo-color4"></div><div id="neo-color3"></div><br><div id="neo-color6"></div><div id="neo-color5"></div><br><div id="neo-color8"></div><div id="neo-color7"></div><br><div id="neo-color10"></div><div id="neo-color9"></div><br><div id="neo-color12"></div><div id="neo-color11"></div><br><div id="neo-color14"></div><div id="neo-color13"></div></div><div id="neo-sliderRed"></div><div id="neo-sliderGreen"></div><div id="neo-sliderBlue"></div><div id="neo-sliderAlpha"></div><div id="neo-sliderSize"></div><div class="reserveControl" style="margin-top:4px;"><div id="neo-reserve1"></div><div id="neo-reserve2"></div><div id="neo-reserve3"></div></div><div id="neo-layerControl" style="margin-top:6px;"></div></div></div></div></div></div><div id="neo-headerButtons"><div id="neo-window">[\u7A93]</div></div><div id="neo-footerButtons"><div id="neo-submit">[\u6295\u7A3F]</div> <div id="neo-copyright">[(C)\u3057\u3043\u3061\u3083\u3093 PaintBBS NEO]</div> </div></div></div><div id="neo-windowView" style="display: none;"></div>';
@@ -10258,7 +10252,7 @@ ${errorMessage}${translate("\u6295\u7A3F\u306B\u5931\u6557\u3002\u6642\u9593\u30
     setTimeout(function() {
       const tmp = document.querySelectorAll(".NEO");
       if (tmp.length > 1) {
-        for (var i = 1; i < tmp.length; i++) {
+        for (let i = 1; i < tmp.length; i++) {
           tmp[i].style.display = "none";
         }
       }
@@ -10266,11 +10260,11 @@ ${errorMessage}${translate("\u6295\u7A3F\u306B\u5931\u6557\u3002\u6642\u9593\u30
   };
   var tintImage = function(ctx, color) {
     const c = Neo.painter.getColor(color) & 16777215;
-    var imageData = ctx.getImageData(0, 0, 46, 18);
-    var buf32 = new Uint32Array(imageData.data.buffer);
-    var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-    for (var i = 0; i < buf32.length; i++) {
-      var a = buf32[i] & 4278190080;
+    const imageData = ctx.getImageData(0, 0, 46, 18);
+    const buf32 = new Uint32Array(imageData.data.buffer);
+    const buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    for (let i = 0; i < buf32.length; i++) {
+      const a = buf32[i] & 4278190080;
       if (a) {
         buf32[i] = buf32[i] & a | c;
       }
@@ -10311,7 +10305,7 @@ ${errorMessage}${translate("\u6295\u7A3F\u306B\u5931\u6557\u3002\u6642\u9593\u30
     };
     const touch_move_grid_control = function(e) {
       if (Neo.config.neo_disable_grid_touch_move === "true") {
-        let screenwidth = Number(screen.width);
+        const screenwidth = Number(screen.width);
         if (e.touches.length === 1 && (screenwidth - Neo.config.applet_width > 100 || Neo.fullScreen || Neo.disableGridTouchMove)) {
           if (typeof e.cancelable !== "boolean" || e.cancelable) {
             e.preventDefault();
