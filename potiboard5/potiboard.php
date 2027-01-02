@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.06.0';
-const POTI_LOT = 'lot.20261230';
+const POTI_VER = 'v8.07.1';
+const POTI_LOT = 'lot.20270102';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -1899,7 +1899,7 @@ function pch_file_upload_paint(): array {
 				$shi = 'chicken';
 				$dat['img_chi'] = $pchup;
 			} elseif ($pchext === "psd") {
-				$shi = 'klecks';
+				$dat['img_chi'] = $pchup;
 				$dat['img_klecks'] = $pchup;
 			}
 		}
