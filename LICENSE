@@ -1,6 +1,6 @@
 License
 
-POTI-board EVO Copyright (c) 2018-2025 POTI-board redevelopment team.
+POTI-board EVO Copyright (c) 2018-2027 POTI-board redevelopment team.
 
 POTI-board EVO as a whole is distributed under the Artistic License 2.0,
 excluding bundled or integrated third-party components, which remain under
@@ -17,7 +17,8 @@ noticemail.inc Copyright (c)SakaQ 2004-2007 http://www.punyu.net/php/
 thumbnail_gd.inc.php - Copyright (c) 2024 satopian 
 save.inc.php - Copyright (c) 2023-2024 satopian
 search.inc.php - Copyright (c) 2020-2025 satopian
-sns_share.inc.php- Copyright (c) 2023-2025 satopian
+sns_share.inc.php - Copyright (c) 2023-2025 satopian
+csp_nonce.inc.php - Copyright (c) 2026 satopian
 DynamicPalette - Copyright (c) 2003 noraneko http://wondercatstudio.com/
 PaintBBS, Shi-Painter, PCH Viewer - Copyright (c) 2000-2004 shi-chan http://shichan.jp/
 PaintBBS NEO - Copyright (c) 2016-2026 funige https://github.com/funige/neo
@@ -30,4 +31,4 @@ IcoMoon-Free - CC BY 4.0 or GPL. by Keyamoon https://github.com/Keyamoon/IcoMoon
 Font Awesome - CC BY 4.0 by Fonticons, Inc. https://fontawesome.com/
 Pickr - Copyright (c) 2018 - 2021 Simon Reinisch https://github.com/Simonwep/pickr
 BladeOne - Copyright (c) 2016-2025 Jorge Patricio Castro Castillo https://github.com/EFTEC/BladeOne/
-Lightbox Copyright (c) 2015 Lokesh Dhakar https://github.com/lokesh/lightbox2/blob/master/LICENSE
+Copyright (c) Lokesh Dhakar https://github.com/lokesh/lightbox3/blob/master/LICENSE
